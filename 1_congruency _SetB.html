@@ -1,0 +1,304 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Advanced Quiz (Set–B) — এক পেজে একটি প্রশ্ন</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{ --primary:#16a34a; --bg:#f6f7fb; --card:#ffffff; --border:#e9e9f3; --text:#222; --muted:#666; }
+*{box-sizing:border-box}
+body{margin:0; font-family:'Noto Sans Bengali','Noto Sans',Arial,sans-serif; background:var(--bg); color:var(--text);}
+.header{position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--border);}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; max-width:1000px; margin:0 auto;}
+.brand{font-weight:800; letter-spacing:.3px;}
+.meta{font-size:14px; color:var(--muted);}
+.container{max-width:920px; margin:20px auto; padding:0 16px;}
+.card{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:0 4px 14px rgba(0,0,0,.04); padding:18px;}
+.center{display:flex; align-items:center; justify-content:center; height:60vh; text-align:center;}
+.btn{padding:12px 16px; border-radius:12px; border:1px solid var(--border); background:#fff; cursor:pointer; font-weight:600;}
+.btn.primary{background:var(--primary); color:#fff; border:none;}
+.btn.ghost{background:#fff;}
+.controls{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; color:#fff; margin-left:8px;}
+.progress{height:10px; background:#ececf6; border-radius:999px; overflow:hidden; margin:10px 0 18px;}
+.progress-inner{height:100%; background:var(--primary); width:0%; transition:width .3s ease;}
+.qtext{font-size:20px; line-height:1.5; margin-top:6px;}
+.options{margin-top:14px;}
+.option{margin:10px 0; padding:12px; border:1px solid var(--border); border-radius:12px; cursor:pointer; background:#fff;}
+.option input{margin-right:8px;}
+.navline{display:flex; align-items:center; justify-content:space-between; margin-top:12px;}
+.pill{display:inline-block; padding:4px 10px; font-size:12px; border-radius:999px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;}
+.footer{margin-top:10px; font-size:13px; color:var(--muted);}
+.hidden{display:none;}
+.result h2{margin:8px 0 10px}
+.chart{width:100%; max-width:740px; height:280px; margin:16px auto; background:#fff; border:1px solid var(--border); border-radius:16px; padding:10px;}
+.legend{font-size:14px; color:#555;}
+kbd{background:#eee;border:1px solid #ddd;border-bottom-width:2px;border-radius:6px;padding:0 6px;}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-inner">
+      <div class="brand">Advanced Quiz (Set–B)</div>
+      <div class="meta">সময় বাকি: <b id="timer">90:00</b> • নেগেটিভ: −0.25</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="screen-start" class="card center">
+      <div>
+        <h2 style="margin-bottom:6px">এক পেজে একটি প্রশ্ন • ৯০-মিনিট টাইমার • অটো-সেভ</h2>
+        <p class="meta">প্রশ্ন ও অপশন শাফল হবে; মাঝপথে বের হলে অটো-সেভ থেকে পুনরায় চালু হবে।</p>
+        <div class="controls" style="justify-content:center; margin-top:14px">
+          <button class="btn primary" onclick="startQuiz()">কুইজ শুরু</button>
+          <button class="btn ghost" onclick="clearState()">রিসেট</button>
+          <button class="btn" onclick="window.print()">PDF হিসেবে সেভ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-quiz" class="hidden">
+      <div class="card">
+        <div class="navline">
+          <div><b>প্রশ্ন <span id="qno">1</span>/<span id="qtotal">--</span></b>
+            <span id="levelbadge" class="badge" style="background:#1e88e5">Level</span>
+          </div>
+          <div class="pill" id="progresspill">0% সম্পন্ন</div>
+        </div>
+        <div class="progress"><div id="progressbar" class="progress-inner"></div></div>
+
+        <div id="qtext" class="qtext"></div>
+        <div id="opts" class="options"></div>
+
+        <div class="controls">
+          <button class="btn" onclick="prevQ()">&larr; পেছনে</button>
+          <button class="btn" onclick="nextQ()">আগে &rarr;</button>
+          <button class="btn primary" onclick="submitQuiz()">জমা দিন</button>
+          <button class="btn ghost" onclick="clearAnswer()">উত্তর মুছুন</button>
+        </div>
+        <div class="footer">টিপ: <kbd>←</kbd>/<kbd>→</kbd> দিয়ে আগ-পিছ করুন। আপনার উত্তর স্বয়ংক্রিয়ভাবে সেভ হয়।</div>
+      </div>
+    </div>
+
+    <div id="screen-result" class="hidden">
+      <div class="card result" id="result"></div>
+      <div class="chart">
+        <canvas id="bar" width="720" height="250"></canvas>
+        <div class="legend">Bloom স্তরভিত্তিক সঠিক উত্তর</div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="window.print()">PDF রিপোর্ট (প্রিন্ট/সেভ)</button>
+        <button class="btn ghost" onclick="restart()">আবার কুইজ দিন</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const RAW_BANK = [{"q": "ΔABC ও ΔDEF-এ AB=DE, BC=EF, ∠B সমান। সম্পর্ক কী?", "options": ["SAS দ্বারা সর্বসম", "AAA দ্বারা সর্বসম", "শুধু সদৃশ", "নির্ণয় করা যায় না"], "answer": 0, "explain": "দুটি বাহু ও অন্তর্ভুক্ত কোণ সমান ⇒ SAS।", "level": "জ্ঞানমূলক", "color": "#1e88e5"}, {"q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=3। ক্ষেত্রফলের অনুপাত?", "options": ["9:1", "3:1", "27:1", "1:1"], "answer": 0, "explain": "ক্ষেত্রফলের অনুপাত = k^2 = 9:1।", "level": "অনুধাবন", "color": "#43a047"}];
+const TOTAL_TIME = 90*60;
+const NEGATIVE = 0.25;
+const STORAGE_KEY = "advanced_single_question_quiz_state_v2";
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareBank(raw){
+  const qShuf = shuffle(raw);
+  return qShuf.map((q, idx)=>{
+    const opts = shuffle(q.options.map((t,i)=>({t,i})));
+    const ans = opts.findIndex(o=>o.i===q.answer);
+    return { id: idx+1, level:q.level, color:q.color, q:q.q, options:opts.map(o=>o.t), answer:ans, explain:q.explain };
+  });
+}
+
+let bank = prepareBank(RAW_BANK);
+let answers = Array(bank.length).fill(null);
+let current = 0;
+let remaining = TOTAL_TIME;
+let finished = false;
+let timerId = null;
+
+function saveState(){
+  const s = {bank, answers, current, remaining, finished};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(s && s.bank && s.bank.length===bank.length){
+      bank=s.bank; answers=s.answers; current=s.current; remaining=s.remaining; finished=s.finished;
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function clearState(){
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+function fmtTime(s){
+  const m=Math.floor(s/60), sec=s%60;
+  return String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0');
+}
+function renderHeader(){
+  document.getElementById('timer').textContent = fmtTime(remaining);
+}
+
+function startTimer(){
+  if(finished) return;
+  timerId=setInterval(()=>{
+    remaining -= 1;
+    if(remaining<=0){ remaining=0; clearInterval(timerId); submitQuiz(); }
+    renderHeader(); saveState();
+  },1000);
+}
+
+function startQuiz(){
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  document.getElementById('qtotal').textContent = bank.length;
+  renderQ();
+  startTimer();
+  saveState();
+}
+
+function renderQ(){
+  const q = bank[current];
+  document.getElementById('qno').textContent = (current+1);
+  const badge = document.getElementById('levelbadge');
+  badge.textContent = q.level || "Level";
+  badge.style.background = q.color || "#777";
+  document.getElementById('qtext').innerHTML = q.q;
+  const optsDiv = document.getElementById('opts');
+  optsDiv.innerHTML="";
+  const letters=['ক','খ','গ','ঘ'];
+  q.options.forEach((t,i)=>{
+    const div=document.createElement('div');
+    div.className='option';
+    div.onclick=()=>selectOption(i);
+    div.innerHTML = "<label><input type='radio' name='q"+current+"' "+(answers[current]===i?"checked":"")+"> <b>"+letters[i]+".</b> "+t+"</label>";
+    optsDiv.appendChild(div);
+  });
+  const percent = Math.round( (answers.filter(a=>a!==null).length / bank.length)*100 );
+  document.getElementById('progresspill').textContent = percent+"% সম্পন্ন";
+  document.getElementById('progressbar').style.width = ( (current+1)/bank.length*100 ) + "%";
+  renderHeader();
+}
+
+function selectOption(i){
+  answers[current] = i;
+  saveState();
+  renderQ();
+}
+
+function clearAnswer(){
+  answers[current] = null;
+  saveState();
+  renderQ();
+}
+
+function prevQ(){ if(current>0){ current--; renderQ(); saveState(); } }
+function nextQ(){ if(current<bank.length-1){ current++; renderQ(); saveState(); } }
+
+document.addEventListener('keydown', (e)=>{
+  if(document.getElementById('screen-quiz').classList.contains('hidden')) return;
+  if(e.key==='ArrowLeft'){ prevQ(); }
+  if(e.key==='ArrowRight'){ nextQ(); }
+});
+
+function submitQuiz(){
+  finished = true;
+  clearInterval(timerId);
+  saveState();
+  showResults();
+}
+
+function scoreReport(){
+  let correct=0, wrong=0, blank=0;
+  const perLevel = {
+    "জ্ঞানমূলক": {correct:0,total:0,color:"#1e88e5"},
+    "অনুধাবন": {correct:0,total:0,color:"#43a047"},
+    "প্রয়োগ": {correct:0,total:0,color:"#fb8c00"},
+    "উচ্চতর দক্ষতা": {correct:0,total:0,color:"#e53935"},
+  };
+  bank.forEach((q,i)=>{
+    const a=answers[i];
+    if(q.level in perLevel){ perLevel[q.level].total+=1; }
+    if(a===null) blank++;
+    else if(a===q.answer){ correct++; if(q.level in perLevel) perLevel[q.level].correct++; }
+    else wrong++;
+  });
+  const score = correct - wrong*NEGATIVE;
+  return {correct,wrong,blank,score,perLevel};
+}
+
+function showResults(){
+  document.getElementById('screen-quiz').classList.add('hidden');
+  const r = scoreReport();
+  const res = document.getElementById('result');
+  const total = bank.length;
+  res.innerHTML = ""
+    + "<h2>ফলাফল</h2>"
+    + "<p><b>মোট প্রশ্ন:</b> "+total+" | <b>সঠিক:</b> "+r.correct+" | <b>ভুল:</b> "+r.wrong+" | <b>ফাঁকা:</b> "+r.blank+"</p>"
+    + "<p><b>স্কোর:</b> "+r.score.toFixed(2)+" (সঠিক × 1, ভুল × −0.25)</p>"
+    + "<hr>"
+    + "<details open><summary><b>উত্তর ও ব্যাখ্যা</b></summary>"
+    + bank.map((q,i)=>{
+        const letters=['ক','খ','গ','ঘ'];
+        const user = answers[i];
+        return "<div style='margin:10px 0; padding:10px; border:1px solid #eee; border-radius:10px'>"
+          + "<div><b>প্রশ্ন "+(i+1)+".</b> <span class='badge' style='background:"+q.color+"'>"+(q.level||"")+"</span></div>"
+          + "<div style='margin-top:6px'>"+q.q+"</div>"
+          + "<div style='margin-top:6px'><i>আপনার উত্তর:</i> "+(user===null?"—":letters[user])+" | <i>সঠিক:</i> "+letters[q.answer]+"</div>"
+          + "<div style='margin-top:6px'><b>ব্যাখ্যা:</b> "+q.explain+"</div>"
+          + "</div>";
+      }).join("")
+    + "</details>";
+  document.getElementById('screen-result').classList.remove('hidden');
+  drawBar(r.perLevel);
+}
+
+function drawBar(perLevel){
+  const canvas=document.getElementById('bar');
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const labels=Object.keys(perLevel);
+  const barW=140, gap=30, base=220, x0=30;
+  labels.forEach((k,idx)=>{
+    const d=perLevel[k]; const ratio=(d.correct/(d.total||1)); const h=Math.round(ratio*180);
+    const x=x0+idx*(barW+gap);
+    ctx.fillStyle=d.color; ctx.fillRect(x, base-h, barW, h);
+    ctx.fillStyle="#333"; ctx.fillText(k, x+10, base+16);
+    ctx.fillText(d.correct+"/"+d.total, x+40, base-h-6);
+  });
+}
+
+function restart(){
+  finished=false;
+  answers = Array(bank.length).fill(null);
+  current=0; remaining=TOTAL_TIME;
+  saveState();
+  location.reload();
+}
+
+// Try load saved session
+if(loadState()){
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  document.getElementById('qtotal').textContent = bank.length;
+  renderQ();
+  startTimer();
+}else{
+  // Stay on start screen
+}
+</script>
+</body>
+</html>

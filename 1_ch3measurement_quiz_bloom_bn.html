@@ -1,0 +1,349 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পরিমাপ — ইন্টারঅ্যাকটিভ কুইজ (১০০টি MCQ)</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#0f172a; --muted:#475569; --card:#f8fafc; --accent:#2563eb; --ok:#16a34a; --bad:#ef4444; --warn:#f59e0b;
+}
+*{box-sizing:border-box} body{margin:0;font-family:ui-sans-serif,system-ui,'Noto Sans Bengali','Noto Sans',Segoe UI,Roboto,Helvetica,Arial}
+.container{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;padding:18px}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--accent);color:white}
+.btn-outline{background:white;border:1px solid #cbd5e1;color:#0f172a}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;color:white;margin-right:6px}
+.level-জ্ঞানমূলক{background:#2563eb} .level-অনুধাবন{background:#16a34a} .level-প্রয়োগ{background:#f59e0b}
+.level-বিশ্লেষণ{background:#7c3aed} .level-সৃজন\/সংযোজন{background:#f97316} .level-মূল্যায়ন{background:#ef4444}
+.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.left{flex:3 1 560px} .right{flex:1 1 260px}
+.qstem{font-size:18px;margin:10px 0 8px}
+.option{border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:10px;cursor:pointer;background:white}
+.option input{margin-top:3px}
+.nav{display:flex;justify-content:space-between;margin-top:12px;gap:12px}
+.timer{font-weight:700;color:var(--bad)}
+.progress{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.progress > div{height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.grid button{padding:8px;border:1px solid #cbd5e1;background:white;border-radius:8px;cursor:pointer}
+.grid button.answered{background:#dcfce7;border-color:#86efac}
+.grid button.flagged{background:#fee2e2;border-color:#fecaca}
+.summary li{margin:6px 0}
+.hide{display:none}
+.small{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="screen-start" class="card">
+    <h1>তৃতীয় অধ্যায়: পরিমাপ — ইন্টারঅ্যাকটিভ MCQ কুইজ</h1>
+    <p>বৈশিষ্ট্য: শাফল, <strong>৯০ মিনিট</strong> টাইমার, ভুলে <strong>−0.25</strong> নেগেটিভ মার্কিং, <strong>অটো-সেভ</strong>, শেষে <strong>চার্ট</strong> + <strong>PDF রিপোর্ট</strong>।</p>
+    <p class="small">আপনার আগের প্রগ্রেস থাকলে স্বয়ংক্রিয়ভাবে পুনরুদ্ধার হবে।</p>
+    <button class="btn btn-primary" id="btnStart">কুইজ শুরু করুন</button>
+    <button class="btn btn-outline" id="btnReset">রিসেট</button>
+  </div>
+
+  <div id="screen-quiz" class="hide">
+    <div class="row">
+      <div class="left card">
+        <div class="small">প্রশ্ন <span id="qIndexBn">১</span>/<span id="qTotalBn">১০০</span> <span id="levelBadge" class="badge"></span></div>
+        <div class="qstem" id="qStem"></div>
+        <div id="options"></div>
+        <div class="nav">
+          <button class="btn btn-outline" id="btnPrev">পূর্ববর্তী</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-outline" id="btnFlag">Flag</button>
+            <button class="btn btn-primary" id="btnNext">পরবর্তী</button>
+          </div>
+        </div>
+      </div>
+      <div class="right card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>সময়: <span class="timer" id="timer">৯০:০০</span></div>
+          <button class="btn btn-outline" id="btnFinish">ফিনিশ</button>
+        </div>
+        <div style="margin:10px 0">
+          <div class="progress"><div id="progBar" style="width:0%"></div></div>
+          <div class="small" id="progText">অগ্রগতি ০%</div>
+        </div>
+        <div class="small">প্রশ্ন সূচি</div>
+        <div class="grid" id="jumpGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-summary" class="card hide">
+    <h2>রিপোর্ট</h2>
+    <ul class="summary">
+      <li>সঠিক: <strong id="sumCorrect"></strong></li>
+      <li>ভুল: <strong id="sumWrong"></strong></li>
+      <li>উত্তরহীন: <strong id="sumBlank"></strong></li>
+      <li>স্কোর (সঠিক×1 − ভুল×0.25): <strong id="sumScore"></strong></li>
+    </ul>
+    <canvas id="chart" width="400" height="260"></canvas>
+    <div style="margin-top:12px;display:flex;gap:10px">
+      <button class="btn btn-primary" id="btnPDF">PDF রিপোর্ট ডাউনলোড</button>
+      <button class="btn btn-outline" id="btnReview">উত্তর রিভিউ</button>
+      <button class="btn btn-outline" id="btnRestart">আবার শুরু</button>
+    </div>
+    <p class="small">নোট: আপনার প্রগ্রেস ব্রাউজারের মেমরিতে (localStorage) সংরক্ষিত।</p>
+  </div>
+
+  <div id="screen-review" class="card hide">
+    <h2>উত্তর রিভিউ</h2>
+    <div id="reviewList"></div>
+    <button class="btn btn-outline" id="btnBackSummary">ব্যাক</button>
+  </div>
+</div>
+
+<script>
+// Dataset (100 items)
+const DATA = [{"level": "জ্ঞানমূলক", "stem": "একটি বৃত্তের ব্যাসার্ধ ৩ মি। ক্ষেত্রফল আনুমানিক কত? (π≈3.14)", "options": ["9 মি²", "18.84 মি²", "18.84 মি²", "28.26 মি²"], "answer": 3, "explanation": "বৃত্তের ক্ষেত্রফল = πr²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১৫ মি ও প্রস্থ ৫ মি। ক্ষেত্রফল কত?", "options": ["20 মি²", "10 মি²", "37.5 মি²", "75 মি²"], "answer": 3, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনআয়ত এর দৈর্ঘ্য ১০ মি, প্রস্থ ৬ মি ও উচ্চতা ৪ মি। TSA কত?", "options": ["240 মি²", "124 মি²", "240 মি²", "248 মি²"], "answer": 3, "explanation": "ঘনআয়তের TSA = 2(lw + wh + hl)।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১৫ মি ও প্রস্থ ১০ মি। ক্ষেত্রফল কত?", "options": ["25 মি²", "5 মি²", "75 মি²", "150 মি²"], "answer": 3, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি বৃত্তের ব্যাসার্ধ ৭ মি। ক্ষেত্রফল আনুমানিক কত? (π≈3.14)", "options": ["153.86 মি²", "43.96 মি²", "49 মি²", "43.96 মি²"], "answer": 0, "explanation": "বৃত্তের ক্ষেত্রফল = πr²।"}, {"level": "জ্ঞানমূলক", "stem": "১০০ মি² কত 'এ'র (are)?", "options": ["১।০ এ", "০।১ এ", "১০।০ এ", "১০০ এ"], "answer": 0, "explanation": "১ এ = ১০০ মি²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি সমান্তরিকের ভূমি ১৫ মি ও উচ্চতা ৭ মি। ক্ষেত্রফল কত?", "options": ["52.5 মি²", "105 মি²", "8 মি²", "22 মি²"], "answer": 1, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি × লম্ব উচ্চতা।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ত্রিভুজের ভূমি ১২ মিটার এবং উচ্চতা ৪ মিটার। ক্ষেত্রফল কত?", "options": ["24 মি²", "4 মি²", "48 মি²", "16 মি²"], "answer": 0, "explanation": "ত্রিভুজের ক্ষেত্রফল = ½ × ভূমি × উচ্চতা।"}, {"level": "জ্ঞানমূলক", "stem": "১০০ মি² কত 'এ'র (are)?", "options": ["১০০ এ", "১।০ এ", "১০।০ এ", "০।১ এ"], "answer": 1, "explanation": "১ এ = ১০০ মি²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনক্ষেত্রের একধারের দৈর্ঘ্য ৩ মি। সমগ্র পৃষ্ঠের ক্ষেত্রফল কত?", "options": ["54 মি²", "36 মি²", "36 মি²", "9 মি²"], "answer": 0, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনআয়ত এর দৈর্ঘ্য ৬ মি, প্রস্থ ৪ মি ও উচ্চতা ৩ মি। TSA কত?", "options": ["72 মি²", "54 মি²", "96 মি²", "108 মি²"], "answer": 3, "explanation": "ঘনআয়তের TSA = 2(lw + wh + hl)।"}, {"level": "জ্ঞানমূলক", "stem": "৯০০ মি² কত 'এ'র (are)?", "options": ["৯০০ এ", "৯০।০ এ", "০।৯ এ", "৯।০ এ"], "answer": 3, "explanation": "১ এ = ১০০ মি²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনক্ষেত্রের একধারের দৈর্ঘ্য ৫ মি। সমগ্র পৃষ্ঠের ক্ষেত্রফল কত?", "options": ["150 মি²", "100 মি²", "25 মি²", "60 মি²"], "answer": 0, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০ মি ও প্রস্থ ৬ মি। ক্ষেত্রফল কত?", "options": ["120 মি²", "14 মি²", "60 মি²", "26 মি²"], "answer": 0, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি বৃত্তের ব্যাসার্ধ ৩ মি। ক্ষেত্রফল আনুমানিক কত? (π≈3.14)", "options": ["9 মি²", "28.26 মি²", "18.84 মি²", "18.84 মি²"], "answer": 1, "explanation": "বৃত্তের ক্ষেত্রফল = πr²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ২৫ মি ও প্রস্থ ৮ মি। ক্ষেত্রফল কত?", "options": ["33 মি²", "200 মি²", "17 মি²", "100 মি²"], "answer": 1, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি বৃত্তের ব্যাসার্ধ ৫ মি। ক্ষেত্রফল আনুমানিক কত? (π≈3.14)", "options": ["31.4 মি²", "31.4 মি²", "25 মি²", "78.5 মি²"], "answer": 3, "explanation": "বৃত্তের ক্ষেত্রফল = πr²।"}, {"level": "জ্ঞানমূলক", "stem": "৯০০ মি² কত 'এ'র (are)?", "options": ["৯০।০ এ", "৯।০ এ", "৯০০ এ", "০।৯ এ"], "answer": 1, "explanation": "১ এ = ১০০ মি²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ৩০ মি ও প্রস্থ ৬ মি। ক্ষেত্রফল কত?", "options": ["180 মি²", "24 মি²", "90 মি²", "36 মি²"], "answer": 0, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনক্ষেত্রের একধারের দৈর্ঘ্য ৬ মি। সমগ্র পৃষ্ঠের ক্ষেত্রফল কত?", "options": ["36 মি²", "216 মি²", "72 মি²", "144 মি²"], "answer": 1, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ৩০ মি ও প্রস্থ ১০ মি। ক্ষেত্রফল কত?", "options": ["300 মি²", "40 মি²", "20 মি²", "150 মি²"], "answer": 0, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনআয়ত এর দৈর্ঘ্য ১০ মি, প্রস্থ ৬ মি ও উচ্চতা ৪ মি। TSA কত?", "options": ["240 মি²", "240 মি²", "248 মি²", "124 মি²"], "answer": 2, "explanation": "ঘনআয়তের TSA = 2(lw + wh + hl)।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনআয়ত এর দৈর্ঘ্য ১০ মি, প্রস্থ ৬ মি ও উচ্চতা ৪ মি। TSA কত?", "options": ["240 মি²", "124 মি²", "240 মি²", "248 মি²"], "answer": 3, "explanation": "ঘনআয়তের TSA = 2(lw + wh + hl)।"}, {"level": "জ্ঞানমূলক", "stem": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১৫ মি ও প্রস্থ ৮ মি। ক্ষেত্রফল কত?", "options": ["7 মি²", "60 মি²", "23 মি²", "120 মি²"], "answer": 3, "explanation": "আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।"}, {"level": "জ্ঞানমূলক", "stem": "একটি ঘনআয়ত এর দৈর্ঘ্য ১০ মি, প্রস্থ ৬ মি ও উচ্চতা ৪ মি। TSA কত?", "options": ["240 মি²", "248 মি²", "240 মি²", "124 মি²"], "answer": 1, "explanation": "ঘনআয়তের TSA = 2(lw + wh + hl)।"}, {"level": "অনুধাবন", "stem": "একটি ত্রিভুজের ক্ষেত্রফল ১৮০ মি² এবং ভূমি ১৮ মি। উচ্চতা কত?", "options": ["10 মি", "10 মি", "20 মি", "1620 মি"], "answer": 2, "explanation": "এখানে h = 2×ক্ষেত্রফল ÷ ভূমি।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ২ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["৪ গুণ", "২ গুণ", "৪ গুণ", "৮ গুণ"], "answer": 0, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১৬০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["32 মি", "48 মি", "40 মি", "40 মি"], "answer": 1, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১২০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["30 মি", "24 মি", "30 মি", "36 মি"], "answer": 3, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ২ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["৮ গুণ", "৪ গুণ", "২ গুণ", "৪ গুণ"], "answer": 1, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১০০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["25 মি", "20 মি", "25 মি", "30 মি"], "answer": 3, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "একটি ত্রিভুজের ক্ষেত্রফল ১৪৪ মি² এবং ভূমি ১২ মি। উচ্চতা কত?", "options": ["12 মি", "24 মি", "864 মি", "12 মি"], "answer": 1, "explanation": "এখানে h = 2×ক্ষেত্রফল ÷ ভূমি।"}, {"level": "অনুধাবন", "stem": "ঘনক্ষেত্রের সমগ্র পৃষ্ঠের ক্ষেত্রফল (TSA) এর সূত্র কোনটি?", "options": ["6a²", "2(l+w)", "lw", "πr²"], "answer": 0, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ২ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["৪ গুণ", "৮ গুণ", "৪ গুণ", "২ গুণ"], "answer": 0, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ৪ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["১৬ গুণ", "৬৪ গুণ", "৪ গুণ", "৮ গুণ"], "answer": 0, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি ত্রিভুজের ক্ষেত্রফল ১৪৪ মি² এবং ভূমি ১২ মি। উচ্চতা কত?", "options": ["864 মি", "12 মি", "12 মি", "24 মি"], "answer": 3, "explanation": "এখানে h = 2×ক্ষেত্রফল ÷ ভূমি।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১৬০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["32 মি", "40 মি", "40 মি", "48 মি"], "answer": 3, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১০০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["20 মি", "25 মি", "30 মি", "25 মি"], "answer": 2, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "ঘনক্ষেত্রের সমগ্র পৃষ্ঠের ক্ষেত্রফল (TSA) এর সূত্র কোনটি?", "options": ["6a²", "2(l+w)", "lw", "πr²"], "answer": 0, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ২ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["৪ গুণ", "৮ গুণ", "৪ গুণ", "২ গুণ"], "answer": 0, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১২০ মি এবং দৈর্ঘ্য:প্রস্থ = ৫:৩। দৈর্ঘ্য কত?", "options": ["30 মি", "30 মি", "37 মি", "22 মি"], "answer": 2, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "অনুধাবন", "stem": "একটি সমরূপ আয়তক্ষেত্রের সকল দৈর্ঘ্য ৩ গুণ বাড়ালে তার ক্ষেত্রফল কত গুণ বাড়বে?", "options": ["৯ গুণ", "৬ গুণ", "৩ গুণ", "২৭ গুণ"], "answer": 0, "explanation": "স্কেল ফ্যাক্টর k হলে ক্ষেত্রফল k² গুণ।"}, {"level": "অনুধাবন", "stem": "একটি ত্রিভুজের ক্ষেত্রফল ১০৮ মি² এবং ভূমি ১২ মি। উচ্চতা কত?", "options": ["18 মি", "9 মি", "648 মি", "9 মি"], "answer": 0, "explanation": "এখানে h = 2×ক্ষেত্রফল ÷ ভূমি।"}, {"level": "অনুধাবন", "stem": "একটি ত্রিভুজের ক্ষেত্রফল ১৪৪ মি² এবং ভূমি ১২ মি। উচ্চতা কত?", "options": ["24 মি", "12 মি", "864 মি", "12 মি"], "answer": 0, "explanation": "এখানে h = 2×ক্ষেত্রফল ÷ ভূমি।"}, {"level": "অনুধাবন", "stem": "একটি আয়তক্ষেত্রের পরিসীমা ১২০ মি এবং দৈর্ঘ্য:প্রস্থ = ৩:২। দৈর্ঘ্য কত?", "options": ["30 মি", "36 মি", "24 মি", "30 মি"], "answer": 1, "explanation": "P=2(L+W); অনুপাত থেকে L নির্ণয়।"}, {"level": "প্রয়োগ", "stem": "একটি আয়তাকার পার্কের দৈর্ঘ্য ১০০ মি ও প্রস্থ ৬০ মি। পার্কটির চারদিকে একবার প্রদক্ষিণ করলে কত মিটার হাঁটা হবে?", "options": ["160 মি", "6000 মি", "80 মি", "320 মি"], "answer": 3, "explanation": "পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "একটি আয়তাকার পার্কের দৈর্ঘ্য ৮০ মি ও প্রস্থ ৪০ মি। পার্কটির চারদিকে একবার প্রদক্ষিণ করলে কত মিটার হাঁটা হবে?", "options": ["240 মি", "3200 মি", "120 মি", "60 মি"], "answer": 0, "explanation": "পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "১৫ মি × ৩ মি দেয়ালে ২টি ১ মি×২ মি জানালা আছে। রঙ করার খরচ ১২ টাকা/মি² হলে মোট খরচ কত?", "options": ["588 টাকা", "540 টাকা", "492 টাকা", "246 টাকা"], "answer": 2, "explanation": "রঙের ক্ষেত্রফল = মোট দেয়াল − জানালা; খরচ = ক্ষেত্রফল×হার।"}, {"level": "প্রয়োগ", "stem": "৬০ মি × ৪০ মি ক্ষেত্র ঘিরতে প্রতি মি ২৫০ টাকা হলে মোট খরচ কত?", "options": ["50000 টাকা", "600000 টাকা", "25000 টাকা", "25000 টাকা"], "answer": 0, "explanation": "বেড়া = পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "১২ মি × ৩ মি দেয়ালে ৩টি ১ মি×২ মি জানালা আছে। রঙ করার খরচ ১২ টাকা/মি² হলে মোট খরচ কত?", "options": ["432 টাকা", "180 টাকা", "504 টাকা", "360 টাকা"], "answer": 3, "explanation": "রঙের ক্ষেত্রফল = মোট দেয়াল − জানালা; খরচ = ক্ষেত্রফল×হার।"}, {"level": "প্রয়োগ", "stem": "৫ মি প্রান্তের একটি ঘন বাক্স মোড়াতে সর্বনিম্ন কাগজ কত মি² লাগবে?", "options": ["25 মি²", "100 মি²", "60 মি²", "150 মি²"], "answer": 3, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৫০ মি ও উচ্চতা ১২ মি। ক্ষেত্রফল কত?", "options": ["300 মি²", "38 মি²", "62 মি²", "600 মি²"], "answer": 3, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "১২ মি × ৩ মি দেয়ালে ২টি ১ মি×২ মি জানালা আছে। রঙ করার খরচ ১২ টাকা/মি² হলে মোট খরচ কত?", "options": ["432 টাকা", "480 টাকা", "384 টাকা", "192 টাকা"], "answer": 2, "explanation": "রঙের ক্ষেত্রফল = মোট দেয়াল − জানালা; খরচ = ক্ষেত্রফল×হার।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৫০ মি ও উচ্চতা ১২ মি। ক্ষেত্রফল কত?", "options": ["38 মি²", "62 মি²", "300 মি²", "600 মি²"], "answer": 3, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "৫০ মি × ৩০ মি ক্ষেত্র ঘিরতে প্রতি মি ২৫০ টাকা হলে মোট খরচ কত?", "options": ["40000 টাকা", "20000 টাকা", "20000 টাকা", "375000 টাকা"], "answer": 0, "explanation": "বেড়া = পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "১০ মি × ৪ মি দেয়ালে ৩টি ১ মি×২ মি জানালা আছে। রঙ করার খরচ ১৫ টাকা/মি² হলে মোট খরচ কত?", "options": ["600 টাকা", "255 টাকা", "510 টাকা", "690 টাকা"], "answer": 2, "explanation": "রঙের ক্ষেত্রফল = মোট দেয়াল − জানালা; খরচ = ক্ষেত্রফল×হার।"}, {"level": "প্রয়োগ", "stem": "একটি ত্রিভুজাকার ক্ষেত্রের ভূমি ২৪ মি ও উচ্চতা ১৮ মি। ক্ষেত্রফল কত?", "options": ["432 মি²", "42 মি²", "6 মি²", "216 মি²"], "answer": 3, "explanation": "ত্রিভুজের ক্ষেত্রফল = ½×ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৪০ মি ও উচ্চতা ১২ মি। ক্ষেত্রফল কত?", "options": ["240 মি²", "28 মি²", "480 মি²", "52 মি²"], "answer": 2, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "৬০ মি × ৪০ মি ক্ষেত্র ঘিরতে প্রতি মি ২০০ টাকা হলে মোট খরচ কত?", "options": ["40000 টাকা", "480000 টাকা", "20000 টাকা", "20000 টাকা"], "answer": 0, "explanation": "বেড়া = পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৫০ মি ও উচ্চতা ১৮ মি। ক্ষেত্রফল কত?", "options": ["32 মি²", "450 মি²", "68 মি²", "900 মি²"], "answer": 3, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "৪ মি প্রান্তের একটি ঘন বাক্স মোড়াতে সর্বনিম্ন কাগজ কত মি² লাগবে?", "options": ["16 মি²", "96 মি²", "48 মি²", "64 মি²"], "answer": 1, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "প্রয়োগ", "stem": "একটি আয়তাকার পার্কের দৈর্ঘ্য ১২০ মি ও প্রস্থ ৬০ মি। পার্কটির চারদিকে একবার প্রদক্ষিণ করলে কত মিটার হাঁটা হবে?", "options": ["360 মি", "7200 মি", "90 মি", "180 মি"], "answer": 0, "explanation": "পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৩০ মি ও উচ্চতা ১৮ মি। ক্ষেত্রফল কত?", "options": ["12 মি²", "270 মি²", "540 মি²", "48 মি²"], "answer": 2, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৪০ মি ও উচ্চতা ১৫ মি। ক্ষেত্রফল কত?", "options": ["55 মি²", "300 মি²", "25 মি²", "600 মি²"], "answer": 3, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "৫০ মি × ৩০ মি ক্ষেত্র ঘিরতে প্রতি মি ২০০ টাকা হলে মোট খরচ কত?", "options": ["16000 টাকা", "300000 টাকা", "32000 টাকা", "16000 টাকা"], "answer": 2, "explanation": "বেড়া = পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "১০ মি × ৪ মি দেয়ালে ৩টি ১ মি×২ মি জানালা আছে। রঙ করার খরচ ১৫ টাকা/মি² হলে মোট খরচ কত?", "options": ["600 টাকা", "690 টাকা", "255 টাকা", "510 টাকা"], "answer": 3, "explanation": "রঙের ক্ষেত্রফল = মোট দেয়াল − জানালা; খরচ = ক্ষেত্রফল×হার।"}, {"level": "প্রয়োগ", "stem": "৪ মি প্রান্তের একটি ঘন বাক্স মোড়াতে সর্বনিম্ন কাগজ কত মি² লাগবে?", "options": ["16 মি²", "48 মি²", "64 মি²", "96 মি²"], "answer": 3, "explanation": "ঘনক্ষেত্রের TSA = 6a²।"}, {"level": "প্রয়োগ", "stem": "একটি ত্রিভুজাকার ক্ষেত্রের ভূমি ১৮ মি ও উচ্চতা ১২ মি। ক্ষেত্রফল কত?", "options": ["6 মি²", "108 মি²", "216 মি²", "30 মি²"], "answer": 1, "explanation": "ত্রিভুজের ক্ষেত্রফল = ½×ভূমি×উচ্চতা।"}, {"level": "প্রয়োগ", "stem": "৫০ মি × ৩০ মি ক্ষেত্র ঘিরতে প্রতি মি ২০০ টাকা হলে মোট খরচ কত?", "options": ["16000 টাকা", "16000 টাকা", "300000 টাকা", "32000 টাকা"], "answer": 3, "explanation": "বেড়া = পরিসীমা = 2(L+W)।"}, {"level": "প্রয়োগ", "stem": "একটি সমান্তরিক জমির ভূমি ৫০ মি ও উচ্চতা ১২ মি। ক্ষেত্রফল কত?", "options": ["38 মি²", "62 মি²", "600 মি²", "300 মি²"], "answer": 2, "explanation": "সমান্তরিকের ক্ষেত্রফল = ভূমি×উচ্চতা।"}, {"level": "বিশ্লেষণ", "stem": "দৈর্ঘ্য ২ গুণ ও প্রস্থ ৩ গুণ করলে ক্ষেত্রফল কত গুণ বৃদ্ধি পায়?", "options": ["৬ গুণ", "৫ গুণ", "২ গুণ", "৩ গুণ"], "answer": 0, "explanation": "ক্ষেত্রফল গুণক = 2×3 = 6।"}, {"level": "বিশ্লেষণ", "stem": "একটি 'L' আকৃতি: ২০×১৫ মি হতে ৮×৫ মি কেটে নেওয়া হয়েছে। নতুন ক্ষেত্রফল কত?", "options": ["260 মি²", "340 মি²", "40 মি²", "300 মি²"], "answer": 0, "explanation": "মোট − কাটা অংশ।"}, {"level": "বিশ্লেষণ", "stem": "দৈর্ঘ্য ২ গুণ ও প্রস্থ ৩ গুণ করলে ক্ষেত্রফল কত গুণ বৃদ্ধি পায়?", "options": ["৬ গুণ", "৫ গুণ", "২ গুণ", "৩ গুণ"], "answer": 0, "explanation": "ক্ষেত্রফল গুণক = 2×3 = 6।"}, {"level": "বিশ্লেষণ", "stem": "একটি সমান্তরিকের ক্ষেত্রফল ৬০০ মি² ও ভূমি ২৫ মি। উচ্চতা নির্ণয় কর।", "options": ["12 মি", "24 মি", "12 মি", "15000 মি"], "answer": 1, "explanation": "h = ক্ষেত্রফল ÷ ভূমি।"}, {"level": "বিশ্লেষণ", "stem": "দৈর্ঘ্য ২ গুণ ও প্রস্থ ৩ গুণ করলে ক্ষেত্রফল কত গুণ বৃদ্ধি পায়?", "options": ["৬ গুণ", "৫ গুণ", "২ গুণ", "৩ গুণ"], "answer": 0, "explanation": "ক্ষেত্রফল গুণক = 2×3 = 6।"}, {"level": "বিশ্লেষণ", "stem": "একটি 'L' আকৃতি: ২০×১৫ মি হতে ৮×৫ মি কেটে নেওয়া হয়েছে। নতুন ক্ষেত্রফল কত?", "options": ["300 মি²", "40 মি²", "260 মি²", "340 মি²"], "answer": 2, "explanation": "মোট − কাটা অংশ।"}, {"level": "বিশ্লেষণ", "stem": "দৈর্ঘ্য ২ গুণ ও প্রস্থ ৩ গুণ করলে ক্ষেত্রফল কত গুণ বৃদ্ধি পায়?", "options": ["৬ গুণ", "৫ গুণ", "২ গুণ", "৩ গুণ"], "answer": 0, "explanation": "ক্ষেত্রফল গুণক = 2×3 = 6।"}, {"level": "বিশ্লেষণ", "stem": "একই ১৬০০ মি² ক্ষেত্র: (ক) বর্গক্ষেত্র (খ) ৮০×২০ আয়তক্ষেত্র। প্রতি মি ১৫০ টাকা—কোথায় বেড়ার খরচ কম?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "সমান", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "বর্গক্ষেত্রের পরিসীমা 160 < আয়তক্ষেত্রের 200।"}, {"level": "বিশ্লেষণ", "stem": "একই ১৬০০ মি² ক্ষেত্র: (ক) বর্গক্ষেত্র (খ) ৮০×২০ আয়তক্ষেত্র। প্রতি মি ১৫০ টাকা—কোথায় বেড়ার খরচ কম?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "সমান", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "বর্গক্ষেত্রের পরিসীমা 160 < আয়তক্ষেত্রের 200।"}, {"level": "বিশ্লেষণ", "stem": "একটি সমান্তরিকের ক্ষেত্রফল ৬০০ মি² ও ভূমি ২০ মি। উচ্চতা নির্ণয় কর।", "options": ["12000 মি", "15 মি", "15 মি", "30 মি"], "answer": 3, "explanation": "h = ক্ষেত্রফল ÷ ভূমি।"}, {"level": "বিশ্লেষণ", "stem": "দৈর্ঘ্য ২ গুণ ও প্রস্থ ৩ গুণ করলে ক্ষেত্রফল কত গুণ বৃদ্ধি পায়?", "options": ["৬ গুণ", "৫ গুণ", "২ গুণ", "৩ গুণ"], "answer": 0, "explanation": "ক্ষেত্রফল গুণক = 2×3 = 6।"}, {"level": "বিশ্লেষণ", "stem": "একই ১৬০০ মি² ক্ষেত্র: (ক) বর্গক্ষেত্র (খ) ৮০×২০ আয়তক্ষেত্র। প্রতি মি ১৫০ টাকা—কোথায় বেড়ার খরচ কম?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "সমান", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "বর্গক্ষেত্রের পরিসীমা 160 < আয়তক্ষেত্রের 200।"}, {"level": "বিশ্লেষণ", "stem": "একই ১৬০০ মি² ক্ষেত্র: (ক) বর্গক্ষেত্র (খ) ৮০×২০ আয়তক্ষেত্র। প্রতি মি ১৫০ টাকা—কোথায় বেড়ার খরচ কম?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "সমান", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "বর্গক্ষেত্রের পরিসীমা 160 < আয়তক্ষেত্রের 200।"}, {"level": "বিশ্লেষণ", "stem": "একটি 'L' আকৃতি: ২০×১৫ মি হতে ৮×৫ মি কেটে নেওয়া হয়েছে। নতুন ক্ষেত্রফল কত?", "options": ["260 মি²", "340 মি²", "300 মি²", "40 মি²"], "answer": 0, "explanation": "মোট − কাটা অংশ।"}, {"level": "বিশ্লেষণ", "stem": "একই ১৬০০ মি² ক্ষেত্র: (ক) বর্গক্ষেত্র (খ) ৮০×২০ আয়তক্ষেত্র। প্রতি মি ১৫০ টাকা—কোথায় বেড়ার খরচ কম?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "সমান", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "বর্গক্ষেত্রের পরিসীমা 160 < আয়তক্ষেত্রের 200।"}, {"level": "সৃজন/সংযোজন", "stem": "১০০ মি বেড়ায় সর্বাধিক ৫০০ মি² পর্যন্ত আয়তাকার বাগান—কোন দৈর্ঘ্য×প্রস্থ নিলে ক্ষেত্রফল সর্বাধিক (সীমার ভেতরে)?", "options": ["১৮ মি × ২৭ মি", "২৫ মি × ২৫ মি", "২২ মি × ২৩ মি", "২০ মি × ২৫ মি"], "answer": 3, "explanation": "পরিসীমা নির্দিষ্টে ক্ষেত্রফল সর্বাধিকের দিকে বর্গক্ষেত্র-সদৃশ অনুপাত ভাল।"}, {"level": "সৃজন/সংযোজন", "stem": "২০০ মি² দেয়ালের উপরের ১০০ মি² এ ১৫০ টাকা/মি² ও বাকি অংশে ১৮০ টাকা/মি²—মোট খরচ কত?", "options": ["30000 টাকা", "34000 টাকা", "33000 টাকা", "36000 টাকা"], "answer": 2, "explanation": "মোট খরচ = অংশভেদে (ক্ষেত্রফল×হার) এর যোগফল।"}, {"level": "সৃজন/সংযোজন", "stem": "২০০ মি² দেয়ালের উপরের ১০০ মি² এ ১৫০ টাকা/মি² ও বাকি অংশে ১৮০ টাকা/মি²—মোট খরচ কত?", "options": ["33000 টাকা", "36000 টাকা", "30000 টাকা", "34000 টাকা"], "answer": 0, "explanation": "মোট খরচ = অংশভেদে (ক্ষেত্রফল×হার) এর যোগফল।"}, {"level": "সৃজন/সংযোজন", "stem": "৯০০ মি² জমি সমান ক্ষেত্রফলের দুই সমান্তরিক ভাগে কাটতে একটি ভাগের ভূমি দ্বিগুণ করলে উচ্চতা কীভাবে বদলাতে হবে?", "options": ["উচ্চতা অর্ধেক করতে হবে", "উচ্চতা দ্বিগুণ করতে হবে", "উচ্চতা অপরিবর্তিত", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "A=bh স্থির রাখতে b দ্বিগুণ হলে h অর্ধেক।"}, {"level": "সৃজন/সংযোজন", "stem": "২০০ মি² দেয়ালের উপরের ১০০ মি² এ ১৫০ টাকা/মি² ও বাকি অংশে ১৮০ টাকা/মি²—মোট খরচ কত?", "options": ["36000 টাকা", "34000 টাকা", "30000 টাকা", "33000 টাকা"], "answer": 3, "explanation": "মোট খরচ = অংশভেদে (ক্ষেত্রফল×হার) এর যোগফল।"}, {"level": "সৃজন/সংযোজন", "stem": "কোন নেটটি ভাঁজ করলে ঘনক্ষেত্র গঠিত হবে?", "options": ["যেখানে ৬টি সমবর্গ, সঠিক ক্রস বিন্যাসে", "৩×২ আয়তক্ষেত্র নেট", "৫টি মুখের নেট", "যেকোনো ৬টি বর্গ"], "answer": 0, "explanation": "ঘনক্ষেত্রের বৈধ নেটে ৬টি বর্গ নির্দিষ্ট বিন্যাসে থাকে।"}, {"level": "সৃজন/সংযোজন", "stem": "১০০ মি বেড়ায় সর্বাধিক ৫০০ মি² পর্যন্ত আয়তাকার বাগান—কোন দৈর্ঘ্য×প্রস্থ নিলে ক্ষেত্রফল সর্বাধিক (সীমার ভেতরে)?", "options": ["২২ মি × ২৩ মি", "১৮ মি × ২৭ মি", "২০ মি × ২৫ মি", "২৫ মি × ২৫ মি"], "answer": 2, "explanation": "পরিসীমা নির্দিষ্টে ক্ষেত্রফল সর্বাধিকের দিকে বর্গক্ষেত্র-সদৃশ অনুপাত ভাল।"}, {"level": "সৃজন/সংযোজন", "stem": "কোন নেটটি ভাঁজ করলে ঘনক্ষেত্র গঠিত হবে?", "options": ["যেখানে ৬টি সমবর্গ, সঠিক ক্রস বিন্যাসে", "৩×২ আয়তক্ষেত্র নেট", "৫টি মুখের নেট", "যেকোনো ৬টি বর্গ"], "answer": 0, "explanation": "ঘনক্ষেত্রের বৈধ নেটে ৬টি বর্গ নির্দিষ্ট বিন্যাসে থাকে।"}, {"level": "সৃজন/সংযোজন", "stem": "৯০০ মি² জমি সমান ক্ষেত্রফলের দুই সমান্তরিক ভাগে কাটতে একটি ভাগের ভূমি দ্বিগুণ করলে উচ্চতা কীভাবে বদলাতে হবে?", "options": ["উচ্চতা অর্ধেক করতে হবে", "উচ্চতা দ্বিগুণ করতে হবে", "উচ্চতা অপরিবর্তিত", "নির্ণয় সম্ভব নয়"], "answer": 0, "explanation": "A=bh স্থির রাখতে b দ্বিগুণ হলে h অর্ধেক।"}, {"level": "সৃজন/সংযোজন", "stem": "১০০ মি বেড়ায় সর্বাধিক ৫০০ মি² পর্যন্ত আয়তাকার বাগান—কোন দৈর্ঘ্য×প্রস্থ নিলে ক্ষেত্রফল সর্বাধিক (সীমার ভেতরে)?", "options": ["২০ মি × ২৫ মি", "২২ মি × ২৩ মি", "২৫ মি × ২৫ মি", "১৮ মি × ২৭ মি"], "answer": 0, "explanation": "পরিসীমা নির্দিষ্টে ক্ষেত্রফল সর্বাধিকের দিকে বর্গক্ষেত্র-সদৃশ অনুপাত ভাল।"}, {"level": "মূল্যায়ন", "stem": "উপাদান সাশ্রয়ে ছোট বাক্স (ধার ১০ মি) নাকি বড় বাক্স (ধার ১২ মি) বানালে কম কাগজ লাগবে?", "options": ["ছোট বাক্স (ধার ১০ মি)", "বড় বাক্স (ধার ১২ মি)", "দু’টিতে সমান", "তথ্য অপ্রতুল"], "answer": 0, "explanation": "TSA ছোট হলে কাগজ কম লাগে; 6×10² < 6×12²।"}, {"level": "মূল্যায়ন", "stem": "১০০০ মি² ক্ষেত্রের জন্য কোন আকৃতি নিলে বেড়ার দৈর্ঘ্য কম হবে—বর্গক্ষেত্র নাকি ৫০×২০ মি আয়তক্ষেত্র?", "options": ["বর্গক্ষেত্র", "আয়তক্ষেত্র", "দু'টিই সমান", "তথ্য অপ্রতুল"], "answer": 0, "explanation": "সমান ক্ষেত্রফলে বর্গক্ষেত্রের পরিসীমা সর্বনিম্ন (126.48 < 140)।"}, {"level": "মূল্যায়ন", "stem": "উপাদান সাশ্রয়ে ছোট বাক্স (ধার ১০ মি) নাকি বড় বাক্স (ধার ১২ মি) বানালে কম কাগজ লাগবে?", "options": ["ছোট বাক্স (ধার ১০ মি)", "বড় বাক্স (ধার ১২ মি)", "দু’টিতে সমান", "তথ্য অপ্রতুল"], "answer": 0, "explanation": "TSA ছোট হলে কাগজ কম লাগে; 6×10² < 6×12²।"}, {"level": "মূল্যায়ন", "stem": "পরিসীমা সর্বোচ্চ ২০০ মি—কোন নকশা গ্রহণযোগ্য? (ক) ৬০×৪০ (খ) ৮০×৩০", "options": ["৬০×৪০", "৮০×৩০", "উভয়ই", "কোনোটাই নয়"], "answer": 0, "explanation": "2(L+W) ≤ সীমা হলে গ্রহণযোগ্য।"}, {"level": "মূল্যায়ন", "stem": "উপাদান সাশ্রয়ে ছোট বাক্স (ধার ১০ মি) নাকি বড় বাক্স (ধার ১২ মি) বানালে কম কাগজ লাগবে?", "options": ["ছোট বাক্স (ধার ১০ মি)", "বড় বাক্স (ধার ১২ মি)", "দু’টিতে সমান", "তথ্য অপ্রতুল"], "answer": 0, "explanation": "TSA ছোট হলে কাগজ কম লাগে; 6×10² < 6×12²।"}];
+
+// Utilities
+const toBn = s => String(s).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const labels = ["ক","খ","গ","ঘ"];
+const pad2 = n => (n<10?"0":"") + n;
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+// Build quiz state
+let state = {
+  order: [],            // shuffled question indices
+  optOrder: {},        // per q: shuffled option indices
+  answers: {},         // qIndex -> chosen option idx (0..3)
+  flags: {},           // qIndex -> true/false
+  current: 0,
+  remainingSec: 90*60,
+  finished: false
+};
+
+const STORAGE_KEY = "measurement_quiz_bn_v1";
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function loadState(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return false;
+  try{ const s = JSON.parse(raw);
+    // basic validation
+    if(!Array.isArray(s.order) || typeof s.remainingSec!=="number") return false;
+    state = s;
+    return true;
+  }catch(e){ console.warn(e); return false; }
+}
+function resetState(){
+  // init new
+  state.order = Array.from(DATA.keys?DATA.keys():Array(DATA.length).keys());
+  state.order = Array.from({length: DATA.length}, (_,i)=>i);
+  shuffle(state.order);
+  state.optOrder = {}
+  state.answers = {}
+  state.flags = {}
+  state.current = 0;
+  state.remainingSec = 90*60;
+  state.finished = false;
+  // create random option orders
+  state.order.forEach(qi=>{
+    const arr = [0,1,2,3]; shuffle(arr);
+    state.optOrder[qi] = arr;
+  });
+  saveState();
+}
+
+function bnTime(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return toBn(m)+":" + toBn(pad2(s));
+}
+
+const elStart = document.getElementById("screen-start");
+const elQuiz = document.getElementById("screen-quiz");
+const elSummary = document.getElementById("screen-summary");
+const elReview = document.getElementById("screen-review");
+
+const qStem = document.getElementById("qStem");
+const options = document.getElementById("options");
+const qIndexBn = document.getElementById("qIndexBn");
+const qTotalBn = document.getElementById("qTotalBn");
+const levelBadge = document.getElementById("levelBadge");
+const timerEl = document.getElementById("timer");
+const progBar = document.getElementById("progBar");
+const progText = document.getElementById("progText");
+const jumpGrid = document.getElementById("jumpGrid");
+
+qTotalBn.textContent = toBn(DATA.length);
+
+function renderQuestion(){
+  const qi = state.order[state.current];
+  const q = DATA[qi];
+  // level badge
+  const cls = "badge level-" + q.level.replace("/","\/");
+  levelBadge.className = cls + " badge";
+  levelBadge.textContent = q.level;
+  // stem
+  qStem.textContent = q.stem;
+  // options
+  options.innerHTML = "";
+  const ord = state.optOrder[qi];
+  ord.forEach((origOptIdx, i)=>{
+    const optText = q.options[origOptIdx];
+    const div = document.createElement("label");
+    div.className = "option";
+    div.innerHTML = `<input type="radio" name="opt" value="${origOptIdx}" /> <div><strong>${labels[i]})</strong> ${optText}</div>`;
+    const input = div.querySelector("input");
+    const saved = state.answers[qi];
+    if(saved===origOptIdx) input.checked = true;
+    input.addEventListener("change", ()=>{ state.answers[qi] = origOptIdx; updateProgress(); saveState(); });
+    options.appendChild(div);
+  });
+  // index
+  qIndexBn.textContent = toBn(state.current+1);
+  // grid highlight
+  Array.from(jumpGrid.children).forEach((btn, idx)=>{
+    btn.style.outline = (idx===state.current) ? "2px solid var(--accent)" : "none";
+  });
+}
+
+function updateProgress(){
+  const ansCount = Object.keys(state.answers).length;
+  const pct = Math.round(100*ansCount/DATA.length);
+  progBar.style.width = pct + "%";
+  progText.textContent = "অগ্রগতি " + toBn(pct) + "%";
+  // update grid classes
+  Array.from(jumpGrid.children).forEach((btn, idx)=>{
+    const qi = state.order[idx];
+    btn.classList.toggle("answered", state.answers.hasOwnProperty(qi));
+    btn.classList.toggle("flagged", !!state.flags[qi]);
+  });
+}
+
+function buildGrid(){
+  jumpGrid.innerHTML = "";
+  for(let i=0;i<DATA.length;i++){ 
+    const btn = document.createElement("button");
+    btn.textContent = toBn(i+1);
+    btn.addEventListener("click", ()=>{ state.current=i; saveState(); renderQuestion(); });
+    jumpGrid.appendChild(btn);
+  }
+  updateProgress();
+}
+
+let tickHandle = null;
+function startTimer(){
+  if(tickHandle) clearInterval(tickHandle);
+  tickHandle = setInterval(()=>{
+    if(state.finished) { clearInterval(tickHandle); return; }
+    state.remainingSec -= 1;
+    if(state.remainingSec<=0){ state.remainingSec=0; finishQuiz(); }
+    timerEl.textContent = bnTime(state.remainingSec);
+    saveState();
+  }, 1000);
+}
+
+// Buttons
+document.getElementById("btnStart").addEventListener("click", ()=>{ elStart.classList.add("hide"); elQuiz.classList.remove("hide"); if(Object.keys(state.optOrder).length===0) resetState(); buildGrid(); renderQuestion(); startTimer(); });
+document.getElementById("btnReset").addEventListener("click", ()=>{ localStorage.removeItem(STORAGE_KEY); alert("রিসেট সম্পন্ন।"); location.reload(); });
+document.getElementById("btnPrev").addEventListener("click", ()=>{ if(state.current>0) { state.current--; saveState(); renderQuestion(); } });
+document.getElementById("btnNext").addEventListener("click", ()=>{ if(state.current<DATA.length-1) { state.current++; saveState(); renderQuestion(); } });
+document.getElementById("btnFlag").addEventListener("click", ()=>{ const qi = state.order[state.current]; state.flags[qi] = !state.flags[qi]; saveState(); updateProgress(); });
+document.getElementById("btnFinish").addEventListener("click", ()=>{ if(confirm("ফিনিশ করতে চাচ্ছেন? জমা দেওয়ার পরে স্কোর হবে।")) finishQuiz(); });
+document.getElementById("btnReview").addEventListener("click", ()=>{ showReview(); });
+document.getElementById("btnBackSummary").addEventListener("click", ()=>{ elReview.classList.add("hide"); elSummary.classList.remove("hide"); });
+document.getElementById("btnRestart").addEventListener("click", ()=>{ localStorage.removeItem(STORAGE_KEY); location.reload(); });
+
+// Finish & Summary
+let chartRef = null;
+function finishQuiz(){
+  state.finished = true; saveState();
+  elQuiz.classList.add("hide"); elSummary.classList.remove("hide");
+  let correct=0, wrong=0, blank=0;
+  DATA.forEach((q, idx)=>{
+    const qi = idx;
+    const chosen = state.answers[qi];
+    if(chosen===undefined) blank++;
+    else if(chosen===q.answer) correct++;
+    else wrong++;
+  });
+  const score = (correct*1 - wrong*0.25).toFixed(2);
+  document.getElementById("sumCorrect").textContent = toBn(correct);
+  document.getElementById("sumWrong").textContent = toBn(wrong);
+  document.getElementById("sumBlank").textContent = toBn(blank);
+  document.getElementById("sumScore").textContent = toBn(score);
+
+  // Chart
+  if(chartRef) chartRef.destroy();
+  const ctx = document.getElementById("chart").getContext("2d");
+  chartRef = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['সঠিক','ভুল','উত্তরহীন'],
+      datasets: [{ data: [correct, wrong, blank] }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+function showReview(){
+  elSummary.classList.add("hide"); elReview.classList.remove("hide");
+  const box = document.getElementById("reviewList");
+  box.innerHTML = "";
+  DATA.forEach((q, idx)=>{
+    const chosen = state.answers[idx];
+    const correctIdx = q.answer;
+    const chosenLabel = chosen===undefined ? "—" : labels[[0,1,2,3].indexOf(chosen)];
+    const correctLabel = labels[[0,1,2,3].indexOf(correctIdx)];
+    const block = document.createElement("div");
+    block.className = "card"; block.style.margin="10px 0";
+    block.innerHTML = `
+      <div class="small"><span class="badge level-${q.level.replace('/','\/')}">${q.level}</span> প্রশ্ন ${toBn(idx+1)}</div>
+      <div style="margin-top:6px">${q.stem}</div>
+      <ol style="list-style:none;padding-left:0;margin-top:6px">
+        ${q.options.map((o,i)=>`<li style="margin:4px 0">${labels[i]}) ${o}</li>`).join('')}
+      </ol>
+      <div><strong>আপনার উত্তর:</strong> ${chosen===undefined?'—':(labels[q.options.indexOf(q.options[chosen])])} 
+      &nbsp; | &nbsp; <strong>সঠিক:</strong> ${labels[q.answer]}</div>
+      <details style="margin-top:6px"><summary>ব্যাখ্যা দেখুন</summary><div style="margin-top:6px">${q.explanation}</div></details>
+    `;
+    box.appendChild(block);
+  });
+}
+
+// Resume or fresh start
+if(!loadState()){ resetState(); }
+timerEl.textContent = bnTime(state.remainingSec);
+
+// External libs
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf"></script>
+<script>
+// PDF export
+document.getElementById("btnPDF").addEventListener("click", ()=>{
+  let correct=0, wrong=0, blank=0;
+  DATA.forEach((q, idx)=>{
+    const chosen = state.answers[idx];
+    if(chosen===undefined) blank++;
+    else if(chosen===q.answer) correct++; else wrong++;
+  });
+  const score = (correct*1 - wrong*0.25).toFixed(2);
+  const doc = new jspdf.jsPDF();
+  doc.setFontSize(14);
+  doc.text("তৃতীয় অধ্যায়: পরিমাপ — কুইজ রিপোর্ট", 14, 16);
+  doc.setFontSize(11);
+  doc.text("সঠিক: "+correct+"  |  ভুল: "+wrong+"  |  উত্তরহীন: "+blank, 14, 28);
+  doc.text("স্কোর (সঠিক×1 − ভুল×0.25): "+score, 14, 36);
+  doc.text("নোট: নেগেটিভ মার্কিং প্রযোজ্য (−0.25 প্রতি ভুল)।", 14, 44);
+  doc.text("তারিখ/সময়: "+new Date().toLocaleString(), 14, 52);
+  doc.save("Measurement_Quiz_Report.pdf");
+});
+</script>
+</body>
+</html>

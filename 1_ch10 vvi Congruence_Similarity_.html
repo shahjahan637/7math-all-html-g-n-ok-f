@@ -1,0 +1,211 @@
+
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>দশম অধ্যায়: সর্বসমতা ও সাদৃশ্য — ইন্টার‌্যাক্টিভ কুইজ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family:'Noto Sans Bengali','Noto Sans',Arial,sans-serif; margin:0; background:#fafafa; }
+.header { position:sticky; top:0; background:#ffffff; border-bottom:1px solid #eee; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:10;}
+.title { font-size:20px; font-weight:700; }
+.meta { font-size:14px; color:#555; }
+.container { display:flex; }
+.sidebar { width:250px; border-right:1px solid #eee; background:#fff; height:calc(100vh - 54px); overflow:auto; }
+.sidebar h3 { margin:12px 12px 6px 12px; font-size:14px; color:#444;}
+.qnav { display:flex; flex-wrap:wrap; padding:8px; gap:6px; }
+.qbtn { width:36px; height:36px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.qbtn.answered { background:#e8f5e9; border-color:#a5d6a7; }
+.qbtn.current { outline:2px solid #42a5f5; }
+.content { flex:1; padding:16px; }
+.card { background:#fff; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; color:#fff; margin-left:8px; }
+.options { margin-top:12px; }
+.option { margin:8px 0; padding:10px; border:1px solid #eee; border-radius:8px; cursor:pointer;}
+.option input { margin-right:8px; }
+.controls { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+button { padding:10px 14px; border-radius:10px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+button.primary { background:#1e88e5; color:#fff; border:none; }
+.footer { margin-top:12px; color:#666; font-size:13px; }
+.timer { font-weight:700; }
+.result { max-width:900px; margin:0 auto; }
+.chart { width:100%; max-width:720px; height:280px; margin:16px auto; background:#fff; border:1px solid #eee; border-radius:12px; padding:8px; }
+legend { font-size:14px; margin:8px 0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">সর্বসমতা ও সাদৃশ্য — ইন্টার‌্যাক্টিভ কুইজ</div>
+    <div class="meta"><span id="meta">চলমান কুইজ</span> • সময় বাকি: <span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <h3>প্রশ্ন সূচি</h3>
+      <div class="qnav" id="qnav"></div>
+    </div>
+    <div class="content">
+      <div id="question"></div>
+    </div>
+  </div>
+  <div id="result" style="display:none"></div>
+<script>
+const RAW_BANK = [{"id": 1, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ AB=DE=৫ সেমি, BC=EF=৬ সেমি এবং ∠ABC=∠DEF=৬০°। ত্রিভুজ দুটি সর্বসম কিনা?", "options": ["না, শুধু সদৃশ", "হ্যাঁ, AAA", "নির্ণয় করা যায় না", "হ্যাঁ, SAS (দুটি বাহু ও অন্তর্ভুক্ত কোণ)"], "answer": 3, "explain": "AB=DE, BC=EF ও অন্তর্ভুক্ত ∠ABC=∠DEF ⇒ SAS দ্বারা ΔABC ≅ ΔDEF।"}, {"id": 2, "level": "অনুধাবন", "color": "#43a047", "q": "ত্রিভুজের সর্বসমতার জন্য কোন কোন তথ্য যথেষ্ট? (সঠিকটি বেছে নাও)", "options": ["শুধু পরিসীমা সমান", "শুধু AAA", "শুধু একটি বাহু ও একটি কোণ", "SSS, SAS, ASA/AAS, RHS (সমকোণী ক্ষেত্রে)"], "answer": 3, "explain": "সর্বসমতার বৈধ শর্ত: SSS, SAS, ASA/AAS, RHS। AAA শুধু সাদৃশ্য দেয়।"}, {"id": 3, "level": "অনুধাবন", "color": "#43a047", "q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=2:1। পরিসীমার অনুপাত ও ক্ষেত্রফলের অনুপাত কত?", "options": ["2<sup>2</sup>:1, 2:1", "2:1, 2<sup>3</sup>:1", "দুটি ক্ষেত্রেই 1:1", "পরিসীমা 2:1, ক্ষেত্রফল 2<sup>2</sup>:1"], "answer": 0, "explain": "Similar ⇒ side ratio = k ⇒ perimeter ratio = k, area ratio = k<sup>2</sup>।"}, {"id": 4, "level": "অনুধাবন", "color": "#43a047", "q": "মানচিত্রে স্কেল 1:1000. মানচিত্রে 4 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["4.0 মিটার", "40 মিটার", "4000 মিটার", "40000 মিটার"], "answer": 3, "explain": "1:1000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 4 সেমি = 4×{scale} সেমি = 40 মিটার।"}, {"id": 5, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ও ΔDEF-এ AB=DE=11 সেমি, BC=EF=9 সেমি, CA=FD=5 সেমি। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "SSS দ্বারা সর্বসম", "শুধু সাদৃশ্য", "নির্ণয় করা যায় না"], "answer": 3, "explain": "তিন বাহু সমান ⇒ SSS দ্বারা ΔABC ≅ ΔDEF।"}, {"id": 6, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ তিন কোণ সমান: 30°, 70°, 80°। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "SAS দ্বারা সর্বসম"], "answer": 3, "explain": "তিন কোণ সমান ⇒ আকৃতি এক ⇒ সদৃশ (scale factor ভিন্ন হতে পারে)।"}, {"id": 7, "level": "অনুধাবন", "color": "#43a047", "q": "মানচিত্রে স্কেল 1:2000. মানচিত্রে 6 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["120000 মিটার", "120 মিটার", "12000 মিটার", "12.0 মিটার"], "answer": 0, "explain": "1:2000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 6 সেমি = 6×{scale} সেমি = 120 মিটার।"}, {"id": 8, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = k=2. যদি Area(ΔABC)=32, তবে Area(ΔDEF)=?", "options": ["128", "64", "16.0", "32"], "answer": 3, "explain": "সদৃশ ত্রিভুজে ক্ষেত্রফলের অনুপাত k<sup>2</sup>; তাই নতুন ক্ষেত্রফল = k<sup>2</sup> × পুরোনো।"}, {"id": 9, "level": "প্রয়োগ", "color": "#fb8c00", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["ASA/AAS", "SAS", "AAA", "SSS"], "answer": 2, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 10, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 8/6 হয়)", "options": ["6/8", "8/14", "8/6", "14/8"], "answer": 0, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 11, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 6/6 হয়)", "options": ["6/6", "6/12", "12/6", "6/6"], "answer": 2, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 12, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ তিন কোণ সমান: 50°, 60°, 70°। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম", "SAS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ"], "answer": 0, "explain": "তিন কোণ সমান ⇒ আকৃতি এক ⇒ সদৃশ (scale factor ভিন্ন হতে পারে)।"}, {"id": 13, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["ASA/AAS", "AAA", "SSS", "SAS"], "answer": 1, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 14, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = k=4. যদি Area(ΔABC)=45, তবে Area(ΔDEF)=?", "options": ["45", "720", "11.25", "180"], "answer": 0, "explain": "সদৃশ ত্রিভুজে ক্ষেত্রফলের অনুপাত k<sup>2</sup>; তাই নতুন ক্ষেত্রফল = k<sup>2</sup> × পুরোনো।"}, {"id": 15, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একটি খুঁটির উচ্চতা 8 মি। একই সময়ে তার ছায়ার দৈর্ঘ্য 32 মি এবং একটি গাছের ছায়া 64 মি। গাছের উচ্চতা কত?", "options": ["4.0 মি", "32 মি", "16 মি", "32 মি"], "answer": 1, "explain": "সূর্যরশ্মির সাথে সৃষ্ট ত্রিভুজগুলো সদৃশ ⇒ উচ্চতা : ছায়া = ধ্রুব ⇒ গাছের উচ্চতা = (pole/shadow)×(tree shadow)।"}, {"id": 16, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 47°, তবে ∠D কত?", "options": ["47°", "133°", "37°", "57°"], "answer": 3, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 17, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = 4। যদি AB=9 সেমি, তবে DE কত?", "options": ["9 সেমি", "40 সেমি", "36 সেমি", "2.25 সেমি"], "answer": 3, "explain": "সদৃশ ত্রিভুজে সমদ্ব্যতির্থ বাহু অনুপাতময়: DE = k × AB।"}, {"id": 18, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 5. যদি Perimeter(ΔABC) = 24, তবে Perimeter(ΔDEF) = ?", "options": ["600", "4.80", "120", "24"], "answer": 0, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 19, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 8/3 হয়)", "options": ["11/8", "8/3", "8/11", "3/8"], "answer": 3, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 20, "level": "অনুধাবন", "color": "#43a047", "q": "একটি খুঁটির উচ্চতা 9 মি। একই সময়ে তার ছায়ার দৈর্ঘ্য 27 মি এবং একটি গাছের ছায়া 54 মি। গাছের উচ্চতা কত?", "options": ["18 মি", "27 মি", "27 মি", "4.5 মি"], "answer": 1, "explain": "সূর্যরশ্মির সাথে সৃষ্ট ত্রিভুজগুলো সদৃশ ⇒ উচ্চতা : ছায়া = ধ্রুব ⇒ গাছের উচ্চতা = (pole/shadow)×(tree shadow)।"}, {"id": 21, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 7/5 হয়)", "options": ["7/12", "7/5", "5/7", "12/7"], "answer": 2, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 22, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=70°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["70°", "110°", "180°", "0°"], "answer": 2, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 23, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=9 সেমি, BC=EF=7 সেমি এবং ∠ABC=∠DEF=60°। সর্বসমতা নির্ণয় কর।", "options": ["নির্ণয় সম্ভব নয়", "শুধু সাদৃশ্য", "SAS দ্বারা সর্বসম", "ASA দ্বারা সর্বসম"], "answer": 1, "explain": "দুটি বাহু ও তাদের অন্তর্ভুক্ত কোণ সমান ⇒ SAS।"}, {"id": 24, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["SAS", "SSS", "ASA/AAS", "AAA"], "answer": 3, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 25, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 2. যদি Perimeter(ΔABC) = 18, তবে Perimeter(ΔDEF) = ?", "options": ["9.00", "72", "18", "36"], "answer": 2, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 26, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["ASA/AAS", "SAS", "SSS", "AAA"], "answer": 2, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 27, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = 3। যদি AB=5 সেমি, তবে DE কত?", "options": ["18 সেমি", "5 সেমি", "1.67 সেমি", "15 সেমি"], "answer": 3, "explain": "সদৃশ ত্রিভুজে সমদ্ব্যতির্থ বাহু অনুপাতময়: DE = k × AB।"}, {"id": 28, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = k=2. যদি Area(ΔABC)=50, তবে Area(ΔDEF)=?", "options": ["100", "50", "25.0", "200"], "answer": 0, "explain": "সদৃশ ত্রিভুজে ক্ষেত্রফলের অনুপাত k<sup>2</sup>; তাই নতুন ক্ষেত্রফল = k<sup>2</sup> × পুরোনো।"}, {"id": 29, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ ∠B=∠E=60°, এবং AB:DE=6:24, BC:EF=4:16। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "SAS∼ দ্বারা সদৃশ", "AAA দ্বারা সর্বসম", "SAS দ্বারা সর্বসম"], "answer": 3, "explain": "দুটি বাহু অনুপাতময় এবং অন্তর্ভুক্ত কোণ সমান ⇒ SAS∼ দ্বারা সদৃশ।"}, {"id": 30, "level": "প্রয়োগ", "color": "#fb8c00", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["SAS", "SSS", "AAA", "ASA/AAS"], "answer": 0, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 31, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=50°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["120°", "70°", "50°", "60°"], "answer": 1, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 32, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "AB:DE=5:20, BC:EF=5:20, CA:FD=7:28। ত্রিভুজ দুটি—?", "options": ["SSS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "SSS∼ দ্বারা সদৃশ", "AAA দ্বারা সর্বসম"], "answer": 1, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 33, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "AB:DE=8:24, BC:EF=6:18, CA:FD=5:15। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "SSS দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ", "নির্ণয় করা যায় না"], "answer": 1, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 34, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 7/5 হয়)", "options": ["7/12", "12/7", "7/5", "5/7"], "answer": 3, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 35, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=3:1। পরিসীমার অনুপাত ও ক্ষেত্রফলের অনুপাত কত?", "options": ["পরিসীমা 3:1, ক্ষেত্রফল 3<sup>2</sup>:1", "3<sup>2</sup>:1, 3:1", "দুটি ক্ষেত্রেই 1:1", "3:1, 3<sup>3</sup>:1"], "answer": 1, "explain": "Similar ⇒ side ratio = k ⇒ perimeter ratio = k, area ratio = k<sup>2</sup>।"}, {"id": 36, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "AB:DE=5:20, BC:EF=7:28, CA:FD=7:28। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ", "SSS দ্বারা সর্বসম", "নির্ণয় করা যায় না"], "answer": 2, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 37, "level": "অনুধাবন", "color": "#43a047", "q": "AB:DE=3:6, BC:EF=9:18, CA:FD=10:20। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ", "AAA দ্বারা সর্বসম"], "answer": 0, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 38, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 32°, তবে ∠D কত?", "options": ["22°", "148°", "32°", "42°"], "answer": 3, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 39, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ও ΔDEF-এ AB=DE=6 সেমি, BC=EF=5 সেমি এবং ∠ABC=∠DEF=50°। সর্বসমতা নির্ণয় কর।", "options": ["শুধু সাদৃশ্য", "SAS দ্বারা সর্বসম", "নির্ণয় সম্ভব নয়", "ASA দ্বারা সর্বসম"], "answer": 1, "explain": "দুটি বাহু ও তাদের অন্তর্ভুক্ত কোণ সমান ⇒ SAS।"}, {"id": 40, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 52°, তবে ∠D কত?", "options": ["62°", "128°", "52°", "42°"], "answer": 3, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 41, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ও ΔDEF-এ ∠B=∠E=70°, এবং AB:DE=7:28, BC:EF=5:20। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম", "SAS দ্বারা সর্বসম", "SAS∼ দ্বারা সদৃশ"], "answer": 0, "explain": "দুটি বাহু অনুপাতময় এবং অন্তর্ভুক্ত কোণ সমান ⇒ SAS∼ দ্বারা সদৃশ।"}, {"id": 42, "level": "অনুধাবন", "color": "#43a047", "q": "মানচিত্রে স্কেল 1:2000. মানচিত্রে 6 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["12000 মিটার", "12.0 মিটার", "120 মিটার", "120000 মিটার"], "answer": 3, "explain": "1:2000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 6 সেমি = 6×{scale} সেমি = 120 মিটার।"}, {"id": 43, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ তিন কোণ সমান: 30°, 70°, 80°। ত্রিভুজ দুটি—?", "options": ["SSS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "SAS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ"], "answer": 1, "explain": "তিন কোণ সমান ⇒ আকৃতি এক ⇒ সদৃশ (scale factor ভিন্ন হতে পারে)।"}, {"id": 44, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "মানচিত্রে স্কেল 1:2000. মানচিত্রে 7 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["140 মিটার", "140000 মিটার", "14.0 মিটার", "14000 মিটার"], "answer": 0, "explain": "1:2000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 7 সেমি = 7×{scale} সেমি = 140 মিটার।"}, {"id": 45, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = 2। যদি AB=15 সেমি, তবে DE কত?", "options": ["7.50 সেমি", "15 সেমি", "32 সেমি", "30 সেমি"], "answer": 2, "explain": "সদৃশ ত্রিভুজে সমদ্ব্যতির্থ বাহু অনুপাতময়: DE = k × AB।"}, {"id": 46, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=6 সেমি, BC:EF=1:2, ∠B=∠E। সিদ্ধান্ত কী?", "options": ["SAS∼ দ্বারা সদৃশ, সর্বসম নয়", "SAS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম"], "answer": 0, "explain": "দুটি বাহু অনুপাতময় (একটি সমান মানে অনুপাত ১:{k}) ও অন্তর্ভুক্ত কোণ সমান ⇒ সদৃশ।"}, {"id": 47, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একটি খুঁটির উচ্চতা 5 মি। একই সময়ে তার ছায়ার দৈর্ঘ্য 20 মি এবং একটি গাছের ছায়া 40 মি। গাছের উচ্চতা কত?", "options": ["20 মি", "10 মি", "2.5 মি", "20 মি"], "answer": 2, "explain": "সূর্যরশ্মির সাথে সৃষ্ট ত্রিভুজগুলো সদৃশ ⇒ উচ্চতা : ছায়া = ধ্রুব ⇒ গাছের উচ্চতা = (pole/shadow)×(tree shadow)।"}, {"id": 48, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 6/3 হয়)", "options": ["9/6", "6/9", "3/6", "6/3"], "answer": 2, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 49, "level": "প্রয়োগ", "color": "#fb8c00", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["AAA", "SAS", "SSS", "ASA/AAS"], "answer": 2, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 50, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ তিন কোণ সমান: 50°, 60°, 70°। ত্রিভুজ দুটি—?", "options": ["SAS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "SSS দ্বারা সর্বসম", "নির্ণয় করা যায় না"], "answer": 3, "explain": "তিন কোণ সমান ⇒ আকৃতি এক ⇒ সদৃশ (scale factor ভিন্ন হতে পারে)।"}, {"id": 51, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ ∠B=∠E=40°, এবং AB:DE=3:12, BC:EF=5:20। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম", "SAS∼ দ্বারা সদৃশ", "SAS দ্বারা সর্বসম"], "answer": 2, "explain": "দুটি বাহু অনুপাতময় এবং অন্তর্ভুক্ত কোণ সমান ⇒ SAS∼ দ্বারা সদৃশ।"}, {"id": 52, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ ∠A=∠D=50°, ∠B=∠E=100°, ∠C=∠F=30°। সম্পর্ক কী?", "options": ["RHS দ্বারা সর্বসম", "SAS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "নির্ণয় করা যায় না"], "answer": 2, "explain": "তিন কোণ সমান ⇒ সদৃশ।"}, {"id": 53, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "নিম্নের কোনটি সর্বসমতার শর্ত নয়?", "options": ["SAS", "SSS", "AAA", "ASA/AAS"], "answer": 0, "explain": "AAA কেবল সাদৃশ্য নির্দেশ করে; সর্বসমতা নয়।"}, {"id": 54, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 24°, তবে ∠D কত?", "options": ["24°", "14°", "34°", "156°"], "answer": 0, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 55, "level": "প্রয়োগ", "color": "#fb8c00", "q": "দুটি সমকোণী ত্রিভুজে অতিভুজ সমান = 10 সেমি এবং একটি করে লম্ব বাহু সমান = 4 সেমি। তারা—?", "options": ["শুধু সাদৃশ্য", "নির্ণয় করা যায় না", "RHS (বা HL) দ্বারা সর্বসম", "AAA দ্বারা সর্বসম"], "answer": 2, "explain": "সমকোণী ত্রিভুজে Hypotenuse ও এক লম্ব সমান হলে RHS দ্বারা সর্বসম।"}, {"id": 56, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ ∠A=∠D=40°, ∠B=∠E=110°, ∠C=∠F=30°। সম্পর্ক কী?", "options": ["RHS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "AAA দ্বারা সদৃশ", "SAS দ্বারা সর্বসম"], "answer": 3, "explain": "তিন কোণ সমান ⇒ সদৃশ।"}, {"id": 57, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 60°, তবে ∠D কত?", "options": ["50°", "120°", "60°", "70°"], "answer": 2, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 58, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=9 সেমি, BC=EF=4 সেমি এবং ∠ABC=∠DEF=70°। সর্বসমতা নির্ণয় কর।", "options": ["ASA দ্বারা সর্বসম", "SAS দ্বারা সর্বসম", "নির্ণয় সম্ভব নয়", "শুধু সাদৃশ্য"], "answer": 0, "explain": "দুটি বাহু ও তাদের অন্তর্ভুক্ত কোণ সমান ⇒ SAS।"}, {"id": 59, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 28°, তবে ∠D কত?", "options": ["152°", "38°", "18°", "28°"], "answer": 0, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 60, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ ∠A=∠D=70°, ∠B=∠E=80°, ∠C=∠F=30°। সম্পর্ক কী?", "options": ["SAS দ্বারা সর্বসম", "RHS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "নির্ণয় করা যায় না"], "answer": 1, "explain": "তিন কোণ সমান ⇒ সদৃশ।"}, {"id": 61, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=60°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["30°", "90°", "150°", "60°"], "answer": 2, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 62, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 30°, তবে ∠D কত?", "options": ["40°", "30°", "20°", "150°"], "answer": 2, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 63, "level": "অনুধাবন", "color": "#43a047", "q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=3:1। পরিসীমার অনুপাত ও ক্ষেত্রফলের অনুপাত কত?", "options": ["দুটি ক্ষেত্রেই 1:1", "পরিসীমা 3:1, ক্ষেত্রফল 3<sup>2</sup>:1", "3:1, 3<sup>3</sup>:1", "3<sup>2</sup>:1, 3:1"], "answer": 3, "explain": "Similar ⇒ side ratio = k ⇒ perimeter ratio = k, area ratio = k<sup>2</sup>।"}, {"id": 64, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 23°, তবে ∠D কত?", "options": ["23°", "13°", "33°", "157°"], "answer": 2, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 65, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 2. যদি Perimeter(ΔABC) = 30, তবে Perimeter(ΔDEF) = ?", "options": ["120", "60", "30", "15.00"], "answer": 1, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 66, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=2:1। পরিসীমার অনুপাত ও ক্ষেত্রফলের অনুপাত কত?", "options": ["2:1, 2<sup>3</sup>:1", "দুটি ক্ষেত্রেই 1:1", "2<sup>2</sup>:1, 2:1", "পরিসীমা 2:1, ক্ষেত্রফল 2<sup>2</sup>:1"], "answer": 1, "explain": "Similar ⇒ side ratio = k ⇒ perimeter ratio = k, area ratio = k<sup>2</sup>।"}, {"id": 67, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ও ΔDEF-এ তিন কোণ সমান: 50°, 60°, 70°। ত্রিভুজ দুটি—?", "options": ["SSS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "নির্ণয় করা যায় না", "SAS দ্বারা সর্বসম"], "answer": 1, "explain": "তিন কোণ সমান ⇒ আকৃতি এক ⇒ সদৃশ (scale factor ভিন্ন হতে পারে)।"}, {"id": 68, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=50°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["60°", "50°", "120°", "70°"], "answer": 0, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 69, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 2. যদি Perimeter(ΔABC) = 36, তবে Perimeter(ΔDEF) = ?", "options": ["72", "144", "18.00", "36"], "answer": 1, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 70, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ AB=DE=4 সেমি, BC:EF=1:2, ∠B=∠E। সিদ্ধান্ত কী?", "options": ["SAS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম", "SAS∼ দ্বারা সদৃশ, সর্বসম নয়"], "answer": 1, "explain": "দুটি বাহু অনুপাতময় (একটি সমান মানে অনুপাত ১:{k}) ও অন্তর্ভুক্ত কোণ সমান ⇒ সদৃশ।"}, {"id": 71, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = k=2. যদি Area(ΔABC)=24, তবে Area(ΔDEF)=?", "options": ["48", "12.0", "24", "96"], "answer": 3, "explain": "সদৃশ ত্রিভুজে ক্ষেত্রফলের অনুপাত k<sup>2</sup>; তাই নতুন ক্ষেত্রফল = k<sup>2</sup> × পুরোনো।"}, {"id": 72, "level": "প্রয়োগ", "color": "#fb8c00", "q": "মানচিত্রে স্কেল 1:5000. মানচিত্রে 6 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["30000 মিটার", "300 মিটার", "30.0 মিটার", "300000 মিটার"], "answer": 2, "explain": "1:5000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 6 সেমি = 6×{scale} সেমি = 300 মিটার।"}, {"id": 73, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=4 সেমি, BC=EF=7 সেমি, CA=FD=9 সেমি। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "SSS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "শুধু সাদৃশ্য"], "answer": 0, "explain": "তিন বাহু সমান ⇒ SSS দ্বারা ΔABC ≅ ΔDEF।"}, {"id": 74, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "মানচিত্রে স্কেল 1:5000. মানচিত্রে 3 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["150000 মিটার", "150 মিটার", "15.0 মিটার", "15000 মিটার"], "answer": 1, "explain": "1:5000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 3 সেমি = 3×{scale} সেমি = 150 মিটার।"}, {"id": 75, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 3. যদি Perimeter(ΔABC) = 18, তবে Perimeter(ΔDEF) = ?", "options": ["18", "54", "162", "6.00"], "answer": 2, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 76, "level": "প্রয়োগ", "color": "#fb8c00", "q": "দুটি সমকোণী ত্রিভুজে অতিভুজ সমান = 25 সেমি এবং একটি করে লম্ব বাহু সমান = 4 সেমি। তারা—?", "options": ["AAA দ্বারা সর্বসম", "RHS (বা HL) দ্বারা সর্বসম", "নির্ণয় করা যায় না", "শুধু সাদৃশ্য"], "answer": 0, "explain": "সমকোণী ত্রিভুজে Hypotenuse ও এক লম্ব সমান হলে RHS দ্বারা সর্বসম।"}, {"id": 77, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = 4। যদি AB=14 সেমি, তবে DE কত?", "options": ["56 সেমি", "3.50 সেমি", "60 সেমি", "14 সেমি"], "answer": 0, "explain": "সদৃশ ত্রিভুজে সমদ্ব্যতির্থ বাহু অনুপাতময়: DE = k × AB।"}, {"id": 78, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = 3। যদি AB=9 সেমি, তবে DE কত?", "options": ["9 সেমি", "27 সেমি", "3.00 সেমি", "30 সেমি"], "answer": 2, "explain": "সদৃশ ত্রিভুজে সমদ্ব্যতির্থ বাহু অনুপাতময়: DE = k × AB।"}, {"id": 79, "level": "প্রয়োগ", "color": "#fb8c00", "q": "AB:DE=8:24, BC:EF=7:21, CA:FD=9:27। ত্রিভুজ দুটি—?", "options": ["নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম", "AAA দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ"], "answer": 0, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 80, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=70°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["110°", "70°", "0°", "180°"], "answer": 3, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 81, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=50°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["50°", "120°", "70°", "60°"], "answer": 2, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 82, "level": "প্রয়োগ", "color": "#fb8c00", "q": "AB:DE=7:14, BC:EF=4:8, CA:FD=7:14। ত্রিভুজ দুটি—?", "options": ["SSS দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ", "নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম"], "answer": 1, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 83, "level": "অনুধাবন", "color": "#43a047", "q": "দুটি সমকোণী ত্রিভুজে অতিভুজ সমান = 25 সেমি এবং একটি করে লম্ব বাহু সমান = 24 সেমি। তারা—?", "options": ["শুধু সাদৃশ্য", "RHS (বা HL) দ্বারা সর্বসম", "নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম"], "answer": 1, "explain": "সমকোণী ত্রিভুজে Hypotenuse ও এক লম্ব সমান হলে RHS দ্বারা সর্বসম।"}, {"id": 84, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC-এ DE ∥ BC এবং D∈AB, E∈AC। তাহলে AD/DB = ? (যদি AE/EC = 5/8 হয়)", "options": ["5/8", "13/5", "8/5", "5/13"], "answer": 3, "explain": "থ্যালেস/Basic Proportionality Theorem: সমান্তরাল রেখা অনুপাতসমতা সৃষ্টি করে ⇒ AD/DB = AE/EC।"}, {"id": 85, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ ∠B=∠E=60°, এবং AB:DE=8:24, BC:EF=6:18। ত্রিভুজ দুটি—?", "options": ["SAS দ্বারা সর্বসম", "নির্ণয় করা যায় না", "AAA দ্বারা সর্বসম", "SAS∼ দ্বারা সদৃশ"], "answer": 1, "explain": "দুটি বাহু অনুপাতময় এবং অন্তর্ভুক্ত কোণ সমান ⇒ SAS∼ দ্বারা সদৃশ।"}, {"id": 86, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "দুটি সমকোণী ত্রিভুজে অতিভুজ সমান = 13 সেমি এবং একটি করে লম্ব বাহু সমান = 24 সেমি। তারা—?", "options": ["AAA দ্বারা সর্বসম", "শুধু সাদৃশ্য", "RHS (বা HL) দ্বারা সর্বসম", "নির্ণয় করা যায় না"], "answer": 1, "explain": "সমকোণী ত্রিভুজে Hypotenuse ও এক লম্ব সমান হলে RHS দ্বারা সর্বসম।"}, {"id": 87, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 2. যদি Perimeter(ΔABC) = 30, তবে Perimeter(ΔDEF) = ?", "options": ["60", "30", "120", "15.00"], "answer": 3, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 88, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ∼ ΔDEF এবং স্কেল ফ্যাক্টর DE/AB = k=4. যদি Area(ΔABC)=18, তবে Area(ΔDEF)=?", "options": ["288", "4.5", "18", "72"], "answer": 0, "explain": "সদৃশ ত্রিভুজে ক্ষেত্রফলের অনুপাত k<sup>2</sup>; তাই নতুন ক্ষেত্রফল = k<sup>2</sup> × পুরোনো।"}, {"id": 89, "level": "অনুধাবন", "color": "#43a047", "q": "AB:DE=3:9, BC:EF=8:24, CA:FD=6:18। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম", "SSS∼ দ্বারা সদৃশ"], "answer": 0, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 90, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "ΔABC ∼ ΔDEF, স্কেল ফ্যাক্টর DE/AB = 5. যদি Perimeter(ΔABC) = 24, তবে Perimeter(ΔDEF) = ?", "options": ["24", "120", "600", "4.80"], "answer": 3, "explain": "পরিসীমা পাশগুলোর যোগ; সদৃশে প্রতিটি পাশ k গুণ ⇒ পরিসীমাও k গুণ।"}, {"id": 91, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ≅ ΔDEF (SAS দ্বারা)। যদি ∠A = 33°, তবে ∠D কত?", "options": ["147°", "33°", "43°", "23°"], "answer": 3, "explain": "সর্বসম ত্রিভুজে সমদ্ব্যতির্থ কোণসমূহ সমান ⇒ ∠A=∠D।"}, {"id": 92, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "মানচিত্রে স্কেল 1:1000. মানচিত্রে 2 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["20000 মিটার", "20 মিটার", "2.0 মিটার", "2000 মিটার"], "answer": 0, "explain": "1:1000 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 2 সেমি = 2×{scale} সেমি = 20 মিটার।"}, {"id": 93, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "মানচিত্রে স্কেল 1:500. মানচিত্রে 5 সেমি দূরত্ব বাস্তবে কত মিটার?", "options": ["25000 মিটার", "2500 মিটার", "25 মিটার", "2.5 মিটার"], "answer": 1, "explain": "1:500 স্কেলে ১ সেমি = N সেমি বাস্তবে ⇒ 5 সেমি = 5×{scale} সেমি = 25 মিটার।"}, {"id": 94, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ∼ ΔDEF এবং ∠A=∠D=50°, ∠B=∠E=2a−30°. তবে ∠F=?", "options": ["70°", "120°", "60°", "50°"], "answer": 1, "explain": "সদৃশ ⇒ ত্রিভুজে কোণসমষ্টি ১৮০°; ∠F = ১৮০°−(∠D+∠E) = ১৮০°−(a+2a−৩০°)।"}, {"id": 95, "level": "প্রয়োগ", "color": "#fb8c00", "q": "AB:DE=5:10, BC:EF=4:8, CA:FD=8:16। ত্রিভুজ দুটি—?", "options": ["SSS দ্বারা সর্বসম", "AAA দ্বারা সর্বসম", "নির্ণয় করা যায় না", "SSS∼ দ্বারা সদৃশ"], "answer": 0, "explain": "তিন বাহুর অনুপাত সমান ⇒ SSS∼ দ্বারা সদৃশ।"}, {"id": 96, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "ΔABC ও ΔDEF-এ ∠A=∠D=50°, ∠B=∠E=100°, ∠C=∠F=30°। সম্পর্ক কী?", "options": ["নির্ণয় করা যায় না", "RHS দ্বারা সর্বসম", "AAA দ্বারা সদৃশ", "SAS দ্বারা সর্বসম"], "answer": 0, "explain": "তিন কোণ সমান ⇒ সদৃশ।"}, {"id": 97, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=4 সেমি, BC=EF=9 সেমি, CA=FD=11 সেমি। ত্রিভুজ দুটি—?", "options": ["শুধু সাদৃশ্য", "AAA দ্বারা সর্বসম", "নির্ণয় করা যায় না", "SSS দ্বারা সর্বসম"], "answer": 0, "explain": "তিন বাহু সমান ⇒ SSS দ্বারা ΔABC ≅ ΔDEF।"}, {"id": 98, "level": "অনুধাবন", "color": "#43a047", "q": "ΔABC ও ΔDEF-এ AB=DE=9 সেমি, BC=EF=11 সেমি, CA=FD=7 সেমি। ত্রিভুজ দুটি—?", "options": ["AAA দ্বারা সর্বসম", "নির্ণয় করা যায় না", "শুধু সাদৃশ্য", "SSS দ্বারা সর্বসম"], "answer": 0, "explain": "তিন বাহু সমান ⇒ SSS দ্বারা ΔABC ≅ ΔDEF।"}, {"id": 99, "level": "প্রয়োগ", "color": "#fb8c00", "q": "ΔABC ও ΔDEF-এ AB=DE=3 সেমি, BC:EF=1:2, ∠B=∠E। সিদ্ধান্ত কী?", "options": ["নির্ণয় করা যায় না", "SAS দ্বারা সর্বসম", "SAS∼ দ্বারা সদৃশ, সর্বসম নয়", "AAA দ্বারা সর্বসম"], "answer": 0, "explain": "দুটি বাহু অনুপাতময় (একটি সমান মানে অনুপাত ১:{k}) ও অন্তর্ভুক্ত কোণ সমান ⇒ সদৃশ।"}, {"id": 100, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "দুটি সদৃশ ত্রিভুজের স্কেল ফ্যাক্টর k=4:1। পরিসীমার অনুপাত ও ক্ষেত্রফলের অনুপাত কত?", "options": ["পরিসীমা 4:1, ক্ষেত্রফল 4<sup>2</sup>:1", "4:1, 4<sup>3</sup>:1", "দুটি ক্ষেত্রেই 1:1", "4<sup>2</sup>:1, 4:1"], "answer": 0, "explain": "Similar ⇒ side ratio = k ⇒ perimeter ratio = k, area ratio = k<sup>2</sup>।"}];
+const TOTAL_TIME = 90 * 60;
+const NEGATIVE = 0.25;
+const STORAGE_KEY = "congruence_similarity_quiz_state";
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareBank(raw) {
+  const qShuf = shuffle(raw);
+  return qShuf.map((q, idx) => {
+    const opts = shuffle(q.options.map((text, i) => ({text, idx:i})));
+    const correctNewIndex = opts.findIndex(o => o.idx === q.answer);
+    return ({ 
+      id: idx+1, level: q.level, color: q.color, q: q.q, 
+      options: opts.map(o => o.text), answer: correctNewIndex, explain: q.explain 
+    });
+  });
+}
+
+let bank = prepareBank(RAW_BANK);
+let answers = Array(bank.length).fill(null);
+let current=0, remaining=TOTAL_TIME, finished=false;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.bank && s.bank.length === bank.length) {
+      bank = s.bank; answers = s.answers; current = s.current; remaining = s.remaining; finished = s.finished;
+    }
+  } catch(e){}
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify({bank,answers,current,remaining,finished})); }
+loadState();
+
+let timerId=null;
+function startTimer(){
+  if (finished) return;
+  timerId=setInterval(()=>{
+    remaining-=1;
+    if(remaining<=0){ remaining=0; clearInterval(timerId); submitQuiz(); }
+    renderHeader();
+    saveState();
+  },1000);
+}
+
+function fmtTime(s){
+  const m=Math.floor(s/60), sec=s%60;
+  return String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0');
+}
+function renderHeader(){
+  document.getElementById('timer').textContent = fmtTime(remaining);
+  document.getElementById('meta').textContent = finished ? "কুইজ শেষ" : "চলমান কুইজ";
+}
+function renderSidebar(){
+  const nav=document.getElementById('qnav'); nav.innerHTML="";
+  answers.forEach((ans,i)=>{
+    const b=document.createElement('button');
+    b.className='qbtn'+(ans!==null?' answered':'')+(i===current?' current':'');
+    b.textContent=(i+1);
+    b.onclick=()=>{ current=i; render(); saveState(); };
+    nav.appendChild(b);
+  });
+}
+function renderQuestion(){
+  const q=bank[current];
+  const container=document.getElementById('question');
+  container.innerHTML = ""
+    + "<div class='card'>"
+    + "<div><b>প্রশ্ন "+(current+1)+" / "+bank.length+"</b> <span class='badge' style='background:"+q.color+"'>"+q.level+"</span></div>"
+    + "<div style='margin-top:10px'>"+q.q+"</div>"
+    + "<div class='options' id='opts'></div>"
+    + "<div class='controls'>"
+    + "<button onclick='prevQ()'>পেছনে</button>"
+    + "<button onclick='nextQ()'>আগে</button>"
+    + "<button class='primary' onclick='submitQuiz()'>জমা দিন</button>"
+    + "<button onclick='clearAnswer()'>উত্তর মুছুন</button>"
+    + "</div>"
+    + "<div class='footer'>উত্তর দিলে বামে সবুজ দেখা যাবে।</div>"
+    + "</div>";
+  const optsDiv=document.getElementById('opts');
+  const letters=['ক','খ','গ','ঘ'];
+  q.options.forEach((t,i)=>{
+    const wrap=document.createElement('div'); wrap.className='option'; wrap.onclick=()=>selectOption(i);
+    wrap.innerHTML = "<label><input type='radio' name='q"+current+"'"+(answers[current]===i?" checked":"")+"> <b>"+letters[i]+".</b> "+t+"</label>";
+    optsDiv.appendChild(wrap);
+  });
+}
+function clearAnswer(){ answers[current]=null; renderSidebar(); renderQuestion(); saveState(); }
+function selectOption(i){ answers[current]=i; renderSidebar(); saveState(); }
+function prevQ(){ if(current>0) current--; render(); saveState(); }
+function nextQ(){ if(current<bank.length-1) current++; render(); saveState(); }
+function submitQuiz(){ finished=true; clearInterval(timerId); saveState(); showResults(); }
+
+function scoreReport(){
+  let correct=0, wrong=0, blank=0;
+  const perLevel = {
+    "জ্ঞানমূলক": {correct:0,total:0,color:"#1e88e5"},
+    "অনুধাবন": {correct:0,total:0,color:"#43a047"},
+    "প্রয়োগ": {correct:0,total:0,color:"#fb8c00"},
+    "উচ্চতর দক্ষতা": {correct:0,total:0,color:"#e53935"},
+  };
+  bank.forEach((q,i)=>{
+    const ans=answers[i]; perLevel[q.level].total+=1;
+    if(ans===null) blank++; else if(ans===q.answer){ correct++; perLevel[q.level].correct++; } else wrong++;
+  });
+  const score = correct - wrong*NEGATIVE;
+  return {correct,wrong,blank,score,perLevel};
+}
+function showResults(){
+  const r=scoreReport();
+  document.querySelector('.container').style.display='none';
+  const out=document.getElementById('result'); out.style.display='block';
+  out.innerHTML = ""
+    + "<div class='result'><div class='card'><h2>ফলাফল</h2>"
+    + "<p><b>সঠিক:</b> "+r.correct+" | <b>ভুল:</b> "+r.wrong+" | <b>ফাঁকা:</b> "+r.blank+"</p>"
+    + "<p><b>স্কোর:</b> "+r.score.toFixed(2)+" (সঠিক × 1, ভুল × −0.25)</p>"
+    + "<div class='chart'><canvas id='bar' width='700' height='250'></canvas><legend>Bloom স্তরভিত্তিক সঠিক উত্তর</legend></div>"
+    + "<button onclick='window.print()'>PDF রিপোর্ট (প্রিন্ট/সেভ)</button> <button onclick='reviewAnswers()'>সব প্রশ্ন ও ব্যাখ্যা</button>"
+    + "</div></div>";
+  drawBar(r.perLevel);
+}
+function drawBar(perLevel){
+  const canvas=document.getElementById('bar'); const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const labels=Object.keys(perLevel); const barW=120, gap=40, base=220, x0=40;
+  labels.forEach((k,idx)=>{
+    const d=perLevel[k]; const ratio = d.correct/(d.total||1); const h=Math.round(ratio*180);
+    const x=x0+idx*(barW+gap);
+    ctx.fillStyle=d.color; ctx.fillRect(x, base-h, barW, h);
+    ctx.fillStyle="#333"; ctx.fillText(k, x+8, base+16); ctx.fillText(d.correct+"/"+d.total, x+36, base-h-6);
+  });
+}
+function reviewAnswers(){
+  const out=document.getElementById('result');
+  let html="<div class='result'><div class='card'><h2>উত্তর ও ব্যাখ্যা</h2>";
+  const letters=['ক','খ','গ','ঘ'];
+  bank.forEach((q,i)=>{
+    const user=answers[i];
+    html += "<div style='margin:12px 0; padding:12px; border:1px solid #eee; border-radius:10px'>"
+     + "<div><b>প্রশ্ন "+(i+1)+".</b> <span class='badge' style='background:"+q.color+"'>"+q.level+"</span></div>"
+     + "<div style='margin-top:6px'>"+q.q+"</div>"
+     + "<div><i>আপনার উত্তর:</i> "+(user===null?'—':letters[user])+" | <i>সঠিক:</i> "+letters[q.answer]+"</div>"
+     + "<div style='margin-top:6px'><b>ব্যাখ্যা:</b> "+q.explain+"</div>"
+     + "</div>";
+  });
+  html += "<button onclick='window.print()'>PDF (প্রিন্ট/সেভ)</button></div></div>";
+  out.innerHTML=html;
+}
+function render(){ renderHeader(); renderSidebar(); renderQuestion(); }
+window.onload = ()=>{ render(); startTimer(); };
+</script>
+</body>
+</html>

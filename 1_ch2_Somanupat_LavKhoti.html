@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সমানুপাত ও লাভ-ক্ষতি — Advanced HTML Quiz (100 MCQ)</title>
+<style>
+  :root{
+    --bg:#0f172a; /* slate-900 */
+    --card:#111827; /* gray-900 */
+    --accent:#22c55e; /* green-500 */
+    --accent2:#60a5fa; /* blue-400 */
+    --danger:#ef4444; /* red-500 */
+    --muted:#94a3b8; /* slate-400 */
+    --text:#e5e7eb; /* gray-200 */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+    background:linear-gradient(120deg,#0b1229,#0e1430 40%,#0b1023);
+    color:var(--text);
+  }
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(15, 23, 42, .8);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid #1f2937;
+    padding:12px 16px;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .title{font-size:18px; font-weight:700}
+  .pill{border:1px solid #1f2937; padding:6px 10px; border-radius:999px; font-size:13px; color:var(--muted)}
+  .timer{font-variant-numeric:tabular-nums; font-weight:700; color:var(--accent)}
+  .progress-wrap{flex:1; min-width:180px}
+  .progress{
+    height:8px; background:#1f2937; border-radius:999px; overflow:hidden;
+  }
+  .progress > span{display:block; height:100%; background:linear-gradient(90deg,var(--accent), var(--accent2)); width:0%}
+  main{max-width:920px; margin:24px auto; padding:0 16px 80px}
+  .card{
+    background: radial-gradient(1200px 300px at 50% -200px, rgba(34,197,94,.15), transparent 60%), var(--card);
+    border:1px solid #1f2937;
+    border-radius:16px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .q-meta{display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); font-size:14px; margin-bottom:10px}
+  .q-text{font-size:20px; line-height:1.6; margin:6px 0 14px; font-weight:600}
+  .options{display:grid; gap:10px}
+  .opt{
+    border:1px solid #1f2937; background:#0b1229; padding:14px 12px; border-radius:12px; cursor:pointer;
+    display:flex; gap:10px; align-items:start; transition: transform .02s ease, border-color .2s ease;
+  }
+  .opt:hover{border-color:#334155}
+  .opt input{margin-top:4px}
+  .opt label{cursor:pointer; display:block}
+  .pager{display:flex; justify-content:space-between; gap:10px; margin-top:18px}
+  button{
+    background:#111827; color:var(--text); border:1px solid #374151; padding:10px 14px; border-radius:10px; cursor:pointer;
+    transition: all .2s ease; font-weight:600
+  }
+  button.primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#081018; border-color:transparent}
+  button.warn{background:transparent; border-color:var(--danger); color:var(--danger)}
+  button:disabled{opacity:.4; cursor:not-allowed}
+  .hidden{display:none}
+  .center{text-align:center}
+  .k badge{}
+  .footer{
+    position:fixed; bottom:0; left:0; right:0; background:rgba(2,6,23,.8); backdrop-filter:blur(6px);
+    border-top:1px solid #1f2937; padding:10px 16px; display:flex; gap:8px; justify-content:space-between; align-items:center;
+  }
+  /* Result */
+  #result{max-width:920px; margin:28px auto; padding:0 16px 120px}
+  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stat{background:var(--card); border:1px solid #1f2937; border-radius:14px; padding:16px}
+  .stat h3{margin:0 0 6px; font-size:14px; color:var(--muted); font-weight:600}
+  .stat p{margin:0; font-size:28px; font-weight:800}
+  canvas{width:100%; height:220px; background:#0b1229; border:1px solid #1f2937; border-radius:12px; padding:8px}
+  .print-note{color:var(--muted); font-size:13px}
+  @media print{
+    header, .footer, .pager, #questionView{display:none !important}
+    #result{padding:0; margin:0}
+    body{background:white; color:black}
+    .stat{border:1px solid #333}
+    canvas{border:1px solid #333}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">দ্বিতীয় অধ্যায়: সমানুপাত ও লাভ-ক্ষতি — Advanced Quiz</div>
+  <span class="pill">মোট প্রশ্ন: <b id="totalQ">—</b></span>
+  <span class="pill">বর্তমান: <b id="currQ">—</b></span>
+  <span class="pill timer" id="timer">90:00</span>
+  <div class="progress-wrap"><div class="progress"><span id="progBar"></span></div></div>
+  <button class="warn" id="resetBtn" title="সর্বশেষ সেভ মুছুন">Reset</button>
+</header>
+
+<main id="questionView">
+  <div class="card">
+    <div class="q-meta"><span id="qLevel">স্তর</span><span id="qIndex">প্রশ্ন 1</span></div>
+    <div class="q-text" id="qText">লোড হচ্ছে…</div>
+    <div class="options" id="options"></div>
+    <div class="pager">
+      <button id="prevBtn">⬅ পূর্বের</button>
+      <div style="display:flex; gap:8px">
+        <button id="saveBtn">সেভ</button>
+        <button id="nextBtn">পরবর্তী ➡</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="result" class="hidden">
+  <h2 class="center">🎉 কুইজ শেষ! ফলাফল</h2>
+  <div class="grid">
+    <div class="stat"><h3>সঠিক</h3><p id="statCorrect">0</p></div>
+    <div class="stat"><h3>ভুল</h3><p id="statWrong">0</p></div>
+    <div class="stat"><h3>স্কিপড/ফাঁকা</h3><p id="statSkipped">0</p></div>
+    <div class="stat"><h3>মোট স্কোর</h3><p id="statScore">0</p></div>
+  </div>
+  <h3 style="margin-top:18px">চার্ট</h3>
+  <canvas id="chart" width="800" height="260"></canvas>
+  <div class="center" style="margin-top:14px; display:flex; gap:8px; justify-content:center">
+    <button onclick="window.print()">📄 PDF রিপোর্ট ডাউনলোড</button>
+    <button onclick="location.reload()">🔁 আবার শুরু</button>
+  </div>
+  <p class="print-note center">PDF বাটনে ক্লিক করলে ব্রাউজারের Print ডায়ালগ খুলবে — Save as PDF নির্বাচন করুন।</p>
+</section>
+
+<div class="footer">
+  <div>অটো-সেভ সক্রিয় ✅</div>
+  <div style="display:flex; gap:8px">
+    <button id="finishBtn" class="primary">ফিনিশ ও ফলাফল দেখুন</button>
+  </div>
+</div>
+
+<script>
+/** =============================
+ *  Config & Helpers
+ *  ============================= */
+const STORAGE_PREFIX = "somanupat_quiz_v1_";
+const KEY_ORDER = STORAGE_PREFIX + "order";
+const KEY_ANS = STORAGE_PREFIX + "answers";
+const KEY_INDEX = STORAGE_PREFIX + "index";
+const KEY_REMAIN = STORAGE_PREFIX + "remain";
+const KEY_TIMESTAMP = STORAGE_PREFIX + "timestamp"; // for stale clears
+
+const DURATION_SEC = 90 * 60; // 90 minutes
+const NEGATIVE = 0.25; // wrong penalty
+const CORRECT_MARK = 1;
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function $(id){ return document.getElementById(id); }
+
+/** =============================
+ *  Question Bank (100)
+ *  We build from seeds and repeat/label across Bloom levels
+ *  ============================= */
+const seeds = [
+  { level:"জ্ঞানমূলক", q:"৩, ৬, ৭ এর চতুর্থ সমানুপাতিক কত?", opts:["12","14","10","8"], ans:1 },
+  { level:"জ্ঞানমূলক", q:"৮, ৭, ১৪ এর তৃতীয় সমানুপাতিক কত?", opts:["12","14","49/8","98/7"], ans:2 },
+  { level:"জ্ঞানমূলক", q:"১৫ কেজি চালের দাম ৬০০ টাকা হলে ২৫ কেজির দাম কত?", opts:["900","1000","1100","1200"], ans:1 },
+
+  { level:"অনুধাবন", q:"একটি ট্রেন ৩০ কিমি/ঘণ্টায় ২০ কিমি যেতে সময় কত?", opts:["30 মিনিট","35 মিনিট","40 মিনিট","45 মিনিট"], ans:2 },
+  { level:"অনুধাবন", q:"দৈর্ঘ্য=প্রস্থের ৩ গুণ; পরিসীমা ৪০মি হলে প্রস্থ কত?", opts:["5","6","8","10"], ans:0 },
+
+  { level:"প্রয়োগ", q:"৫০০ টাকার পণ্য ২০% লাভে বিক্রি — বিক্রয়মূল্য?", opts:["550","560","600","620"], ans:2 },
+  { level:"প্রয়োগ", q:"২০০০ টাকার পণ্য ১০% ক্ষতিতে বিক্রি — বিক্রয়মূল্য?", opts:["1700","1750","1800","1900"], ans:2 },
+
+  { level:"বিশ্লেষণ", q:"দাম ২৫% বাড়লে খরচ সমান রাখতে পরিমাণ কত শতাংশ কমাতে হবে?", opts:["20%","25%","30%","40%"], ans:0 },
+
+  { level:"সংশ্লেষণ", q:"২০০ কেজি ধান ৩০ টাকায় বিক্রি; ১৫০ কেজি ২৫ টাকায় কেনা — লাভ/ক্ষতি?", opts:["250 লাভ","250 ক্ষতি","350 লাভ","350 ক্ষতি"], ans:0 },
+
+  { level:"মূল্যায়ন", q:"সমানুপাত সবচেয়ে কার্যকর কোন ক্ষেত্রে?", opts:["দাম","দূরত্ব","সময়","সবগুলো"], ans:3 }
+];
+
+// desired distribution across levels (20,20,20,15,15,10) = 100
+const distribution = {
+  "জ্ঞানমূলক": 20,
+  "অনুধাবন": 20,
+  "প্রয়োগ": 20,
+  "বিশ্লেষণ": 15,
+  "সংশ্লেষণ": 15,
+  "মূল্যায়ন": 10
+};
+
+// Build full questions by cycling seed variants within each level
+function buildQuestions(){
+  const byLevel = {};
+  for(const s of seeds){
+    if(!byLevel[s.level]) byLevel[s.level] = [];
+    byLevel[s.level].push(s);
+  }
+  const out = [];
+  let id=1;
+  for(const [level, count] of Object.entries(distribution)){
+    const arr = byLevel[level] || [];
+    if(arr.length===0) continue;
+    for(let i=0;i<count;i++){
+      const base = arr[i % arr.length];
+      // Clone
+      const q = { id, level, q: base.q + (count>arr.length ? ` (ভ্যারিয়েশন ${Math.floor(i/arr.length)+1})` : ""), opts:[...base.opts], ans: base.ans };
+      out.push(q);
+      id++;
+    }
+  }
+  return out;
+}
+let QUESTION_BANK = buildQuestions();
+
+/** =============================
+ *  State & Restore
+ *  ============================= */
+function nowTs(){ return Math.floor(Date.now()/1000); }
+
+function freshStartIfStale(){
+  // clear if data older than 14 days
+  const ts = parseInt(localStorage.getItem(KEY_TIMESTAMP) || "0", 10);
+  if(!ts || (nowTs()-ts) > 14*24*3600){
+    localStorage.removeItem(KEY_ORDER);
+    localStorage.removeItem(KEY_ANS);
+    localStorage.removeItem(KEY_INDEX);
+    localStorage.removeItem(KEY_REMAIN);
+    localStorage.setItem(KEY_TIMESTAMP, String(nowTs()));
+  }
+}
+freshStartIfStale();
+
+// Shuffle order (persist)
+let order = JSON.parse(localStorage.getItem(KEY_ORDER) || "null");
+if(!order){
+  order = Array.from({length:QUESTION_BANK.length}, (_,i)=>i);
+  shuffle(order);
+  localStorage.setItem(KEY_ORDER, JSON.stringify(order));
+}
+QUESTION_BANK = order.map(i => QUESTION_BANK[i]);
+
+// Answers store
+let answers = JSON.parse(localStorage.getItem(KEY_ANS) || "{}");
+// Current index
+let currentIndex = parseInt(localStorage.getItem(KEY_INDEX) || "0", 10);
+// Timer remaining
+let remain = parseInt(localStorage.getItem(KEY_REMAIN) || String(DURATION_SEC), 10);
+
+/** =============================
+ *  Render
+ *  ============================= */
+function renderQuestion(idx){
+  const total = QUESTION_BANK.length;
+  if(idx<0) idx = 0;
+  if(idx>=total) idx = total-1;
+  currentIndex = idx;
+  localStorage.setItem(KEY_INDEX, String(currentIndex));
+
+  const q = QUESTION_BANK[idx];
+  $("qLevel").textContent = q.level;
+  $("qIndex").textContent = `প্রশ্ন ${idx+1} / ${total}`;
+  $("qText").textContent = q.q;
+  const optsEl = $("options");
+  optsEl.innerHTML = "";
+
+  const labels = ["ক", "খ", "গ", "ঘ"];
+  q.opts.forEach((opt, i) => {
+    const id = `q${q.id}_opt${i}`;
+    const wrap = document.createElement("div");
+    wrap.className = "opt";
+    const input = document.createElement("input");
+    input.type = "radio"; input.name = "opt"; input.id = id; input.value = i;
+    if(answers[q.id] !== undefined && parseInt(answers[q.id],10) === i) input.checked = true;
+    const lab = document.createElement("label");
+    lab.setAttribute("for", id);
+    lab.innerHTML = `<b>${labels[i]})</b> ${opt}`;
+    wrap.appendChild(input);
+    wrap.appendChild(lab);
+    optsEl.appendChild(wrap);
+  });
+
+  $("currQ").textContent = `${idx+1}`;
+  $("totalQ").textContent = `${total}`;
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = QUESTION_BANK.length;
+  const attempted = Object.keys(answers).length;
+  const pct = Math.round((attempted/total)*100);
+  $("progBar").style.width = pct + "%";
+}
+
+function saveCurrent(){
+  const q = QUESTION_BANK[currentIndex];
+  const inputs = document.querySelectorAll('input[name="opt"]');
+  let picked = undefined;
+  inputs.forEach(inp => { if(inp.checked) picked = parseInt(inp.value,10); });
+  if(picked !== undefined){
+    answers[q.id] = picked;
+    localStorage.setItem(KEY_ANS, JSON.stringify(answers));
+    updateProgress();
+  }
+}
+
+/** =============================
+ *  Timer
+ *  ============================= */
+let interval = null;
+function formatTime(s){
+  const m = Math.floor(s/60); const sec = s%60;
+  const mm = String(m).padStart(2,"0");
+  const ss = String(sec).padStart(2,"0");
+  return `${mm}:${ss}`;
+}
+function startTimer(){
+  $("timer").textContent = formatTime(remain);
+  if(interval) clearInterval(interval);
+  interval = setInterval(()=>{
+    remain--;
+    if(remain<0){ remain=0; clearInterval(interval); finishQuiz(); return; }
+    $("timer").textContent = formatTime(remain);
+    if(remain % 5 === 0){ localStorage.setItem(KEY_REMAIN, String(remain)); }
+  }, 1000);
+}
+
+/** =============================
+ *  Finish & Score
+ *  ============================= */
+function finishQuiz(){
+  // compute
+  const total = QUESTION_BANK.length;
+  let correct=0, wrong=0, skipped=0;
+  for(const q of QUESTION_BANK){
+    const pick = answers[q.id];
+    if(pick === undefined){ skipped++; continue; }
+    if(parseInt(pick,10) === q.ans) correct++;
+    else wrong++;
+  }
+  const score = correct*CORRECT_MARK - wrong*NEGATIVE;
+
+  // show result
+  $("questionView").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("statCorrect").textContent = correct;
+  $("statWrong").textContent = wrong;
+  $("statSkipped").textContent = skipped;
+  $("statScore").textContent = score.toFixed(2);
+
+  drawChart(correct, wrong, skipped, score);
+
+  // clear timer persistence so new attempt starts fresh
+  localStorage.removeItem(KEY_REMAIN);
+}
+
+function drawChart(correct, wrong, skipped, score){
+  const c = $("chart");
+  const ctx = c.getContext("2d");
+  const data = [
+    {label:"সঠিক", value:correct},
+    {label:"ভুল", value:wrong},
+    {label:"স্কিপড", value:skipped},
+    {label:"স্কোর", value:score}
+  ];
+  // clear
+  ctx.clearRect(0,0,c.width,c.height);
+  // axes & bars
+  const pad = 28;
+  const w = c.width - pad*2;
+  const h = c.height - pad*2;
+  const maxVal = Math.max(1, ...data.map(d=>d.value));
+  const bw = Math.floor(w / (data.length*1.6));
+  const gap = Math.floor(bw*0.6);
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  // y grid
+  const steps = 5;
+  ctx.font = "12px system-ui, sans-serif";
+  ctx.fillStyle = "#94a3b8";
+  for(let s=0;s<=steps;s++){
+    const y = pad + h - (h*s/steps);
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad+w, y); ctx.stroke();
+    const val = (maxVal*s/steps).toFixed(0);
+    ctx.fillText(val, 4, y-2);
+  }
+  // bars
+  let x = pad + gap;
+  data.forEach((d,i)=>{
+    const bh = Math.round((d.value/maxVal)* (h-6));
+    const gx = x; const gy = pad + h - bh;
+    // gradient
+    const grad = ctx.createLinearGradient(gx, gy, gx, gy+bh);
+    grad.addColorStop(0, "#22c55e");
+    grad.addColorStop(1, "#60a5fa");
+    ctx.fillStyle = grad;
+    ctx.fillRect(gx, gy, bw, bh);
+    // label
+    ctx.fillStyle = "#e5e7eb";
+    ctx.textAlign = "center";
+    ctx.fillText(d.label, gx + bw/2, pad + h + 16);
+    ctx.fillText(String(d.value.toFixed ? d.value.toFixed(2): d.value), gx + bw/2, gy - 6);
+    x += bw + gap;
+  });
+}
+
+/** =============================
+ *  Events
+ *  ============================= */
+$("prevBtn").addEventListener("click", ()=>{
+  saveCurrent();
+  renderQuestion(currentIndex-1);
+});
+$("nextBtn").addEventListener("click", ()=>{
+  saveCurrent();
+  renderQuestion(currentIndex+1);
+});
+$("saveBtn").addEventListener("click", ()=>{
+  saveCurrent();
+});
+$("finishBtn").addEventListener("click", ()=>{
+  saveCurrent();
+  finishQuiz();
+});
+$("resetBtn").addEventListener("click", ()=>{
+  if(confirm("সতর্কতা: সব সেভ মুছে ফেলা হবে। নতুনভাবে শুরু করবেন?")){
+    localStorage.removeItem(KEY_ORDER);
+    localStorage.removeItem(KEY_ANS);
+    localStorage.removeItem(KEY_INDEX);
+    localStorage.removeItem(KEY_REMAIN);
+    location.reload();
+  }
+});
+
+// Init
+renderQuestion(currentIndex);
+startTimer();
+</script>
+</body>
+</html>

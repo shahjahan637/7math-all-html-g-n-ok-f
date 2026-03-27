@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family:'Noto Sans Bengali','Noto Sans',Arial,sans-serif; margin:0; background:#fafafa; }
+.header { position:sticky; top:0; background:#ffffff; border-bottom:1px solid #eee; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:10;}
+.title { font-size:20px; font-weight:700; }
+.meta { font-size:14px; color:#555; }
+.container { display:flex; }
+.sidebar { width:250px; border-right:1px solid #eee; background:#fff; height:calc(100vh - 54px); overflow:auto; }
+.sidebar h3 { margin:12px 12px 6px 12px; font-size:14px; color:#444;}
+.qnav { display:flex; flex-wrap:wrap; padding:8px; gap:6px; }
+.qbtn { width:36px; height:36px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.qbtn.answered { background:#e8f5e9; border-color:#a5d6a7; }
+.qbtn.current { outline:2px solid #42a5f5; }
+.content { flex:1; padding:16px; }
+.card { background:#fff; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; color:#fff; margin-left:8px; }
+.options { margin-top:12px; }
+.option { margin:8px 0; padding:10px; border:1px solid #eee; border-radius:8px; cursor:pointer;}
+.option input { margin-right:8px; }
+.controls { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+button { padding:10px 14px; border-radius:10px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+button.primary { background:#1e88e5; color:#fff; border:none; }
+.footer { margin-top:12px; color:#666; font-size:13px; }
+.timer { font-weight:700; }
+.result { max-width:900px; margin:0 auto; }
+.chart { width:100%; max-width:720px; height:280px; margin:16px auto; background:#fff; border:1px solid #eee; border-radius:12px; padding:8px; }
+legend { font-size:14px; margin:8px 0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 2)</div>
+    <div class="meta"><span id="meta">চলমান কুইজ</span> • সময় বাকি: <span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <h3>প্রশ্ন সূচি</h3>
+      <div class="qnav" id="qnav"></div>
+    </div>
+    <div class="content">
+      <div id="question"></div>
+    </div>
+  </div>
+  <div id="result" style="display:none"></div>
+<script>
+
+const RAW_BANK = [{"id": 1, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(1x+2)/7 = 15", "options": ["x=105.0", "x=103.0", "x=101.0", "x=206.0"], "answer": 1, "explain": "(1x+2)/7=15 ⇒ 1x+2=105 ⇒ x=103/1=103.0।"}, {"id": 2, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x-3)/2 = 12", "options": ["x=8.75", "x=4.75", "x=13.5", "x=6.75"], "answer": 3, "explain": "(4x+-3)/2=12 ⇒ 4x+-3=24 ⇒ x=27/4=6.75।"}, {"id": 3, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "2(x+1)=4(x-4)", "options": ["x=8.0", "x=18.0", "x=9.0", "x=10.0"], "answer": 2, "explain": "2(x+1)=4(x+-4) ⇒ 2x+2=4x+-16 ⇒ (A-C)x=-18 ⇒ x=9.0।"}, {"id": 4, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(1x-3)/4 = 3", "options": ["x=17.0", "x=13.0", "x=30.0", "x=15.0"], "answer": 3, "explain": "(1x+-3)/4=3 ⇒ 1x+-3=12 ⇒ x=15/1=15.0।"}, {"id": 5, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x+4)=4(x+2)", "options": ["x=-7.0", "x=-8.0", "x=-16.0", "x=-9.0"], "answer": 1, "explain": "6(x+4)=4(x+2) ⇒ 6x+24=4x+8 ⇒ (A-C)x=-16 ⇒ x=-8.0।"}, {"id": 6, "level": "অনুধাবন", "color": "#43a047", "q": "6(x+1)=3(x+3)", "options": ["x=1.0", "x=2.0", "x=2.0", "x=0.0"], "answer": 0, "explain": "6(x+1)=3(x+3) ⇒ 6x+6=3x+9 ⇒ (A-C)x=3 ⇒ x=1.0।"}, {"id": 7, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(1x+4)/9 = 2", "options": ["x=16.0", "x=12.0", "x=28.0", "x=14.0"], "answer": 3, "explain": "(1x+4)/9=2 ⇒ 1x+4=18 ⇒ x=14/1=14.0।"}, {"id": 8, "level": "অনুধাবন", "color": "#43a047", "q": "(1x+5)/3 = 9", "options": ["x=44.0", "x=22.0", "x=20.0", "x=24.0"], "answer": 1, "explain": "(1x+5)/3=9 ⇒ 1x+5=27 ⇒ x=22/1=22.0।"}, {"id": 9, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x-4)=4(x-1)", "options": ["x=-8.0", "x=-9.0", "x=-7.0", "x=-16.0"], "answer": 0, "explain": "3(x+-4)=4(x+-1) ⇒ 3x+-12=4x+-4 ⇒ (A-C)x=8 ⇒ x=-8.0।"}, {"id": 10, "level": "অনুধাবন", "color": "#43a047", "q": "(4x-1)/6 = 14", "options": ["x=42.5", "x=23.25", "x=19.25", "x=21.25"], "answer": 3, "explain": "(4x+-1)/6=14 ⇒ 4x+-1=84 ⇒ x=85/4=21.25।"}, {"id": 11, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-1)=3(x+5)", "options": ["কোন সমাধান নেই", "x=0", "x=1", "x=2"], "answer": 0, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 12, "level": "অনুধাবন", "color": "#43a047", "q": "4(x+1)=5(x+5)", "options": ["x=-42.0", "x=-20.0", "x=-21.0", "x=-22.0"], "answer": 2, "explain": "4(x+1)=5(x+5) ⇒ 4x+4=5x+25 ⇒ (A-C)x=21 ⇒ x=-21.0।"}, {"id": 13, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(2x-3)/7 = 15", "options": ["x=56.0", "x=52.0", "x=108.0", "x=54.0"], "answer": 3, "explain": "(2x+-3)/7=15 ⇒ 2x+-3=105 ⇒ x=108/2=54.0।"}, {"id": 14, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(5x-4)/4 = 5", "options": ["x=4.8", "x=9.6", "x=2.8", "x=6.8"], "answer": 0, "explain": "(5x+-4)/4=5 ⇒ 5x+-4=20 ⇒ x=24/5=4.8।"}, {"id": 15, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(5x+4)/8 = 2", "options": ["x=4.8", "x=4.4", "x=2.4", "x=0.3999999999999999"], "answer": 2, "explain": "(5x+4)/8=2 ⇒ 5x+4=16 ⇒ x=12/5=2.4।"}, {"id": 16, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x-5)=1(x+2)", "options": ["x=6.4", "x=5.4", "x=12.8", "x=7.4"], "answer": 0, "explain": "6(x+-5)=1(x+2) ⇒ 6x+-30=1x+2 ⇒ (A-C)x=32 ⇒ x=6.4।"}, {"id": 17, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(4x-5)/3 = 1", "options": ["x=4.0", "x=0.0", "x=2.0", "x=4.0"], "answer": 2, "explain": "(4x+-5)/3=1 ⇒ 4x+-5=3 ⇒ x=8/4=2.0।"}, {"id": 18, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x-1)=2(x+3)", "options": ["x=4.0", "x=2.0", "x=6.0", "x=3.0"], "answer": 3, "explain": "6(x+-1)=2(x+3) ⇒ 6x+-6=2x+6 ⇒ (A-C)x=12 ⇒ x=3.0।"}, {"id": 19, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "6(x-4)=2(x+2)", "options": ["x=7.0", "x=14.0", "x=6.0", "x=8.0"], "answer": 0, "explain": "6(x+-4)=2(x+2) ⇒ 6x+-24=2x+4 ⇒ (A-C)x=28 ⇒ x=7.0।"}, {"id": 20, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "5(x-2)=2(x+2)", "options": ["x=4.666666666666667", "x=5.666666666666667", "x=3.666666666666667", "x=9.333333333333334"], "answer": 0, "explain": "5(x+-2)=2(x+2) ⇒ 5x+-10=2x+4 ⇒ (A-C)x=14 ⇒ x=4.666666666666667।"}, {"id": 21, "level": "অনুধাবন", "color": "#43a047", "q": "(4x-4)/5 = 13", "options": ["x=17.25", "x=19.25", "x=34.5", "x=15.25"], "answer": 0, "explain": "(4x+-4)/5=13 ⇒ 4x+-4=65 ⇒ x=69/4=17.25।"}, {"id": 22, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-2)=5(x+3)", "options": ["x=0", "কোন সমাধান নেই", "x=2", "x=1"], "answer": 1, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 23, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-2)=2(x+0)", "options": ["x=4.0", "x=3.0", "x=8.0", "x=5.0"], "answer": 0, "explain": "4(x+-2)=2(x+0) ⇒ 4x+-8=2x+0 ⇒ (A-C)x=8 ⇒ x=4.0।"}, {"id": 24, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x+2)=2(x-4)", "options": ["x=-7.0", "x=-8.0", "x=-9.0", "x=-16.0"], "answer": 1, "explain": "4(x+2)=2(x+-4) ⇒ 4x+8=2x+-8 ⇒ (A-C)x=-16 ⇒ x=-8.0।"}, {"id": 25, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-3)=1(x-1)", "options": ["x=3.6666666666666665", "x=2.6666666666666665", "x=4.666666666666666", "x=7.333333333333333"], "answer": 0, "explain": "4(x+-3)=1(x+-1) ⇒ 4x+-12=1x+-1 ⇒ (A-C)x=11 ⇒ x=3.6666666666666665।"}, {"id": 26, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x+5)=4(x+3)", "options": ["x=-1.0", "x=-2.0", "x=0.0", "x=-2.0"], "answer": 0, "explain": "2(x+5)=4(x+3) ⇒ 2x+10=4x+12 ⇒ (A-C)x=2 ⇒ x=-1.0।"}, {"id": 27, "level": "অনুধাবন", "color": "#43a047", "q": "3(x+1)=4(x+3)", "options": ["x=-9.0", "x=-8.0", "x=-10.0", "x=-18.0"], "answer": 0, "explain": "3(x+1)=4(x+3) ⇒ 3x+3=4x+12 ⇒ (A-C)x=9 ⇒ x=-9.0।"}, {"id": 28, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x-1)/6 = 8", "options": ["x=11.8", "x=9.8", "x=7.800000000000001", "x=19.6"], "answer": 1, "explain": "(5x+-1)/6=8 ⇒ 5x+-1=48 ⇒ x=49/5=9.8।"}, {"id": 29, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+0)/7 = 11", "options": ["x=21.25", "x=19.25", "x=38.5", "x=17.25"], "answer": 1, "explain": "(4x+0)/7=11 ⇒ 4x+0=77 ⇒ x=77/4=19.25।"}, {"id": 30, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x-3)=1(x+2)", "options": ["x=9.333333333333334", "x=3.666666666666667", "x=4.666666666666667", "x=5.666666666666667"], "answer": 2, "explain": "4(x+-3)=1(x+2) ⇒ 4x+-12=1x+2 ⇒ (A-C)x=14 ⇒ x=4.666666666666667।"}, {"id": 31, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x-1)=3(x+0)", "options": ["x=4.0", "x=3.0", "x=1.0", "x=2.0"], "answer": 3, "explain": "6(x+-1)=3(x+0) ⇒ 6x+-6=3x+0 ⇒ (A-C)x=6 ⇒ x=2.0।"}, {"id": 32, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(2x+0)/8 = 12", "options": ["x=46.0", "x=96.0", "x=50.0", "x=48.0"], "answer": 3, "explain": "(2x+0)/8=12 ⇒ 2x+0=96 ⇒ x=96/2=48.0।"}, {"id": 33, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-2)=5(x-5)", "options": ["x=8.5", "x=10.5", "x=9.5", "x=19.0"], "answer": 2, "explain": "3(x+-2)=5(x+-5) ⇒ 3x+-6=5x+-25 ⇒ (A-C)x=-19 ⇒ x=9.5।"}, {"id": 34, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(1x-5)/2 = 12", "options": ["x=29.0", "x=58.0", "x=31.0", "x=27.0"], "answer": 0, "explain": "(1x+-5)/2=12 ⇒ 1x+-5=24 ⇒ x=29/1=29.0।"}, {"id": 35, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x+3)=1(x-2)", "options": ["x=-3.25", "x=-4.25", "x=-8.5", "x=-5.25"], "answer": 1, "explain": "5(x+3)=1(x+-2) ⇒ 5x+15=1x+-2 ⇒ (A-C)x=-17 ⇒ x=-4.25।"}, {"id": 36, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x-3)/4 = 14", "options": ["x=11.8", "x=9.8", "x=23.6", "x=13.8"], "answer": 0, "explain": "(5x+-3)/4=14 ⇒ 5x+-3=56 ⇒ x=59/5=11.8।"}, {"id": 37, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x+3)=5(x-4)", "options": ["x=8.666666666666666", "x=7.666666666666666", "x=17.333333333333332", "x=9.666666666666666"], "answer": 0, "explain": "2(x+3)=5(x+-4) ⇒ 2x+6=5x+-20 ⇒ (A-C)x=-26 ⇒ x=8.666666666666666।"}, {"id": 38, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-4)=5(x+2)", "options": ["x=-11.0", "x=-10.0", "x=-12.0", "x=-22.0"], "answer": 0, "explain": "3(x+-4)=5(x+2) ⇒ 3x+-12=5x+10 ⇒ (A-C)x=22 ⇒ x=-11.0।"}, {"id": 39, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "6(x+2)=1(x+0)", "options": ["x=-3.4", "x=-4.8", "x=-2.4", "x=-1.4"], "answer": 2, "explain": "6(x+2)=1(x+0) ⇒ 6x+12=1x+0 ⇒ (A-C)x=-12 ⇒ x=-2.4।"}, {"id": 40, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(3x+3)/7 = 12", "options": ["x=27.0", "x=54.0", "x=29.0", "x=25.0"], "answer": 0, "explain": "(3x+3)/7=12 ⇒ 3x+3=84 ⇒ x=81/3=27.0।"}, {"id": 41, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-2)=1(x-5)", "options": ["x=2.0", "x=2.0", "x=0.0", "x=1.0"], "answer": 3, "explain": "4(x+-2)=1(x+-5) ⇒ 4x+-8=1x+-5 ⇒ (A-C)x=3 ⇒ x=1.0।"}, {"id": 42, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(4x-4)/5 = 12", "options": ["x=14.0", "x=18.0", "x=16.0", "x=32.0"], "answer": 2, "explain": "(4x+-4)/5=12 ⇒ 4x+-4=60 ⇒ x=64/4=16.0।"}, {"id": 43, "level": "অনুধাবন", "color": "#43a047", "q": "(3x+0)/5 = 15", "options": ["x=50.0", "x=27.0", "x=23.0", "x=25.0"], "answer": 3, "explain": "(3x+0)/5=15 ⇒ 3x+0=75 ⇒ x=75/3=25.0।"}, {"id": 44, "level": "অনুধাবন", "color": "#43a047", "q": "6(x+4)=4(x-3)", "options": ["x=-18.0", "x=-19.0", "x=-17.0", "x=-36.0"], "answer": 0, "explain": "6(x+4)=4(x+-3) ⇒ 6x+24=4x+-12 ⇒ (A-C)x=-36 ⇒ x=-18.0।"}, {"id": 45, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x-5)/2 = 1", "options": ["x=1.5", "x=7.0", "x=3.5", "x=5.5"], "answer": 2, "explain": "(2x+-5)/2=1 ⇒ 2x+-5=2 ⇒ x=7/2=3.5।"}, {"id": 46, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x+3)=4(x+3)", "options": ["x=2", "x=1", "x=0", "কোন সমাধান নেই"], "answer": 3, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 47, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x+2)/2 = 3", "options": ["x=1.6", "x=0.8", "x=2.8", "x=-1.2"], "answer": 1, "explain": "(5x+2)/2=3 ⇒ 5x+2=6 ⇒ x=4/5=0.8।"}, {"id": 48, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+3)/6 = 13", "options": ["x=75.0", "x=39.5", "x=37.5", "x=35.5"], "answer": 2, "explain": "(2x+3)/6=13 ⇒ 2x+3=78 ⇒ x=75/2=37.5।"}, {"id": 49, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-3)=3(x-1)", "options": ["x=-4.0", "x=-2.0", "x=-3.0", "x=-6.0"], "answer": 2, "explain": "2(x+-3)=3(x+-1) ⇒ 2x+-6=3x+-3 ⇒ (A-C)x=3 ⇒ x=-3.0।"}, {"id": 50, "level": "অনুধাবন", "color": "#43a047", "q": "4(x-3)=1(x+3)", "options": ["x=6.0", "x=5.0", "x=4.0", "x=10.0"], "answer": 1, "explain": "4(x+-3)=1(x+3) ⇒ 4x+-12=1x+3 ⇒ (A-C)x=15 ⇒ x=5.0।"}, {"id": 51, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(1x+1)/8 = 4", "options": ["x=33.0", "x=29.0", "x=31.0", "x=62.0"], "answer": 2, "explain": "(1x+1)/8=4 ⇒ 1x+1=32 ⇒ x=31/1=31.0।"}, {"id": 52, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x+0)=3(x-2)", "options": ["x=5.0", "x=7.0", "x=6.0", "x=12.0"], "answer": 2, "explain": "2(x+0)=3(x+-2) ⇒ 2x+0=3x+-6 ⇒ (A-C)x=-6 ⇒ x=6.0।"}, {"id": 53, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-3)=1(x-4)", "options": ["x=1.0", "x=3.0", "x=4.0", "x=2.0"], "answer": 3, "explain": "2(x+-3)=1(x+-4) ⇒ 2x+-6=1x+-4 ⇒ (A-C)x=2 ⇒ x=2.0।"}, {"id": 54, "level": "অনুধাবন", "color": "#43a047", "q": "2(x+2)=3(x+4)", "options": ["x=-16.0", "x=-9.0", "x=-8.0", "x=-7.0"], "answer": 2, "explain": "2(x+2)=3(x+4) ⇒ 2x+4=3x+12 ⇒ (A-C)x=8 ⇒ x=-8.0।"}, {"id": 55, "level": "অনুধাবন", "color": "#43a047", "q": "2(x+0)=5(x+3)", "options": ["x=-5.0", "x=-10.0", "x=-6.0", "x=-4.0"], "answer": 0, "explain": "2(x+0)=5(x+3) ⇒ 2x+0=5x+15 ⇒ (A-C)x=15 ⇒ x=-5.0।"}, {"id": 56, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+1)=1(x-2)", "options": ["x=-3.5", "x=-2.75", "x=-1.75", "x=-0.75"], "answer": 2, "explain": "5(x+1)=1(x+-2) ⇒ 5x+5=1x+-2 ⇒ (A-C)x=-7 ⇒ x=-1.75।"}, {"id": 57, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-4)=1(x+3)", "options": ["x=5.75", "x=11.5", "x=4.75", "x=6.75"], "answer": 0, "explain": "5(x+-4)=1(x+3) ⇒ 5x+-20=1x+3 ⇒ (A-C)x=23 ⇒ x=5.75।"}, {"id": 58, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x-1)/9 = 12", "options": ["x=109.0", "x=52.5", "x=54.5", "x=56.5"], "answer": 2, "explain": "(2x+-1)/9=12 ⇒ 2x+-1=108 ⇒ x=109/2=54.5।"}, {"id": 59, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(1x+1)/6 = 7", "options": ["x=43.0", "x=82.0", "x=41.0", "x=39.0"], "answer": 2, "explain": "(1x+1)/6=7 ⇒ 1x+1=42 ⇒ x=41/1=41.0।"}, {"id": 60, "level": "অনুধাবন", "color": "#43a047", "q": "2(x+1)=4(x+1)", "options": ["x=-1.0", "x=-2.0", "x=0.0", "x=-2.0"], "answer": 0, "explain": "2(x+1)=4(x+1) ⇒ 2x+2=4x+4 ⇒ (A-C)x=2 ⇒ x=-1.0।"}, {"id": 61, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(1x-2)/6 = 1", "options": ["x=16.0", "x=6.0", "x=10.0", "x=8.0"], "answer": 3, "explain": "(1x+-2)/6=1 ⇒ 1x+-2=6 ⇒ x=8/1=8.0।"}, {"id": 62, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(4x+1)/5 = 14", "options": ["x=15.25", "x=17.25", "x=19.25", "x=34.5"], "answer": 1, "explain": "(4x+1)/5=14 ⇒ 4x+1=70 ⇒ x=69/4=17.25।"}, {"id": 63, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(3x+1)/7 = 15", "options": ["x=69.33333333333333", "x=34.666666666666664", "x=36.666666666666664", "x=32.666666666666664"], "answer": 1, "explain": "(3x+1)/7=15 ⇒ 3x+1=105 ⇒ x=104/3=34.666666666666664।"}, {"id": 64, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x+0)=1(x-2)", "options": ["x=-1.3333333333333333", "x=-1.6666666666666665", "x=0.33333333333333337", "x=-0.6666666666666666"], "answer": 3, "explain": "4(x+0)=1(x+-2) ⇒ 4x+0=1x+-2 ⇒ (A-C)x=-2 ⇒ x=-0.6666666666666666।"}, {"id": 65, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(3x+1)/2 = 15", "options": ["x=7.666666666666666", "x=9.666666666666666", "x=11.666666666666666", "x=19.333333333333332"], "answer": 1, "explain": "(3x+1)/2=15 ⇒ 3x+1=30 ⇒ x=29/3=9.666666666666666।"}, {"id": 66, "level": "অনুধাবন", "color": "#43a047", "q": "(5x-2)/2 = 7", "options": ["x=1.2000000000000002", "x=5.2", "x=3.2", "x=6.4"], "answer": 2, "explain": "(5x+-2)/2=7 ⇒ 5x+-2=14 ⇒ x=16/5=3.2।"}, {"id": 67, "level": "অনুধাবন", "color": "#43a047", "q": "4(x+4)=3(x-4)", "options": ["x=-27.0", "x=-29.0", "x=-56.0", "x=-28.0"], "answer": 3, "explain": "4(x+4)=3(x+-4) ⇒ 4x+16=3x+-12 ⇒ (A-C)x=-28 ⇒ x=-28.0।"}, {"id": 68, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x-1)=1(x-2)", "options": ["x=0.8", "x=-0.19999999999999996", "x=1.8", "x=1.6"], "answer": 0, "explain": "6(x+-1)=1(x+-2) ⇒ 6x+-6=1x+-2 ⇒ (A-C)x=4 ⇒ x=0.8।"}, {"id": 69, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x+3)=5(x-5)", "options": ["কোন সমাধান নেই", "x=0", "x=1", "x=2"], "answer": 0, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 70, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-5)=5(x-5)", "options": ["x=4.0", "x=6.0", "x=10.0", "x=5.0"], "answer": 3, "explain": "3(x+-5)=5(x+-5) ⇒ 3x+-15=5x+-25 ⇒ (A-C)x=-10 ⇒ x=5.0।"}, {"id": 71, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x+0)=3(x-1)", "options": ["x=1", "কোন সমাধান নেই", "x=2", "x=0"], "answer": 1, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 72, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x+3)=3(x+0)", "options": ["x=1", "x=0", "x=2", "কোন সমাধান নেই"], "answer": 3, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 73, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+1)/8 = 3", "options": ["x=7.75", "x=11.5", "x=3.75", "x=5.75"], "answer": 3, "explain": "(4x+1)/8=3 ⇒ 4x+1=24 ⇒ x=23/4=5.75।"}, {"id": 74, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-2)=5(x+3)", "options": ["x=-11.5", "x=-21.0", "x=-10.5", "x=-9.5"], "answer": 2, "explain": "3(x+-2)=5(x+3) ⇒ 3x+-6=5x+15 ⇒ (A-C)x=21 ⇒ x=-10.5।"}, {"id": 75, "level": "অনুধাবন", "color": "#43a047", "q": "(2x+3)/2 = 12", "options": ["x=12.5", "x=21.0", "x=10.5", "x=8.5"], "answer": 2, "explain": "(2x+3)/2=12 ⇒ 2x+3=24 ⇒ x=21/2=10.5।"}, {"id": 76, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x+5)=1(x+5)", "options": ["x=-5.0", "x=-6.0", "x=-4.0", "x=-10.0"], "answer": 0, "explain": "2(x+5)=1(x+5) ⇒ 2x+10=1x+5 ⇒ (A-C)x=-5 ⇒ x=-5.0।"}, {"id": 77, "level": "অনুধাবন", "color": "#43a047", "q": "2(x-5)=5(x-1)", "options": ["x=-1.6666666666666667", "x=-2.666666666666667", "x=-3.3333333333333335", "x=-0.6666666666666667"], "answer": 0, "explain": "2(x+-5)=5(x+-1) ⇒ 2x+-10=5x+-5 ⇒ (A-C)x=5 ⇒ x=-1.6666666666666667।"}, {"id": 78, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(1x-4)/4 = 8", "options": ["x=72.0", "x=34.0", "x=38.0", "x=36.0"], "answer": 3, "explain": "(1x+-4)/4=8 ⇒ 1x+-4=32 ⇒ x=36/1=36.0।"}, {"id": 79, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(4x-5)/5 = 3", "options": ["x=3.0", "x=7.0", "x=10.0", "x=5.0"], "answer": 3, "explain": "(4x+-5)/5=3 ⇒ 4x+-5=15 ⇒ x=20/4=5.0।"}, {"id": 80, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "6(x-4)=3(x-1)", "options": ["x=7.0", "x=6.0", "x=8.0", "x=14.0"], "answer": 0, "explain": "6(x+-4)=3(x+-1) ⇒ 6x+-24=3x+-3 ⇒ (A-C)x=21 ⇒ x=7.0।"}, {"id": 81, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x+5)=4(x+2)", "options": ["x=2.0", "x=0.0", "x=2.0", "x=1.0"], "answer": 3, "explain": "2(x+5)=4(x+2) ⇒ 2x+10=4x+8 ⇒ (A-C)x=-2 ⇒ x=1.0।"}, {"id": 82, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-5)=1(x+0)", "options": ["x=9.0", "x=10.0", "x=11.0", "x=20.0"], "answer": 1, "explain": "2(x+-5)=1(x+0) ⇒ 2x+-10=1x+0 ⇒ (A-C)x=10 ⇒ x=10.0।"}, {"id": 83, "level": "অনুধাবন", "color": "#43a047", "q": "3(x+4)=2(x-1)", "options": ["x=-14.0", "x=-13.0", "x=-15.0", "x=-28.0"], "answer": 0, "explain": "3(x+4)=2(x+-1) ⇒ 3x+12=2x+-2 ⇒ (A-C)x=-14 ⇒ x=-14.0।"}, {"id": 84, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x+3)=1(x+3)", "options": ["x=-6.0", "x=-4.0", "x=-3.0", "x=-2.0"], "answer": 2, "explain": "2(x+3)=1(x+3) ⇒ 2x+6=1x+3 ⇒ (A-C)x=-3 ⇒ x=-3.0।"}, {"id": 85, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(5x+2)/5 = 10", "options": ["x=7.6", "x=11.6", "x=19.2", "x=9.6"], "answer": 3, "explain": "(5x+2)/5=10 ⇒ 5x+2=50 ⇒ x=48/5=9.6।"}, {"id": 86, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(2x+0)/6 = 1", "options": ["x=1.0", "x=5.0", "x=3.0", "x=6.0"], "answer": 2, "explain": "(2x+0)/6=1 ⇒ 2x+0=6 ⇒ x=6/2=3.0।"}, {"id": 87, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x-3)=1(x+5)", "options": ["x=11.333333333333334", "x=5.666666666666667", "x=4.666666666666667", "x=6.666666666666667"], "answer": 1, "explain": "4(x+-3)=1(x+5) ⇒ 4x+-12=1x+5 ⇒ (A-C)x=17 ⇒ x=5.666666666666667।"}, {"id": 88, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "5(x-2)=3(x-4)", "options": ["x=-2.0", "x=-1.0", "x=0.0", "x=-2.0"], "answer": 1, "explain": "5(x+-2)=3(x+-4) ⇒ 5x+-10=3x+-12 ⇒ (A-C)x=-2 ⇒ x=-1.0।"}, {"id": 89, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x-5)/2 = 3", "options": ["x=4.2", "x=4.4", "x=2.2", "x=0.20000000000000018"], "answer": 2, "explain": "(5x+-5)/2=3 ⇒ 5x+-5=6 ⇒ x=11/5=2.2।"}, {"id": 90, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x+1)=3(x+5)", "options": ["x=1", "x=2", "কোন সমাধান নেই", "x=0"], "answer": 2, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 91, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-1)=4(x+5)", "options": ["x=-22.0", "x=-11.0", "x=-12.0", "x=-10.0"], "answer": 1, "explain": "2(x+-1)=4(x+5) ⇒ 2x+-2=4x+20 ⇒ (A-C)x=22 ⇒ x=-11.0।"}, {"id": 92, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x+3)=1(x-2)", "options": ["x=-5.25", "x=-3.25", "x=-4.25", "x=-8.5"], "answer": 2, "explain": "5(x+3)=1(x+-2) ⇒ 5x+15=1x+-2 ⇒ (A-C)x=-17 ⇒ x=-4.25।"}, {"id": 93, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(4x+0)/6 = 6", "options": ["x=9.0", "x=18.0", "x=7.0", "x=11.0"], "answer": 0, "explain": "(4x+0)/6=6 ⇒ 4x+0=36 ⇒ x=36/4=9.0।"}, {"id": 94, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+3)=4(x+5)", "options": ["x=5.0", "x=4.0", "x=10.0", "x=6.0"], "answer": 0, "explain": "5(x+3)=4(x+5) ⇒ 5x+15=4x+20 ⇒ (A-C)x=5 ⇒ x=5.0।"}, {"id": 95, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x+4)=4(x+0)", "options": ["x=12.0", "x=11.0", "x=24.0", "x=13.0"], "answer": 0, "explain": "3(x+4)=4(x+0) ⇒ 3x+12=4x+0 ⇒ (A-C)x=-12 ⇒ x=12.0।"}, {"id": 96, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+4)/7 = 15", "options": ["x=23.25", "x=27.25", "x=50.5", "x=25.25"], "answer": 3, "explain": "(4x+4)/7=15 ⇒ 4x+4=105 ⇒ x=101/4=25.25।"}, {"id": 97, "level": "অনুধাবন", "color": "#43a047", "q": "3(x+4)=2(x+1)", "options": ["x=-11.0", "x=-20.0", "x=-9.0", "x=-10.0"], "answer": 3, "explain": "3(x+4)=2(x+1) ⇒ 3x+12=2x+2 ⇒ (A-C)x=-10 ⇒ x=-10.0।"}, {"id": 98, "level": "অনুধাবন", "color": "#43a047", "q": "(2x-3)/2 = 14", "options": ["x=31.0", "x=17.5", "x=15.5", "x=13.5"], "answer": 2, "explain": "(2x+-3)/2=14 ⇒ 2x+-3=28 ⇒ x=31/2=15.5।"}, {"id": 99, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+0)=2(x+4)", "options": ["x=3.6666666666666665", "x=2.6666666666666665", "x=5.333333333333333", "x=1.6666666666666665"], "answer": 1, "explain": "5(x+0)=2(x+4) ⇒ 5x+0=2x+8 ⇒ (A-C)x=8 ⇒ x=2.6666666666666665।"}, {"id": 100, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+1)=1(x+5)", "options": ["x=0.0", "x=1.0", "x=0.0", "x=-1.0"], "answer": 0, "explain": "5(x+1)=1(x+5) ⇒ 5x+5=1x+5 ⇒ (A-C)x=0 ⇒ x=0.0।"}];
+
+// Settings
+const TOTAL_TIME = 90 * 60; // 90 minutes
+const NEGATIVE = 0.25;
+const STORAGE_KEY = "linear_eq_quiz_state_"+(document.title||"set").replace(/\W+/g,'_');
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareBank(raw) {
+  const qShuf = shuffle(raw);
+  return qShuf.map((q, idx) => {
+    const opts = shuffle(q.options.map((text, i) => ({text, idx:i})));
+    const correctNewIndex = opts.findIndex(o => o.idx === q.answer);
+    return ({ 
+      id: idx+1, level: q.level, color: q.color, q: q.q, 
+      options: opts.map(o => o.text), answer: correctNewIndex, explain: q.explain 
+    });
+  });
+}
+
+// State
+let bank = prepareBank(RAW_BANK);
+let answers = Array(bank.length).fill(null);
+let current = 0;
+let remaining = TOTAL_TIME;
+let finished = false;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.bank && s.bank.length === bank.length) {
+      bank = s.bank;
+      answers = s.answers;
+      current = s.current;
+      remaining = s.remaining;
+      finished = s.finished;
+    }
+  } catch(e){}
+}
+
+function saveState() {
+  const s = {bank, answers, current, remaining, finished};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+
+loadState();
+
+let timerId = null;
+function startTimer() {
+  if (finished) return;
+  timerId = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      remaining = 0;
+      clearInterval(timerId);
+      submitQuiz();
+    }
+    renderHeader();
+    saveState();
+  }, 1000);
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s/60), sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderHeader() {
+  document.getElementById('timer').textContent = fmtTime(remaining);
+  document.getElementById('meta').textContent = finished ? "কুইজ শেষ" : "চলমান কুইজ";
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('qnav');
+  nav.innerHTML = "";
+  answers.forEach((ans, i) => {
+    const b = document.createElement('button');
+    b.className = 'qbtn' + (ans!==null ? ' answered' : '') + (i===current ? ' current' : '');
+    b.textContent = (i+1);
+    b.onclick = () => { current = i; render(); saveState(); };
+    nav.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const q = bank[current];
+  const container = document.getElementById('question');
+  container.innerHTML = `
+    <div class="card">
+      <div><b>প্রশ্ন ${current+1} / ${bank.length}</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:10px">${q.q}</div>
+      <div class="options" id="opts"></div>
+      <div class="controls">
+        <button onclick="prevQ()">পেছনে</button>
+        <button onclick="nextQ()">আগে</button>
+        <button class="primary" onclick="submitQuiz()">জমা দিন</button>
+        <button onclick="clearAnswer()">উত্তর মুছুন</button>
+      </div>
+      <div class="footer">উত্তর দিলে বামে সবুজ দেখা যাবে।</div>
+    </div>`;
+  const optsDiv = document.getElementById('opts');
+  const letters = ['ক','খ','গ','ঘ'];
+  q.options.forEach((t, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'option';
+    wrap.onclick = () => selectOption(i);
+    wrap.innerHTML = `<label><input type="radio" name="q${current}" ${answers[current]===i?'checked':''}> <b>${letters[i]}.</b> ${t}</label>`;
+    optsDiv.appendChild(wrap);
+  });
+}
+
+function clearAnswer(){
+  answers[current] = null;
+  renderSidebar();
+  renderQuestion();
+  saveState();
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  renderSidebar();
+  saveState();
+}
+
+function prevQ(){ if (current>0) current--; render(); saveState(); }
+function nextQ(){ if (current<bank.length-1) current++; render(); saveState(); }
+
+function submitQuiz(){
+  finished = true;
+  clearInterval(timerId);
+  saveState();
+  showResults();
+}
+
+function scoreReport(){
+  let correct=0, wrong=0, blank=0;
+  const perLevel = {
+    "জ্ঞানমূলক": {correct:0,total:0,color:"#1e88e5"},
+    "অনুধাবন": {correct:0,total:0,color:"#43a047"},
+    "প্রয়োগ": {correct:0,total:0,color:"#fb8c00"},
+    "উচ্চতর দক্ষতা": {correct:0,total:0,color:"#e53935"},
+  };
+  bank.forEach((q, i)=>{
+    const ans = answers[i];
+    perLevel[q.level].total += 1;
+    if (ans === null) blank += 1;
+    else if (ans === q.answer) { correct += 1; perLevel[q.level].correct += 1; }
+    else wrong += 1;
+  });
+  const score = correct*1 + wrong*(-0.25);
+  return {correct, wrong, blank, score, perLevel};
+}
+
+function showResults(){
+  const r = scoreReport();
+  document.querySelector('.container').style.display='none';
+  const out = document.getElementById('result');
+  out.style.display='block';
+  out.innerHTML = `
+    <div class="result">
+      <div class="card">
+        <h2>ফলাফল</h2>
+        <p><b>সঠিক:</b> ${r.correct} | <b>ভুল:</b> ${r.wrong} | <b>ফাঁকা:</b> ${r.blank}</p>
+        <p><b>স্কোর:</b> ${r.score.toFixed(2)} (সঠিক × 1, ভুল × −0.25)</p>
+        <div class="chart">
+          <canvas id="bar" width="700" height="250"></canvas>
+          <legend>Bloom স্তরভিত্তিক সঠিক উত্তর</legend>
+        </div>
+        <button onclick="window.print()">PDF রিপোর্ট (প্রিন্ট/সেভ)</button>
+        <button onclick="reviewAnswers()">সব প্রশ্ন ও ব্যাখ্যা</button>
+      </div>
+    </div>`;
+  drawBar(r.perLevel);
+}
+
+function drawBar(perLevel){
+  const canvas = document.getElementById('bar');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const labels = Object.keys(perLevel);
+  const barW = 120, gap = 40, base=220, x0=40;
+  labels.forEach((k, idx)=>{
+    const data = perLevel[k];
+    const ratio = data.correct / (data.total || 1);
+    const h = Math.round(ratio*180);
+    const x = x0 + idx*(barW+gap);
+    ctx.fillStyle = data.color;
+    ctx.fillRect(x, base-h, barW, h);
+    ctx.fillStyle = "#333";
+    ctx.fillText(k, x+8, base+16);
+    ctx.fillText(`${data.correct}/${data.total}`, x+36, base-h-6);
+  });
+}
+
+function reviewAnswers(){
+  const out = document.getElementById('result');
+  let html = `<div class="result"><div class="card"><h2>উত্তর ও ব্যাখ্যা</h2>`;
+  const letters = ['ক','খ','গ','ঘ'];
+  bank.forEach((q,i)=>{
+    const user = answers[i];
+    html += `<div style="margin:12px 0; padding:12px; border:1px solid #eee; border-radius:10px">
+      <div><b>প্রশ্ন ${i+1}.</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:6px">${q.q}</div>
+      <div><i>আপনার উত্তর:</i> ${user===null?'—':letters[user]} | <i>সঠিক:</i> ${letters[q.answer]}</div>
+      <div style="margin-top:6px"><b>ব্যাখ্যা:</b> ${q.explain}</div>
+    </div>`;
+  });
+  html += `<button onclick="window.print()">PDF (প্রিন্ট/সেভ)</button></div></div>`;
+  out.innerHTML = html;
+}
+
+function render(){
+  renderHeader();
+  renderSidebar();
+  renderQuestion();
+}
+
+window.onload = () => {
+  render();
+  if (!finished) startTimer();
+};
+
+</script>
+</body>
+</html>

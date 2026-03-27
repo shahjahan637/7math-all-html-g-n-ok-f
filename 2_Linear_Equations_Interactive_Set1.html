@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 1)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family:'Noto Sans Bengali','Noto Sans',Arial,sans-serif; margin:0; background:#fafafa; }
+.header { position:sticky; top:0; background:#ffffff; border-bottom:1px solid #eee; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:10;}
+.title { font-size:20px; font-weight:700; }
+.meta { font-size:14px; color:#555; }
+.container { display:flex; }
+.sidebar { width:250px; border-right:1px solid #eee; background:#fff; height:calc(100vh - 54px); overflow:auto; }
+.sidebar h3 { margin:12px 12px 6px 12px; font-size:14px; color:#444;}
+.qnav { display:flex; flex-wrap:wrap; padding:8px; gap:6px; }
+.qbtn { width:36px; height:36px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.qbtn.answered { background:#e8f5e9; border-color:#a5d6a7; }
+.qbtn.current { outline:2px solid #42a5f5; }
+.content { flex:1; padding:16px; }
+.card { background:#fff; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; color:#fff; margin-left:8px; }
+.options { margin-top:12px; }
+.option { margin:8px 0; padding:10px; border:1px solid #eee; border-radius:8px; cursor:pointer;}
+.option input { margin-right:8px; }
+.controls { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+button { padding:10px 14px; border-radius:10px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+button.primary { background:#1e88e5; color:#fff; border:none; }
+.footer { margin-top:12px; color:#666; font-size:13px; }
+.timer { font-weight:700; }
+.result { max-width:900px; margin:0 auto; }
+.chart { width:100%; max-width:720px; height:280px; margin:16px auto; background:#fff; border:1px solid #eee; border-radius:12px; padding:8px; }
+legend { font-size:14px; margin:8px 0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 1)</div>
+    <div class="meta"><span id="meta">চলমান কুইজ</span> • সময় বাকি: <span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <h3>প্রশ্ন সূচি</h3>
+      <div class="qnav" id="qnav"></div>
+    </div>
+    <div class="content">
+      <div id="question"></div>
+    </div>
+  </div>
+  <div id="result" style="display:none"></div>
+<script>
+
+const RAW_BANK = [{"id": 1, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-2)=9", "options": ["x=6.0", "x=5.0", "x=4.0", "x=10.0"], "answer": 1, "explain": "Expand ⇒ 3x-6=9 ⇒ 3x=15 ⇒ x=5.0।"}, {"id": 2, "level": "অনুধাবন", "color": "#43a047", "q": "2(x-5)=19", "options": ["x=14.5", "x=13.5", "x=15.5", "x=29.0"], "answer": 0, "explain": "Expand ⇒ 2x-10=19 ⇒ 2x=29 ⇒ x=14.5।"}, {"id": 3, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "7(x-1)=15", "options": ["x=4.142857142857142", "x=6.285714285714286", "x=3.142857142857143", "x=2.142857142857143"], "answer": 2, "explain": "Expand ⇒ 7x-7=15 ⇒ 7x=22 ⇒ x=3.142857142857143।"}, {"id": 4, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "9(x-1)=7", "options": ["x=2.7777777777777777", "x=3.5555555555555554", "x=1.7777777777777777", "x=0.7777777777777777"], "answer": 2, "explain": "Expand ⇒ 9x-9=7 ⇒ 9x=16 ⇒ x=1.7777777777777777।"}, {"id": 5, "level": "প্রয়োগ", "color": "#fb8c00", "q": "8(x-7)=16", "options": ["x=8.0", "x=10.0", "x=18.0", "x=9.0"], "answer": 3, "explain": "Expand ⇒ 8x-56=16 ⇒ 8x=72 ⇒ x=9.0।"}, {"id": 6, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "8(x-9)=9", "options": ["x=10.125", "x=9.125", "x=20.25", "x=11.125"], "answer": 0, "explain": "Expand ⇒ 8x-72=9 ⇒ 8x=81 ⇒ x=10.125।"}, {"id": 7, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "8(x-6)=13", "options": ["x=15.25", "x=6.625", "x=7.625", "x=8.625"], "answer": 2, "explain": "Expand ⇒ 8x-48=13 ⇒ 8x=61 ⇒ x=7.625।"}, {"id": 8, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x-3)=8", "options": ["x=4.0", "x=10.0", "x=5.0", "x=6.0"], "answer": 2, "explain": "Expand ⇒ 4x-12=8 ⇒ 4x=20 ⇒ x=5.0।"}, {"id": 9, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x-5)=10", "options": ["x=6.5", "x=8.5", "x=15.0", "x=7.5"], "answer": 3, "explain": "Expand ⇒ 4x-20=10 ⇒ 4x=30 ⇒ x=7.5।"}, {"id": 10, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "7(x-10)=19", "options": ["x=13.714285714285714", "x=25.428571428571427", "x=12.714285714285714", "x=11.714285714285714"], "answer": 2, "explain": "Expand ⇒ 7x-70=19 ⇒ 7x=89 ⇒ x=12.714285714285714।"}, {"id": 11, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "9(x-9)=13", "options": ["x=10.444444444444445", "x=9.444444444444445", "x=11.444444444444445", "x=20.88888888888889"], "answer": 0, "explain": "Expand ⇒ 9x-81=13 ⇒ 9x=94 ⇒ x=10.444444444444445।"}, {"id": 12, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x-8)=13", "options": ["x=13.333333333333334", "x=11.333333333333334", "x=24.666666666666668", "x=12.333333333333334"], "answer": 3, "explain": "Expand ⇒ 3x-24=13 ⇒ 3x=37 ⇒ x=12.333333333333334।"}, {"id": 13, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-8)=6", "options": ["x=8.2", "x=18.4", "x=10.2", "x=9.2"], "answer": 3, "explain": "Expand ⇒ 5x-40=6 ⇒ 5x=46 ⇒ x=9.2।"}, {"id": 14, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-1)=19", "options": ["x=14.666666666666666", "x=7.333333333333333", "x=6.333333333333333", "x=8.333333333333332"], "answer": 1, "explain": "Expand ⇒ 3x-3=19 ⇒ 3x=22 ⇒ x=7.333333333333333।"}, {"id": 15, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "7(x-10)=1", "options": ["x=9.142857142857142", "x=11.142857142857142", "x=20.285714285714285", "x=10.142857142857142"], "answer": 3, "explain": "Expand ⇒ 7x-70=1 ⇒ 7x=71 ⇒ x=10.142857142857142।"}, {"id": 16, "level": "অনুধাবন", "color": "#43a047", "q": "4(x-5)=12", "options": ["x=16.0", "x=8.0", "x=9.0", "x=7.0"], "answer": 1, "explain": "Expand ⇒ 4x-20=12 ⇒ 4x=32 ⇒ x=8.0।"}, {"id": 17, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-8)=15", "options": ["x=13.0", "x=12.0", "x=14.0", "x=26.0"], "answer": 0, "explain": "Expand ⇒ 3x-24=15 ⇒ 3x=39 ⇒ x=13.0।"}, {"id": 18, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-3)=4", "options": ["x=4.333333333333333", "x=5.333333333333333", "x=8.666666666666666", "x=3.333333333333333"], "answer": 0, "explain": "Expand ⇒ 3x-9=4 ⇒ 3x=13 ⇒ x=4.333333333333333।"}, {"id": 19, "level": "প্রয়োগ", "color": "#fb8c00", "q": "9(x-3)=17", "options": ["x=3.8888888888888893", "x=5.888888888888889", "x=9.777777777777779", "x=4.888888888888889"], "answer": 3, "explain": "Expand ⇒ 9x-27=17 ⇒ 9x=44 ⇒ x=4.888888888888889।"}, {"id": 20, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-9)=1", "options": ["x=10.25", "x=9.25", "x=18.5", "x=8.25"], "answer": 1, "explain": "Expand ⇒ 4x-36=1 ⇒ 4x=37 ⇒ x=9.25।"}, {"id": 21, "level": "অনুধাবন", "color": "#43a047", "q": "6(x-9)=12", "options": ["x=10.0", "x=11.0", "x=22.0", "x=12.0"], "answer": 1, "explain": "Expand ⇒ 6x-54=12 ⇒ 6x=66 ⇒ x=11.0।"}, {"id": 22, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "7(x-4)=20", "options": ["x=5.857142857142857", "x=13.714285714285714", "x=6.857142857142857", "x=7.857142857142857"], "answer": 2, "explain": "Expand ⇒ 7x-28=20 ⇒ 7x=48 ⇒ x=6.857142857142857।"}, {"id": 23, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-4)=17", "options": ["x=6.4", "x=7.4", "x=8.4", "x=14.8"], "answer": 1, "explain": "Expand ⇒ 5x-20=17 ⇒ 5x=37 ⇒ x=7.4।"}, {"id": 24, "level": "অনুধাবন", "color": "#43a047", "q": "2(x-5)=16", "options": ["x=26.0", "x=14.0", "x=13.0", "x=12.0"], "answer": 2, "explain": "Expand ⇒ 2x-10=16 ⇒ 2x=26 ⇒ x=13.0।"}, {"id": 25, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "9(x-6)=12", "options": ["x=8.333333333333332", "x=6.333333333333333", "x=14.666666666666666", "x=7.333333333333333"], "answer": 3, "explain": "Expand ⇒ 9x-54=12 ⇒ 9x=66 ⇒ x=7.333333333333333।"}, {"id": 26, "level": "অনুধাবন", "color": "#43a047", "q": "5(x-8)=7", "options": ["x=18.8", "x=10.4", "x=9.4", "x=8.4"], "answer": 2, "explain": "Expand ⇒ 5x-40=7 ⇒ 5x=47 ⇒ x=9.4।"}, {"id": 27, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-8)=12", "options": ["x=15.0", "x=28.0", "x=13.0", "x=14.0"], "answer": 3, "explain": "Expand ⇒ 2x-16=12 ⇒ 2x=28 ⇒ x=14.0।"}, {"id": 28, "level": "অনুধাবন", "color": "#43a047", "q": "8(x-4)=16", "options": ["x=6.0", "x=5.0", "x=12.0", "x=7.0"], "answer": 0, "explain": "Expand ⇒ 8x-32=16 ⇒ 8x=48 ⇒ x=6.0।"}, {"id": 29, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x-7)=15", "options": ["x=13.0", "x=12.0", "x=11.0", "x=24.0"], "answer": 1, "explain": "Expand ⇒ 3x-21=15 ⇒ 3x=36 ⇒ x=12.0।"}, {"id": 30, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x-3)=5", "options": ["x=3.25", "x=5.25", "x=8.5", "x=4.25"], "answer": 3, "explain": "Expand ⇒ 4x-12=5 ⇒ 4x=17 ⇒ x=4.25।"}, {"id": 31, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-10)=20", "options": ["x=15.0", "x=16.0", "x=14.0", "x=30.0"], "answer": 0, "explain": "Expand ⇒ 4x-40=20 ⇒ 4x=60 ⇒ x=15.0।"}, {"id": 32, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-9)=18", "options": ["x=27.0", "x=12.5", "x=13.5", "x=14.5"], "answer": 2, "explain": "Expand ⇒ 4x-36=18 ⇒ 4x=54 ⇒ x=13.5।"}, {"id": 33, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-9)=5", "options": ["x=11.666666666666666", "x=9.666666666666666", "x=10.666666666666666", "x=21.333333333333332"], "answer": 2, "explain": "Expand ⇒ 3x-27=5 ⇒ 3x=32 ⇒ x=10.666666666666666।"}, {"id": 34, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-5)=7", "options": ["x=9.5", "x=8.5", "x=17.0", "x=7.5"], "answer": 1, "explain": "Expand ⇒ 2x-10=7 ⇒ 2x=17 ⇒ x=8.5।"}, {"id": 35, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "7(x-5)=18", "options": ["x=8.571428571428571", "x=6.571428571428571", "x=7.571428571428571", "x=15.142857142857142"], "answer": 2, "explain": "Expand ⇒ 7x-35=18 ⇒ 7x=53 ⇒ x=7.571428571428571।"}, {"id": 36, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "7(x-8)=19", "options": ["x=11.714285714285714", "x=10.714285714285714", "x=9.714285714285714", "x=21.428571428571427"], "answer": 1, "explain": "Expand ⇒ 7x-56=19 ⇒ 7x=75 ⇒ x=10.714285714285714।"}, {"id": 37, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x-9)=17", "options": ["x=12.25", "x=26.5", "x=14.25", "x=13.25"], "answer": 3, "explain": "Expand ⇒ 4x-36=17 ⇒ 4x=53 ⇒ x=13.25।"}, {"id": 38, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "2(x-3)=6", "options": ["x=5.0", "x=6.0", "x=12.0", "x=7.0"], "answer": 1, "explain": "Expand ⇒ 2x-6=6 ⇒ 2x=12 ⇒ x=6.0।"}, {"id": 39, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-6)=17", "options": ["x=15.5", "x=13.5", "x=14.5", "x=29.0"], "answer": 2, "explain": "Expand ⇒ 2x-12=17 ⇒ 2x=29 ⇒ x=14.5।"}, {"id": 40, "level": "অনুধাবন", "color": "#43a047", "q": "5(x-4)=9", "options": ["x=4.8", "x=6.8", "x=11.6", "x=5.8"], "answer": 3, "explain": "Expand ⇒ 5x-20=9 ⇒ 5x=29 ⇒ x=5.8।"}, {"id": 41, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-2)=15", "options": ["x=10.5", "x=9.5", "x=19.0", "x=8.5"], "answer": 1, "explain": "Expand ⇒ 2x-4=15 ⇒ 2x=19 ⇒ x=9.5।"}, {"id": 42, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x-8)=17", "options": ["x=11.833333333333334", "x=10.833333333333334", "x=9.833333333333334", "x=21.666666666666668"], "answer": 1, "explain": "Expand ⇒ 6x-48=17 ⇒ 6x=65 ⇒ x=10.833333333333334।"}, {"id": 43, "level": "অনুধাবন", "color": "#43a047", "q": "6(x-9)=7", "options": ["x=9.166666666666666", "x=11.166666666666666", "x=10.166666666666666", "x=20.333333333333332"], "answer": 2, "explain": "Expand ⇒ 6x-54=7 ⇒ 6x=61 ⇒ x=10.166666666666666।"}, {"id": 44, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-7)=15", "options": ["x=13.0", "x=24.0", "x=12.0", "x=11.0"], "answer": 2, "explain": "Expand ⇒ 3x-21=15 ⇒ 3x=36 ⇒ x=12.0।"}, {"id": 45, "level": "অনুধাবন", "color": "#43a047", "q": "8(x-2)=7", "options": ["x=3.875", "x=5.75", "x=2.875", "x=1.875"], "answer": 2, "explain": "Expand ⇒ 8x-16=7 ⇒ 8x=23 ⇒ x=2.875।"}, {"id": 46, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "7(x-3)=9", "options": ["x=3.2857142857142856", "x=4.285714285714286", "x=8.571428571428571", "x=5.285714285714286"], "answer": 1, "explain": "Expand ⇒ 7x-21=9 ⇒ 7x=30 ⇒ x=4.285714285714286।"}, {"id": 47, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-7)=16", "options": ["x=24.666666666666668", "x=12.333333333333334", "x=11.333333333333334", "x=13.333333333333334"], "answer": 1, "explain": "Expand ⇒ 3x-21=16 ⇒ 3x=37 ⇒ x=12.333333333333334।"}, {"id": 48, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x-7)=17", "options": ["x=11.25", "x=10.25", "x=12.25", "x=22.5"], "answer": 0, "explain": "Expand ⇒ 4x-28=17 ⇒ 4x=45 ⇒ x=11.25।"}, {"id": 49, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-6)=11", "options": ["x=16.4", "x=9.2", "x=7.199999999999999", "x=8.2"], "answer": 3, "explain": "Expand ⇒ 5x-30=11 ⇒ 5x=41 ⇒ x=8.2।"}, {"id": 50, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "2(x-6)=18", "options": ["x=14.0", "x=15.0", "x=16.0", "x=30.0"], "answer": 1, "explain": "Expand ⇒ 2x-12=18 ⇒ 2x=30 ⇒ x=15.0।"}, {"id": 51, "level": "অনুধাবন", "color": "#43a047", "q": "8(x-6)=17", "options": ["x=9.125", "x=8.125", "x=16.25", "x=7.125"], "answer": 1, "explain": "Expand ⇒ 8x-48=17 ⇒ 8x=65 ⇒ x=8.125।"}, {"id": 52, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-4)=4", "options": ["x=10.666666666666666", "x=4.333333333333333", "x=6.333333333333333", "x=5.333333333333333"], "answer": 3, "explain": "Expand ⇒ 3x-12=4 ⇒ 3x=16 ⇒ x=5.333333333333333।"}, {"id": 53, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-3)=9", "options": ["x=7.5", "x=6.5", "x=15.0", "x=8.5"], "answer": 0, "explain": "Expand ⇒ 2x-6=9 ⇒ 2x=15 ⇒ x=7.5।"}, {"id": 54, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "8(x-3)=18", "options": ["x=5.25", "x=6.25", "x=4.25", "x=10.5"], "answer": 0, "explain": "Expand ⇒ 8x-24=18 ⇒ 8x=42 ⇒ x=5.25।"}, {"id": 55, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-5)=2", "options": ["x=4.666666666666667", "x=5.666666666666667", "x=11.333333333333334", "x=6.666666666666667"], "answer": 1, "explain": "Expand ⇒ 3x-15=2 ⇒ 3x=17 ⇒ x=5.666666666666667।"}, {"id": 56, "level": "অনুধাবন", "color": "#43a047", "q": "6(x-1)=3", "options": ["x=2.5", "x=3.0", "x=1.5", "x=0.5"], "answer": 2, "explain": "Expand ⇒ 6x-6=3 ⇒ 6x=9 ⇒ x=1.5।"}, {"id": 57, "level": "অনুধাবন", "color": "#43a047", "q": "3(x-5)=4", "options": ["x=5.333333333333333", "x=7.333333333333333", "x=6.333333333333333", "x=12.666666666666666"], "answer": 2, "explain": "Expand ⇒ 3x-15=4 ⇒ 3x=19 ⇒ x=6.333333333333333।"}, {"id": 58, "level": "প্রয়োগ", "color": "#fb8c00", "q": "8(x-5)=20", "options": ["x=15.0", "x=6.5", "x=7.5", "x=8.5"], "answer": 2, "explain": "Expand ⇒ 8x-40=20 ⇒ 8x=60 ⇒ x=7.5।"}, {"id": 59, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-3)=9", "options": ["x=7.0", "x=5.0", "x=12.0", "x=6.0"], "answer": 3, "explain": "Expand ⇒ 3x-9=9 ⇒ 3x=18 ⇒ x=6.0।"}, {"id": 60, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x-5)=17", "options": ["x=7.833333333333333", "x=6.833333333333333", "x=15.666666666666666", "x=8.833333333333332"], "answer": 0, "explain": "Expand ⇒ 6x-30=17 ⇒ 6x=47 ⇒ x=7.833333333333333।"}, {"id": 61, "level": "অনুধাবন", "color": "#43a047", "q": "4(x-5)=12", "options": ["x=7.0", "x=16.0", "x=9.0", "x=8.0"], "answer": 3, "explain": "Expand ⇒ 4x-20=12 ⇒ 4x=32 ⇒ x=8.0।"}, {"id": 62, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-1)=17", "options": ["x=9.5", "x=19.0", "x=8.5", "x=10.5"], "answer": 0, "explain": "Expand ⇒ 2x-2=17 ⇒ 2x=19 ⇒ x=9.5।"}, {"id": 63, "level": "অনুধাবন", "color": "#43a047", "q": "5(x-8)=4", "options": ["x=8.8", "x=9.8", "x=7.800000000000001", "x=17.6"], "answer": 0, "explain": "Expand ⇒ 5x-40=4 ⇒ 5x=44 ⇒ x=8.8।"}, {"id": 64, "level": "অনুধাবন", "color": "#43a047", "q": "8(x-9)=10", "options": ["x=9.25", "x=20.5", "x=10.25", "x=11.25"], "answer": 2, "explain": "Expand ⇒ 8x-72=10 ⇒ 8x=82 ⇒ x=10.25।"}, {"id": 65, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-3)=13", "options": ["x=6.6", "x=11.2", "x=5.6", "x=4.6"], "answer": 2, "explain": "Expand ⇒ 5x-15=13 ⇒ 5x=28 ⇒ x=5.6।"}, {"id": 66, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-2)=9", "options": ["x=7.5", "x=5.5", "x=6.5", "x=13.0"], "answer": 2, "explain": "Expand ⇒ 2x-4=9 ⇒ 2x=13 ⇒ x=6.5।"}, {"id": 67, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-7)=17", "options": ["x=13.666666666666666", "x=12.666666666666666", "x=25.333333333333332", "x=11.666666666666666"], "answer": 1, "explain": "Expand ⇒ 3x-21=17 ⇒ 3x=38 ⇒ x=12.666666666666666।"}, {"id": 68, "level": "অনুধাবন", "color": "#43a047", "q": "6(x-1)=15", "options": ["x=2.5", "x=7.0", "x=3.5", "x=4.5"], "answer": 2, "explain": "Expand ⇒ 6x-6=15 ⇒ 6x=21 ⇒ x=3.5।"}, {"id": 69, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "9(x-1)=9", "options": ["x=2.0", "x=4.0", "x=3.0", "x=1.0"], "answer": 0, "explain": "Expand ⇒ 9x-9=9 ⇒ 9x=18 ⇒ x=2.0।"}, {"id": 70, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "5(x-1)=10", "options": ["x=2.0", "x=3.0", "x=6.0", "x=4.0"], "answer": 1, "explain": "Expand ⇒ 5x-5=10 ⇒ 5x=15 ⇒ x=3.0।"}, {"id": 71, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "2(x-6)=13", "options": ["x=25.0", "x=11.5", "x=13.5", "x=12.5"], "answer": 3, "explain": "Expand ⇒ 2x-12=13 ⇒ 2x=25 ⇒ x=12.5।"}, {"id": 72, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "5(x-4)=17", "options": ["x=6.4", "x=8.4", "x=14.8", "x=7.4"], "answer": 3, "explain": "Expand ⇒ 5x-20=17 ⇒ 5x=37 ⇒ x=7.4।"}, {"id": 73, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-3)=13", "options": ["x=6.333333333333333", "x=14.666666666666666", "x=8.333333333333332", "x=7.333333333333333"], "answer": 3, "explain": "Expand ⇒ 3x-9=13 ⇒ 3x=22 ⇒ x=7.333333333333333।"}, {"id": 74, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x-5)=8", "options": ["x=7.333333333333333", "x=12.666666666666666", "x=5.333333333333333", "x=6.333333333333333"], "answer": 3, "explain": "Expand ⇒ 6x-30=8 ⇒ 6x=38 ⇒ x=6.333333333333333।"}, {"id": 75, "level": "অনুধাবন", "color": "#43a047", "q": "8(x-6)=16", "options": ["x=7.0", "x=8.0", "x=16.0", "x=9.0"], "answer": 1, "explain": "Expand ⇒ 8x-48=16 ⇒ 8x=64 ⇒ x=8.0।"}, {"id": 76, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-9)=14", "options": ["x=32.0", "x=16.0", "x=15.0", "x=17.0"], "answer": 1, "explain": "Expand ⇒ 2x-18=14 ⇒ 2x=32 ⇒ x=16.0।"}, {"id": 77, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-2)=1", "options": ["x=1.2000000000000002", "x=3.2", "x=4.4", "x=2.2"], "answer": 3, "explain": "Expand ⇒ 5x-10=1 ⇒ 5x=11 ⇒ x=2.2।"}, {"id": 78, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x-7)=15", "options": ["x=13.0", "x=24.0", "x=11.0", "x=12.0"], "answer": 3, "explain": "Expand ⇒ 3x-21=15 ⇒ 3x=36 ⇒ x=12.0।"}, {"id": 79, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x-8)=9", "options": ["x=8.8", "x=19.6", "x=10.8", "x=9.8"], "answer": 3, "explain": "Expand ⇒ 5x-40=9 ⇒ 5x=49 ⇒ x=9.8।"}, {"id": 80, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-9)=3", "options": ["x=9.0", "x=10.0", "x=11.0", "x=20.0"], "answer": 1, "explain": "Expand ⇒ 3x-27=3 ⇒ 3x=30 ⇒ x=10.0।"}, {"id": 81, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x-4)=7", "options": ["x=5.166666666666667", "x=10.333333333333334", "x=4.166666666666667", "x=6.166666666666667"], "answer": 0, "explain": "Expand ⇒ 6x-24=7 ⇒ 6x=31 ⇒ x=5.166666666666667।"}, {"id": 82, "level": "অনুধাবন", "color": "#43a047", "q": "9(x-7)=3", "options": ["x=7.333333333333333", "x=8.333333333333332", "x=6.333333333333333", "x=14.666666666666666"], "answer": 0, "explain": "Expand ⇒ 9x-63=3 ⇒ 9x=66 ⇒ x=7.333333333333333।"}, {"id": 83, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x-10)=7", "options": ["x=14.5", "x=27.0", "x=12.5", "x=13.5"], "answer": 3, "explain": "Expand ⇒ 2x-20=7 ⇒ 2x=27 ⇒ x=13.5।"}, {"id": 84, "level": "প্রয়োগ", "color": "#fb8c00", "q": "7(x-5)=10", "options": ["x=5.428571428571429", "x=12.857142857142858", "x=6.428571428571429", "x=7.428571428571429"], "answer": 2, "explain": "Expand ⇒ 7x-35=10 ⇒ 7x=45 ⇒ x=6.428571428571429।"}, {"id": 85, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-8)=9", "options": ["x=13.5", "x=25.0", "x=11.5", "x=12.5"], "answer": 3, "explain": "Expand ⇒ 2x-16=9 ⇒ 2x=25 ⇒ x=12.5।"}, {"id": 86, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "9(x-5)=17", "options": ["x=6.888888888888889", "x=13.777777777777779", "x=7.888888888888889", "x=5.888888888888889"], "answer": 0, "explain": "Expand ⇒ 9x-45=17 ⇒ 9x=62 ⇒ x=6.888888888888889।"}, {"id": 87, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "9(x-2)=18", "options": ["x=3.0", "x=4.0", "x=8.0", "x=5.0"], "answer": 1, "explain": "Expand ⇒ 9x-18=18 ⇒ 9x=36 ⇒ x=4.0।"}, {"id": 88, "level": "অনুধাবন", "color": "#43a047", "q": "9(x-1)=10", "options": ["x=1.1111111111111112", "x=3.111111111111111", "x=2.111111111111111", "x=4.222222222222222"], "answer": 2, "explain": "Expand ⇒ 9x-9=10 ⇒ 9x=19 ⇒ x=2.111111111111111।"}, {"id": 89, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x-7)=7", "options": ["x=16.333333333333332", "x=7.166666666666666", "x=8.166666666666666", "x=9.166666666666666"], "answer": 2, "explain": "Expand ⇒ 6x-42=7 ⇒ 6x=49 ⇒ x=8.166666666666666।"}, {"id": 90, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x-9)=9", "options": ["x=22.5", "x=12.25", "x=11.25", "x=10.25"], "answer": 2, "explain": "Expand ⇒ 4x-36=9 ⇒ 4x=45 ⇒ x=11.25।"}, {"id": 91, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x-6)=8", "options": ["x=8.666666666666666", "x=7.666666666666666", "x=9.666666666666666", "x=17.333333333333332"], "answer": 0, "explain": "Expand ⇒ 3x-18=8 ⇒ 3x=26 ⇒ x=8.666666666666666।"}, {"id": 92, "level": "অনুধাবন", "color": "#43a047", "q": "2(x-3)=1", "options": ["x=3.5", "x=4.5", "x=2.5", "x=7.0"], "answer": 0, "explain": "Expand ⇒ 2x-6=1 ⇒ 2x=7 ⇒ x=3.5।"}, {"id": 93, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "8(x-5)=5", "options": ["x=5.625", "x=4.625", "x=6.625", "x=11.25"], "answer": 0, "explain": "Expand ⇒ 8x-40=5 ⇒ 8x=45 ⇒ x=5.625।"}, {"id": 94, "level": "প্রয়োগ", "color": "#fb8c00", "q": "7(x-2)=11", "options": ["x=7.142857142857143", "x=2.5714285714285716", "x=4.571428571428571", "x=3.5714285714285716"], "answer": 3, "explain": "Expand ⇒ 7x-14=11 ⇒ 7x=25 ⇒ x=3.5714285714285716।"}, {"id": 95, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "8(x-2)=7", "options": ["x=5.75", "x=3.875", "x=1.875", "x=2.875"], "answer": 3, "explain": "Expand ⇒ 8x-16=7 ⇒ 8x=23 ⇒ x=2.875।"}, {"id": 96, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "6(x-6)=3", "options": ["x=5.5", "x=6.5", "x=7.5", "x=13.0"], "answer": 1, "explain": "Expand ⇒ 6x-36=3 ⇒ 6x=39 ⇒ x=6.5।"}, {"id": 97, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "7(x-7)=9", "options": ["x=7.2857142857142865", "x=16.571428571428573", "x=9.285714285714286", "x=8.285714285714286"], "answer": 3, "explain": "Expand ⇒ 7x-49=9 ⇒ 7x=58 ⇒ x=8.285714285714286।"}, {"id": 98, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x-5)=5", "options": ["x=7.5", "x=6.5", "x=15.0", "x=8.5"], "answer": 0, "explain": "Expand ⇒ 2x-10=5 ⇒ 2x=15 ⇒ x=7.5।"}, {"id": 99, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "7(x-4)=12", "options": ["x=4.714285714285714", "x=6.714285714285714", "x=5.714285714285714", "x=11.428571428571429"], "answer": 2, "explain": "Expand ⇒ 7x-28=12 ⇒ 7x=40 ⇒ x=5.714285714285714।"}, {"id": 100, "level": "অনুধাবন", "color": "#43a047", "q": "5(x-2)=2", "options": ["x=1.4", "x=2.4", "x=3.4", "x=4.8"], "answer": 1, "explain": "Expand ⇒ 5x-10=2 ⇒ 5x=12 ⇒ x=2.4।"}];
+
+// Settings
+const TOTAL_TIME = 90 * 60; // 90 minutes
+const NEGATIVE = 0.25;
+const STORAGE_KEY = "linear_eq_quiz_state_"+(document.title||"set").replace(/\W+/g,'_');
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareBank(raw) {
+  const qShuf = shuffle(raw);
+  return qShuf.map((q, idx) => {
+    const opts = shuffle(q.options.map((text, i) => ({text, idx:i})));
+    const correctNewIndex = opts.findIndex(o => o.idx === q.answer);
+    return ({ 
+      id: idx+1, level: q.level, color: q.color, q: q.q, 
+      options: opts.map(o => o.text), answer: correctNewIndex, explain: q.explain 
+    });
+  });
+}
+
+// State
+let bank = prepareBank(RAW_BANK);
+let answers = Array(bank.length).fill(null);
+let current = 0;
+let remaining = TOTAL_TIME;
+let finished = false;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.bank && s.bank.length === bank.length) {
+      bank = s.bank;
+      answers = s.answers;
+      current = s.current;
+      remaining = s.remaining;
+      finished = s.finished;
+    }
+  } catch(e){}
+}
+
+function saveState() {
+  const s = {bank, answers, current, remaining, finished};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+
+loadState();
+
+let timerId = null;
+function startTimer() {
+  if (finished) return;
+  timerId = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      remaining = 0;
+      clearInterval(timerId);
+      submitQuiz();
+    }
+    renderHeader();
+    saveState();
+  }, 1000);
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s/60), sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderHeader() {
+  document.getElementById('timer').textContent = fmtTime(remaining);
+  document.getElementById('meta').textContent = finished ? "কুইজ শেষ" : "চলমান কুইজ";
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('qnav');
+  nav.innerHTML = "";
+  answers.forEach((ans, i) => {
+    const b = document.createElement('button');
+    b.className = 'qbtn' + (ans!==null ? ' answered' : '') + (i===current ? ' current' : '');
+    b.textContent = (i+1);
+    b.onclick = () => { current = i; render(); saveState(); };
+    nav.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const q = bank[current];
+  const container = document.getElementById('question');
+  container.innerHTML = `
+    <div class="card">
+      <div><b>প্রশ্ন ${current+1} / ${bank.length}</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:10px">${q.q}</div>
+      <div class="options" id="opts"></div>
+      <div class="controls">
+        <button onclick="prevQ()">পেছনে</button>
+        <button onclick="nextQ()">আগে</button>
+        <button class="primary" onclick="submitQuiz()">জমা দিন</button>
+        <button onclick="clearAnswer()">উত্তর মুছুন</button>
+      </div>
+      <div class="footer">উত্তর দিলে বামে সবুজ দেখা যাবে।</div>
+    </div>`;
+  const optsDiv = document.getElementById('opts');
+  const letters = ['ক','খ','গ','ঘ'];
+  q.options.forEach((t, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'option';
+    wrap.onclick = () => selectOption(i);
+    wrap.innerHTML = `<label><input type="radio" name="q${current}" ${answers[current]===i?'checked':''}> <b>${letters[i]}.</b> ${t}</label>`;
+    optsDiv.appendChild(wrap);
+  });
+}
+
+function clearAnswer(){
+  answers[current] = null;
+  renderSidebar();
+  renderQuestion();
+  saveState();
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  renderSidebar();
+  saveState();
+}
+
+function prevQ(){ if (current>0) current--; render(); saveState(); }
+function nextQ(){ if (current<bank.length-1) current++; render(); saveState(); }
+
+function submitQuiz(){
+  finished = true;
+  clearInterval(timerId);
+  saveState();
+  showResults();
+}
+
+function scoreReport(){
+  let correct=0, wrong=0, blank=0;
+  const perLevel = {
+    "জ্ঞানমূলক": {correct:0,total:0,color:"#1e88e5"},
+    "অনুধাবন": {correct:0,total:0,color:"#43a047"},
+    "প্রয়োগ": {correct:0,total:0,color:"#fb8c00"},
+    "উচ্চতর দক্ষতা": {correct:0,total:0,color:"#e53935"},
+  };
+  bank.forEach((q, i)=>{
+    const ans = answers[i];
+    perLevel[q.level].total += 1;
+    if (ans === null) blank += 1;
+    else if (ans === q.answer) { correct += 1; perLevel[q.level].correct += 1; }
+    else wrong += 1;
+  });
+  const score = correct*1 + wrong*(-0.25);
+  return {correct, wrong, blank, score, perLevel};
+}
+
+function showResults(){
+  const r = scoreReport();
+  document.querySelector('.container').style.display='none';
+  const out = document.getElementById('result');
+  out.style.display='block';
+  out.innerHTML = `
+    <div class="result">
+      <div class="card">
+        <h2>ফলাফল</h2>
+        <p><b>সঠিক:</b> ${r.correct} | <b>ভুল:</b> ${r.wrong} | <b>ফাঁকা:</b> ${r.blank}</p>
+        <p><b>স্কোর:</b> ${r.score.toFixed(2)} (সঠিক × 1, ভুল × −0.25)</p>
+        <div class="chart">
+          <canvas id="bar" width="700" height="250"></canvas>
+          <legend>Bloom স্তরভিত্তিক সঠিক উত্তর</legend>
+        </div>
+        <button onclick="window.print()">PDF রিপোর্ট (প্রিন্ট/সেভ)</button>
+        <button onclick="reviewAnswers()">সব প্রশ্ন ও ব্যাখ্যা</button>
+      </div>
+    </div>`;
+  drawBar(r.perLevel);
+}
+
+function drawBar(perLevel){
+  const canvas = document.getElementById('bar');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const labels = Object.keys(perLevel);
+  const barW = 120, gap = 40, base=220, x0=40;
+  labels.forEach((k, idx)=>{
+    const data = perLevel[k];
+    const ratio = data.correct / (data.total || 1);
+    const h = Math.round(ratio*180);
+    const x = x0 + idx*(barW+gap);
+    ctx.fillStyle = data.color;
+    ctx.fillRect(x, base-h, barW, h);
+    ctx.fillStyle = "#333";
+    ctx.fillText(k, x+8, base+16);
+    ctx.fillText(`${data.correct}/${data.total}`, x+36, base-h-6);
+  });
+}
+
+function reviewAnswers(){
+  const out = document.getElementById('result');
+  let html = `<div class="result"><div class="card"><h2>উত্তর ও ব্যাখ্যা</h2>`;
+  const letters = ['ক','খ','গ','ঘ'];
+  bank.forEach((q,i)=>{
+    const user = answers[i];
+    html += `<div style="margin:12px 0; padding:12px; border:1px solid #eee; border-radius:10px">
+      <div><b>প্রশ্ন ${i+1}.</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:6px">${q.q}</div>
+      <div><i>আপনার উত্তর:</i> ${user===null?'—':letters[user]} | <i>সঠিক:</i> ${letters[q.answer]}</div>
+      <div style="margin-top:6px"><b>ব্যাখ্যা:</b> ${q.explain}</div>
+    </div>`;
+  });
+  html += `<button onclick="window.print()">PDF (প্রিন্ট/সেভ)</button></div></div>`;
+  out.innerHTML = html;
+}
+
+function render(){
+  renderHeader();
+  renderSidebar();
+  renderQuestion();
+}
+
+window.onload = () => {
+  render();
+  if (!finished) startTimer();
+};
+
+</script>
+</body>
+</html>

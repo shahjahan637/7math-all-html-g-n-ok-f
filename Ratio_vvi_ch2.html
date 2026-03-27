@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>সমানুপাত ও লাভ-ক্ষতি - Advanced Quiz</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; background: #f7f8fc; color: #222; margin: 0; }
+    header { background: #4f46e5; color: white; padding: 16px 20px; position: sticky; top: 0; z-index: 5; }
+    header h1 { margin: 0; font-size: 20px; }
+    #timer { font-weight: bold; }
+    .container { max-width: 920px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,.06); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    button { padding: 10px 14px; border-radius: 10px; border: 0; cursor: pointer; }
+    .primary { background: #4f46e5; color: white; }
+    .secondary { background: #e5e7eb; }
+    .danger { background: #ef4444; color: white; }
+    .question-card { padding: 20px; border: 1px solid #eee; border-radius: 12px; }
+    .qhead { font-size: 18px; margin-bottom: 12px; }
+    .options label { display: block; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+    .options input { margin-right: 8px; }
+    .footer-nav { display:flex; justify-content: space-between; margin-top: 16px; }
+    .progress { height: 8px; background: #e5e7eb; border-radius: 9999px; overflow: hidden; }
+    .progress > div { height: 8px; background: #4f46e5; width: 0%; }
+    .pill { display: inline-block; background:#f1f5f9; padding: 6px 10px; border-radius: 999px; font-size: 12px; margin-right:6px }
+    .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+    .grid button { padding: 8px; border:1px solid #e5e7eb; background:#fff; border-radius:8px }
+    .grid button.answered { background:#dcfce7; border-color:#86efac }
+    .grid button.current { border-color:#4f46e5; }
+    .hidden { display: none; }
+    .result-box { text-align: center; }
+    .result-box h2 { margin-top:0 }
+    .namebox { margin: 10px 0 0 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>দ্বিতীয় অধ্যায়: সমানুপাত ও লাভ-ক্ষতি — Advanced Quiz | সময়: <span id="timer">90:00</span></h1>
+  </header>
+  <div class="container" id="intro">
+    <h2>নির্দেশনা</h2>
+    <ul>
+      <li>মোট প্রশ্ন: ১০০ | প্রতিটি পেজে ১টি প্রশ্ন</li>
+      <li>সময়: ৯০ মিনিট</li>
+      <li>সঠিক উত্তরে +১ | ভুল উত্তরে −০.২৫ | উত্তর না দিলে ০</li>
+      <li>Quiz চলাকালীন আপনার উত্তর <b>স্বয়ংক্রিয়ভাবে সংরক্ষিত</b> হবে (Auto‑save)</li>
+      <li>শেষে ফলাফল চার্টে দেখাবে এবং <b>PDF রিপোর্ট</b> ডাউনলোড করা যাবে</li>
+    </ul>
+    <label>আপনার নাম (PDF রিপোর্টে থাকবে): <input id="username" class="namebox" placeholder="নাম লিখুন"/></label>
+    <div class="controls">
+      <button class="primary" onclick="startQuiz()">Start Quiz</button>
+      <button class="secondary" onclick="clearProgress()">Clear Saved Progress</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="quizBox">
+    <div class="progress"><div id="bar"></div></div>
+    <div style="margin:8px 0">
+      <span class="pill">Answered: <span id="countAns">0</span>/100</span>
+      <span class="pill">Unanswered: <span id="countUn">100</span></span>
+    </div>
+
+    <div class="question-card">
+      <div class="qhead" id="qhead">প্রশ্ন</div>
+      <div class="options" id="options"></div>
+      <div class="footer-nav">
+        <button class="secondary" onclick="prevQ()">← Prev</button>
+        <button class="secondary" onclick="nextQ()">Next →</button>
+        <button class="danger" onclick="finishQuiz()">Submit</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Jump to question</h3>
+    <div class="grid" id="jumper"></div>
+  </div>
+
+  <div class="container hidden" id="resultBox">
+    <div class="result-box">
+      <h2>ফলাফল</h2>
+      <p id="scoreline"></p>
+      <canvas id="chart" width="420" height="280"></canvas>
+      <div class="controls" style="justify-content:center; margin-top:14px">
+        <button class="primary" onclick="downloadPDF()">Download PDF Report</button>
+        <button class="secondary" onclick="restart()">Restart</button>
+      </div>
+    </div>
+    <div style="margin-top:20px">
+      <details>
+        <summary><b>আপনার উত্তরসমূহ (সঠিক/ভুল নির্দেশনা)</b></summary>
+        <ol id="answerReview"></ol>
+      </details>
+    </div>
+  </div>
+
+<script>
+const RAW_QUESTIONS = [{"text": "12, 24, 5 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 10", "খ) 12", "গ) 7", "ঘ) 5"], "correct": 0}, {"text": "12, 72, 7 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 37", "খ) 39", "গ) 42", "ঘ) 44"], "correct": 2}, {"text": "10, 60, 5 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 33", "খ) 28", "গ) 25", "ঘ) 30"], "correct": 3}, {"text": "2, 6, 18 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 49", "খ) 56", "গ) 54", "ঘ) 57"], "correct": 2}, {"text": "3, 15, 8 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 40", "খ) 43", "গ) 45", "ঘ) 42"], "correct": 0}, {"text": "10, 20, 17 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 34", "খ) 32", "গ) 39", "ঘ) 37"], "correct": 0}, {"text": "2, 6, 14 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 40", "খ) 39", "গ) 37", "ঘ) 42"], "correct": 3}, {"text": "12, 48, 10 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 42", "খ) 35", "গ) 40", "ঘ) 43"], "correct": 2}, {"text": "11, 33, 12 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 34", "খ) 41", "গ) 36", "ঘ) 39"], "correct": 2}, {"text": "12, 48, 6 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 22", "খ) 29", "গ) 21", "ঘ) 24"], "correct": 3}, {"text": "32, 8 এবং 8 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 6", "খ) 5", "গ) 3", "ঘ) 2"], "correct": 3}, {"text": "7, 7 এবং 7 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 9", "খ) 7", "গ) 8", "ঘ) 10"], "correct": 1}, {"text": "169, 13 এবং 13 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 8", "খ) 11", "গ) 7", "ঘ) 1"], "correct": 3}, {"text": "13, 13 এবং 13 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 13", "খ) 15", "গ) 12", "ঘ) 16"], "correct": 0}, {"text": "49, 7 এবং 7 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 1", "খ) 11", "গ) 6", "ঘ) 3"], "correct": 0}, {"text": "49, 14 এবং 14 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 4", "খ) 1", "গ) 2", "ঘ) 5"], "correct": 0}, {"text": "5, 5 এবং 5 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 3", "খ) 5", "গ) 4", "ঘ) 8"], "correct": 1}, {"text": "49, 7 এবং 7 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 3", "খ) 4", "গ) 7", "ঘ) 1"], "correct": 3}, {"text": "18, 12 এবং 12 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 6", "খ) 8", "গ) 9", "ঘ) 5"], "correct": 1}, {"text": "5, 5 এবং 5 এর তৃতীয় রাশি নির্ণয় কর।", "options": ["ক) 3", "খ) 4", "গ) 5", "ঘ) 2"], "correct": 2}, {"text": "12 কেজি চালের দাম 720 টাকা হলে, 10 কেজি চালের দাম কত?", "options": ["ক) 600", "খ) 630", "গ) 590", "ঘ) 620"], "correct": 0}, {"text": "30 কেজি চালের দাম 950 টাকা হলে, 25 কেজি চালের দাম কত?", "options": ["ক) 772", "খ) 822", "গ) 802", "ঘ) 792"], "correct": 3}, {"text": "12 কেজি চালের দাম 1200 টাকা হলে, 22 কেজি চালের দাম কত?", "options": ["ক) 2220", "খ) 2210", "গ) 2230", "ঘ) 2200"], "correct": 3}, {"text": "30 কেজি চালের দাম 1200 টাকা হলে, 28 কেজি চালের দাম কত?", "options": ["ক) 1100", "খ) 1120", "গ) 1150", "ঘ) 1110"], "correct": 1}, {"text": "15 কেজি চালের দাম 600 টাকা হলে, 25 কেজি চালের দাম কত?", "options": ["ক) 1010", "খ) 1030", "গ) 1000", "ঘ) 980"], "correct": 2}, {"text": "15 কেজি চালের দাম 480 টাকা হলে, 22 কেজি চালের দাম কত?", "options": ["ক) 684", "খ) 694", "গ) 704", "ঘ) 674"], "correct": 2}, {"text": "20 কেজি চালের দাম 800 টাকা হলে, 22 কেজি চালের দাম কত?", "options": ["ক) 870", "খ) 850", "গ) 880", "ঘ) 900"], "correct": 2}, {"text": "20 কেজি চালের দাম 720 টাকা হলে, 35 কেজি চালের দাম কত?", "options": ["ক) 1290", "খ) 1270", "গ) 1280", "ঘ) 1260"], "correct": 3}, {"text": "একটি ট্রেন 32 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 22 কিমি/ঘণ্টা হতো তবে যাত্রায় 15 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 18", "খ) 13", "গ) 21", "ঘ) 16"], "correct": 0}, {"text": "একটি ট্রেন 40 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 26 কিমি/ঘণ্টা হতো তবে যাত্রায় 16 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 18", "খ) 20", "গ) 15", "ঘ) 17"], "correct": 1}, {"text": "একটি ট্রেন 30 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 25 কিমি/ঘণ্টা হতো তবে যাত্রায় 7 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 16", "খ) 13", "গ) 15", "ঘ) 18"], "correct": 3}, {"text": "একটি ট্রেন 32 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 22 কিমি/ঘণ্টা হতো তবে যাত্রায় 34 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 37", "খ) 45", "গ) 42", "ঘ) 40"], "correct": 3}, {"text": "একটি ট্রেন 36 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 24 কিমি/ঘণ্টা হতো তবে যাত্রায় 15 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 13", "খ) 18", "গ) 21", "ঘ) 16"], "correct": 1}, {"text": "একটি ট্রেন 40 কিমি/ঘণ্টা গতিবেগে যায়। যদি গতি 24 কিমি/ঘণ্টা হতো তবে যাত্রায় 20 মিনিট বেশি সময় লাগত। দূরত্ব কত (কিমি)?", "options": ["ক) 20", "খ) 17", "গ) 22", "ঘ) 15"], "correct": 0}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 3 গুণ এবং জমিটির পরিসীমা 64 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 12", "খ) 10", "গ) 8", "ঘ) 14"], "correct": 2}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 4 গুণ এবং জমিটির পরিসীমা 64 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 10", "খ) 8", "গ) 6", "ঘ) 12"], "correct": 2}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 2 গুণ এবং জমিটির পরিসীমা 48 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 12", "খ) 14", "গ) 8", "ঘ) 10"], "correct": 2}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 3 গুণ এবং জমিটির পরিসীমা 48 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 8", "খ) 6", "গ) 12", "ঘ) 10"], "correct": 1}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 2 গুণ এবং জমিটির পরিসীমা 48 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 14", "খ) 10", "গ) 12", "ঘ) 8"], "correct": 3}, {"text": "একটি আয়তাকার জমির দৈর্ঘ্য প্রস্থের 2 গুণ এবং জমিটির পরিসীমা 56 মিটার। প্রস্থ কত (মিটার)?", "options": ["ক) 13", "খ) 9", "গ) 11", "ঘ) 15"], "correct": 1}, {"text": "600 টাকায় একটি পণ্য কিনে 10% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 690", "খ) 640", "গ) 670", "ঘ) 660"], "correct": 3}, {"text": "400 টাকায় একটি পণ্য কিনে 5% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 410", "খ) 400", "গ) 420", "ঘ) 450"], "correct": 2}, {"text": "400 টাকায় একটি পণ্য কিনে 12% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 448", "খ) 458", "গ) 478", "ঘ) 428"], "correct": 0}, {"text": "1200 টাকায় একটি পণ্য কিনে 5% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 1260", "খ) 1270", "গ) 1280", "ঘ) 1230"], "correct": 0}, {"text": "750 টাকায় একটি পণ্য কিনে 5% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 818", "খ) 808", "গ) 788", "ঘ) 778"], "correct": 2}, {"text": "1500 টাকায় একটি পণ্য কিনে 25% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 1845", "খ) 1895", "গ) 1865", "ঘ) 1875"], "correct": 3}, {"text": "1500 টাকায় একটি পণ্য কিনে 15% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 1725", "খ) 1735", "গ) 1695", "ঘ) 1745"], "correct": 0}, {"text": "750 টাকায় একটি পণ্য কিনে 12% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 850", "খ) 820", "গ) 840", "ঘ) 870"], "correct": 2}, {"text": "1200 টাকায় একটি পণ্য কিনে 20% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 1440", "খ) 1420", "গ) 1450", "ঘ) 1410"], "correct": 0}, {"text": "400 টাকায় একটি পণ্য কিনে 5% লাভে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 450", "খ) 440", "গ) 430", "ঘ) 420"], "correct": 3}, {"text": "700 টাকায় একটি পণ্য কিনে 15% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 565", "খ) 615", "গ) 585", "ঘ) 595"], "correct": 3}, {"text": "600 টাকায় একটি পণ্য কিনে 12% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 528", "খ) 548", "গ) 518", "ঘ) 558"], "correct": 0}, {"text": "800 টাকায় একটি পণ্য কিনে 10% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 740", "খ) 730", "গ) 720", "ঘ) 750"], "correct": 2}, {"text": "500 টাকায় একটি পণ্য কিনে 12% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 420", "খ) 450", "গ) 470", "ঘ) 440"], "correct": 3}, {"text": "600 টাকায় একটি পণ্য কিনে 10% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 560", "খ) 570", "গ) 530", "ঘ) 540"], "correct": 3}, {"text": "1000 টাকায় একটি পণ্য কিনে 8% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 930", "খ) 900", "গ) 920", "ঘ) 890"], "correct": 2}, {"text": "400 টাকায় একটি পণ্য কিনে 20% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 320", "খ) 310", "গ) 290", "ঘ) 340"], "correct": 0}, {"text": "400 টাকায় একটি পণ্য কিনে 8% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 348", "খ) 378", "গ) 398", "ঘ) 368"], "correct": 3}, {"text": "1000 টাকায় একটি পণ্য কিনে 18% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 820", "খ) 830", "গ) 840", "ঘ) 850"], "correct": 0}, {"text": "2000 টাকায় একটি পণ্য কিনে 20% ক্ষতিতে বিক্রি করা হল। বিক্রয়মূল্য কত?", "options": ["ক) 1570", "খ) 1600", "গ) 1590", "ঘ) 1620"], "correct": 1}, {"text": "একটি পণ্যের দাম 10% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 4.09%", "খ) 19.09%", "গ) 9.09%", "ঘ) 14.09%"], "correct": 2}, {"text": "একটি পণ্যের দাম 15% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 13.04%", "খ) 18.04%", "গ) 8.04%", "ঘ) 23.04%"], "correct": 0}, {"text": "একটি পণ্যের দাম 50% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 33.33%", "খ) 38.33%", "গ) 28.33%", "ঘ) 43.33%"], "correct": 0}, {"text": "একটি পণ্যের দাম 15% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 13.04%", "খ) 8.04%", "গ) 18.04%", "ঘ) 23.04%"], "correct": 0}, {"text": "একটি পণ্যের দাম 20% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 16.67%", "খ) 21.67%", "গ) 26.67%", "ঘ) 11.67%"], "correct": 0}, {"text": "একটি পণ্যের দাম 20% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 26.67%", "খ) 16.67%", "গ) 21.67%", "ঘ) 11.67%"], "correct": 1}, {"text": "একটি পণ্যের দাম 25% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 20%", "খ) 15%", "গ) 30%", "ঘ) 25%"], "correct": 0}, {"text": "একটি পণ্যের দাম 30% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 28.08%", "খ) 18.08%", "গ) 33.08%", "ঘ) 23.08%"], "correct": 3}, {"text": "একটি পণ্যের দাম 20% বৃদ্ধি পেলে ব্যয় সমান রাখতে কত শতাংশ পরিমাণ কমাতে হবে?", "options": ["ক) 21.67%", "খ) 16.67%", "গ) 11.67%", "ঘ) 26.67%"], "correct": 1}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 5:3 = 20:12", "খ) 5:3 = 20:13", "গ) 6:3 = 20:12", "ঘ) 5:4 = 20:12"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 8:2 = 16:8", "খ) 8:2 = 16:8", "গ) 8:3 = 16:8", "ঘ) 9:2 = 16:8"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 11:8 = 44:8", "খ) 12:8 = 44:8", "গ) 11:8 = 44:9", "ঘ) 11:9 = 44:8"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 8:11 = 40:50", "খ) 8:10 = 40:50", "গ) 9:10 = 40:50", "ঘ) 8:10 = 40:51"], "correct": 1}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 6:8 = 24:8", "খ) 6:9 = 24:8", "গ) 6:8 = 24:9", "ঘ) 7:8 = 24:8"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 4:9 = 8:45", "খ) 5:9 = 8:45", "গ) 4:9 = 8:46", "ঘ) 4:9 = 8:45"], "correct": 0}, {"text": "একজন ব্যবসায়ী 80 ইউনিট বিক্রি করল প্রতি ইউনিট 35 টাকায় এবং 120 ইউনিট কিনল প্রতি ইউনিট 18 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 740", "খ) 790", "গ) 840", "ঘ) 640"], "correct": 3}, {"text": "একজন ব্যবসায়ী 120 ইউনিট বিক্রি করল প্রতি ইউনিট 25 টাকায় এবং 100 ইউনিট কিনল প্রতি ইউনিট 18 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 1400", "খ) 1350", "গ) 1300", "ঘ) 1200"], "correct": 3}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 22 টাকায় এবং 120 ইউনিট কিনল প্রতি ইউনিট 20 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 1100", "খ) 900", "গ) 1050", "ঘ) 1000"], "correct": 1}, {"text": "একজন ব্যবসায়ী 250 ইউনিট বিক্রি করল প্রতি ইউনিট 30 টাকায় এবং 60 ইউনিট কিনল প্রতি ইউনিট 20 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 6300", "খ) 6400", "গ) 6500", "ঘ) 6450"], "correct": 0}, {"text": "একজন ব্যবসায়ী 250 ইউনিট বিক্রি করল প্রতি ইউনিট 18 টাকায় এবং 60 ইউনিট কিনল প্রতি ইউনিট 18 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 3420", "খ) 3620", "গ) 3520", "ঘ) 3570"], "correct": 0}, {"text": "একজন ব্যবসায়ী 100 ইউনিট বিক্রি করল প্রতি ইউনিট 20 টাকায় এবং 120 ইউনিট কিনল প্রতি ইউনিট 28 টাকায়। নিট ক্ষতি কত টাকা?", "options": ["ক) 1460", "খ) 1360", "গ) 1510", "ঘ) 1560"], "correct": 1}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 35 টাকায় এবং 100 ইউনিট কিনল প্রতি ইউনিট 20 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 3250", "খ) 3400", "গ) 3350", "ঘ) 3450"], "correct": 0}, {"text": "একজন ব্যবসায়ী 100 ইউনিট বিক্রি করল প্রতি ইউনিট 22 টাকায় এবং 60 ইউনিট কিনল প্রতি ইউনিট 24 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 760", "খ) 910", "গ) 860", "ঘ) 960"], "correct": 0}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 35 টাকায় এবং 80 ইউনিট কিনল প্রতি ইউনিট 16 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 4070", "খ) 3970", "গ) 4120", "ঘ) 4170"], "correct": 1}, {"text": "একজন ব্যবসায়ী 250 ইউনিট বিক্রি করল প্রতি ইউনিট 30 টাকায় এবং 60 ইউনিট কিনল প্রতি ইউনিট 24 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 6060", "খ) 6260", "গ) 6210", "ঘ) 6160"], "correct": 0}, {"text": "একজন ব্যবসায়ী 250 ইউনিট বিক্রি করল প্রতি ইউনিট 22 টাকায় এবং 60 ইউনিট কিনল প্রতি ইউনিট 24 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 4060", "খ) 4210", "গ) 4160", "ঘ) 4260"], "correct": 0}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 18 টাকায় এবং 120 ইউনিট কিনল প্রতি ইউনিট 20 টাকায়। নিট লাভ কত টাকা?", "options": ["ক) 450", "খ) 400", "গ) 500", "ঘ) 300"], "correct": 3}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 20 টাকায় এবং 180 ইউনিট কিনল প্রতি ইউনিট 24 টাকায়। নিট ক্ষতি কত টাকা?", "options": ["ক) 1520", "খ) 1420", "গ) 1320", "ঘ) 1470"], "correct": 2}, {"text": "একজন ব্যবসায়ী 150 ইউনিট বিক্রি করল প্রতি ইউনিট 25 টাকায় এবং 180 ইউনিট কিনল প্রতি ইউনিট 24 টাকায়। নিট ক্ষতি কত টাকা?", "options": ["ক) 570", "খ) 720", "গ) 770", "ঘ) 670"], "correct": 0}, {"text": "একজন ব্যবসায়ী 80 ইউনিট বিক্রি করল প্রতি ইউনিট 22 টাকায় এবং 120 ইউনিট কিনল প্রতি ইউনিট 18 টাকায়। নিট ক্ষতি কত টাকা?", "options": ["ক) 600", "খ) 500", "গ) 550", "ঘ) 400"], "correct": 3}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 7:2 = 28:6", "খ) 7:2 = 28:6", "গ) 8:2 = 28:6", "ঘ) 7:2 = 28:7"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 7:6 = 21:19", "খ) 7:6 = 21:18", "গ) 8:6 = 21:18", "ঘ) 7:7 = 21:18"], "correct": 1}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 10:5 = 10:10", "খ) 10:5 = 10:10", "গ) 10:5 = 10:11", "ঘ) 11:5 = 10:10"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 9:12 = 54:48", "খ) 9:13 = 54:48", "গ) 9:12 = 54:48", "ঘ) 10:12 = 54:48"], "correct": 0}, {"text": "নিচের কোন সমানুপাতটি সঠিক?", "options": ["ক) 6:5 = 24:30", "খ) 6:6 = 24:30", "গ) 7:5 = 24:30", "ঘ) 6:5 = 24:31"], "correct": 0}, {"text": "9, 54, 16 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 98", "খ) 101", "গ) 99", "ঘ) 96"], "correct": 3}, {"text": "6, 18, 8 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 24", "খ) 22", "গ) 19", "ঘ) 27"], "correct": 0}, {"text": "9, 36, 14 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 54", "খ) 61", "গ) 56", "ঘ) 53"], "correct": 2}, {"text": "6, 12, 9 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 13", "খ) 20", "গ) 18", "ঘ) 15"], "correct": 2}, {"text": "9, 18, 5 এর চতুর্থ সমানুপাতিক কত?", "options": ["ক) 15", "খ) 12", "গ) 13", "ঘ) 10"], "correct": 3}];
+
+function shuffle(arr) { for (let i=arr.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+let quiz = {};
+let timerId = null;
+
+function buildQuiz() {
+  let items = JSON.parse(JSON.stringify(RAW_QUESTIONS));
+  items.forEach(q => {
+    const optTexts = q.options.map(o => o.replace(/^.[)]\\s*/, ''));
+    const zipped = optTexts.map((t,i)=>({t, idx:i}));
+    shuffle(zipped);
+    const newOptions = zipped.map((z,i)=> ['ক','খ','গ','ঘ'][i] + ') ' + z.t );
+    const newCorrectIdx = zipped.findIndex(z=> z.idx === q.correct);
+    q.options = newOptions;
+    q.correct = newCorrectIdx;
+  });
+  shuffle(items);
+
+  const saved = JSON.parse(localStorage.getItem('quiz_state') || 'null');
+  let current = 0, answers = Array(items.length).fill(null), left = 90*60, name = '';
+  if (saved && saved.itemsHash === hashItems(items)) {
+    current = saved.current || 0;
+    answers = saved.answers || answers;
+    left = (saved.left ?? left);
+    name = saved.name || '';
+  }
+  document.getElementById('username').value = name || '';
+  quiz = { items, current, answers, left, started: false, name };
+}
+
+function hashItems(items) { return btoa(unescape(encodeURIComponent(JSON.stringify(items)))).slice(0,24); }
+
+function persist() {
+  localStorage.setItem('quiz_state', JSON.stringify({
+    itemsHash: hashItems(quiz.items),
+    current: quiz.current,
+    answers: quiz.answers,
+    left: quiz.left,
+    name: quiz.name || document.getElementById('username').value || ''
+  }));
+}
+
+function startQuiz() {
+  buildQuiz();
+  quiz.started = true;
+  quiz.name = document.getElementById('username').value || '';
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quizBox').classList.remove('hidden');
+  render();
+  startTimer();
+}
+
+function clearProgress() {
+  if (confirm('Saved progress will be cleared. Continue?')) {
+    localStorage.removeItem('quiz_state');
+    alert('Cleared!');
+  }
+}
+
+function startTimer() {
+  function tick() {
+    if (quiz.left <= 0) { finishQuiz(); return; }
+    quiz.left -= 1;
+    const m = String(Math.floor(quiz.left/60)).padStart(2,'0');
+    const s = String(quiz.left%60).padStart(2,'0');
+    document.getElementById('timer').textContent = m + ':' + s;
+    persist();
+  }
+  if (timerId) clearInterval(timerId);
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+
+function render() {
+  const i = quiz.current;
+  const q = quiz.items[i];
+  document.getElementById('qhead').textContent = `প্রশ্ন ${i+1}/${quiz.items.length} — ${q.text}`;
+  const optBox = document.getElementById('options');
+  optBox.innerHTML='';
+  q.options.forEach((opt, idx) => {
+    const id = 'opt_'+i+'_'+idx;
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="radio" name="q_${i}" id="${id}" value="${idx}" ${quiz.answers[i]===idx?'checked':''} /> ${opt}`;
+    label.onclick = () => choose(i, idx);
+    optBox.appendChild(label);
+  });
+
+  const answered = quiz.answers.filter(x=> x!==null).length;
+  document.getElementById('countAns').textContent = answered;
+  document.getElementById('countUn').textContent = quiz.items.length - answered;
+  document.getElementById('bar').style.width = Math.round((i)/(quiz.items.length-1)*100) + '%';
+
+  const j = document.getElementById('jumper');
+  j.innerHTML='';
+  for (let k=0;k<quiz.items.length;k++) {
+    const b = document.createElement('button');
+    b.textContent = k+1;
+    if (quiz.answers[k]!==null) b.classList.add('answered');
+    if (k===i) b.classList.add('current');
+    b.onclick = ()=> { quiz.current = k; persist(); render(); window.scrollTo(0,0); };
+    j.appendChild(b);
+  }
+  persist();
+}
+
+function choose(i, idx) { quiz.answers[i]=idx; persist(); render(); }
+function prevQ() { if (quiz.current>0) { quiz.current--; render(); } }
+function nextQ() { if (quiz.current<quiz.items.length-1) { quiz.current++; render(); } }
+
+function finishQuiz() {
+  if (!confirm('Submit now? You cannot change answers after submitting.')) return;
+  clearInterval(timerId);
+  let correct=0, wrong=0, blank=0;
+  quiz.items.forEach((q, i)=> {
+    const a = quiz.answers[i];
+    if (a===null) blank++;
+    else if (a===q.correct) correct++;
+    else wrong++;
+  });
+  const score = (correct*1 + wrong*(-0.25)).toFixed(2);
+  const max = quiz.items.length;
+  document.getElementById('quizBox').classList.add('hidden');
+  document.getElementById('resultBox').classList.remove('hidden');
+  const name = (quiz.name || document.getElementById('username').value || 'Unknown');
+  document.getElementById('scoreline').textContent = `${name} — Score: ${score} / ${max} | Correct: ${correct}, Wrong: ${wrong}, Unanswered: ${blank}`;
+
+  const ol = document.getElementById('answerReview');
+  ol.innerHTML='';
+  quiz.items.forEach((q,i)=> {
+    const li = document.createElement('li');
+    const selected = quiz.answers[i];
+    const status = selected===null ? '✖ (উত্তরহীন)' : (selected===q.correct ? '✔ সঠিক' : '✖ ভুল');
+    const chosenTxt = selected===null ? '-' : q.options[selected];
+    const correctTxt = q.options[q.correct];
+    li.innerHTML = `<div style="margin-bottom:6px"><b>Q${i+1}:</b> ${q.text}<br/>আপনার উত্তর: ${chosenTxt} <br/>সঠিক উত্তর: <b>${correctTxt}</b> — <span>${status}</span></div>`;
+    ol.appendChild(li);
+  });
+
+  setTimeout(()=> drawChart(correct, wrong, blank), 50);
+  const nm = quiz.name;
+  localStorage.removeItem('quiz_state');
+  quiz = { ...quiz, name: nm };
+}
+
+function restart() { location.reload(); }
+
+function drawChart(c, w, b) {
+  const ctx = document.getElementById('chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Correct','Wrong','Unanswered'],
+      datasets: [{ label: 'Count', data: [c,w,b] }]
+    },
+    options: { responsive: true, plugins: {legend:{display:false}} }
+  });
+}
+
+function downloadPDF() {
+  const name = quiz.name || document.getElementById('username').value || 'Unknown';
+  const scoreline = document.getElementById('scoreline').textContent;
+  const doc = new jspdf.jsPDF();
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(14);
+  doc.text('সমানুপাত ও লাভ-ক্ষতি — Quiz Report', 10, 14);
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(11);
+  const lines = doc.splitTextToSize(scoreline, 180);
+  doc.text(lines, 10, 24);
+  doc.text('ধন্যবাদ!', 10, 44);
+  html2canvas(document.getElementById('chart')).then(canvas=>{
+      const img = canvas.toDataURL('image/png');
+      doc.addImage(img, 'PNG', 10, 50, 180, 90);
+      doc.save((name || 'report') + '_QuizReport.pdf');
+  }).catch(()=> doc.save((name || 'report') + '_QuizReport.pdf'));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</body>
+</html>

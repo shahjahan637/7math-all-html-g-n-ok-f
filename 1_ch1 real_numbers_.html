@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>অধ্যায় ১: মূলদ ও অমূলদ সংখ্যা — Advanced HTML Quiz (১০০ MCQ)</title>
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#6b7280;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --border:#e5e7eb;
+    --brand:#111827;
+    --green:#0a7a3f;
+    --blue:#1556d1;
+    --orange:#d17a15;
+    --yellow:#b79a0a;
+    --red:#c62828;
+    --accent:#111827;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans",Arial; color:var(--ink); background:var(--bg)}
+  header{
+    position:sticky; top:0; z-index:20; backdrop-filter:saturate(1.2) blur(6px);
+    background:rgba(255,255,255,.75); border-bottom:1px solid var(--border);
+  }
+  .container{max-width:1100px; margin:0 auto; padding:14px 16px}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .title{font-size:18px; font-weight:800; letter-spacing:.2px}
+  .pills{display:flex; gap:10px; flex-wrap:wrap}
+  .pill{border:1px solid var(--border); background:#fff; border-radius:999px; padding:6px 12px; font-size:14px; color:var(--muted)}
+  .timer{font-feature-settings:"tnum"; font-variant-numeric:tabular-nums; font-weight:800; color:#111}
+  main{padding:18px 16px}
+  .grid{display:grid; grid-template-columns:1fr; gap:18px}
+  @media (min-width:980px){ .grid{ grid-template-columns: 2fr 1fr } }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:0 1px 3px rgba(0,0,0,.04); padding:16px }
+  .qhead{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .qindex{font-size:14px; color:var(--muted)}
+  .lev{ font-weight:700; color:#fff; padding:4px 10px; border-radius:999px; font-size:13px }
+  .lev[data-level="জ্ঞানমূলক"]{ background:var(--green)}
+  .lev[data-level="অনুধাবন"]{ background:var(--blue)}
+  .lev[data-level="প্রয়োগ"]{ background:var(--orange)}
+  .lev[data-level="বিশ্লেষণ"]{ background:var(--yellow); color:#111}
+  .lev[data-level="উচ্চতর দক্ষতা"]{ background:var(--red)}
+  .prompt{ font-size:20px; line-height:1.7; margin:12px 0 8px }
+  .options{ display:grid; gap:10px; margin:10px 0 }
+  .opt{ display:flex; gap:12px; border:1px solid var(--border); border-radius:12px; background:#fff; padding:12px; cursor:pointer; transition:transform .06s ease, box-shadow .06s ease }
+  .opt:hover{ transform:translateY(-1px); box-shadow:0 2px 8px rgba(0,0,0,.06) }
+  .opt input{ margin-top:4px }
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px }
+  button{ appearance:none; border:none; border-radius:12px; padding:10px 14px; font-weight:700; background:#111; color:#fff; cursor:pointer }
+  button.secondary{ background:#f3f4f6; color:#111; border:1px solid var(--border)}
+  button.warn{ background:#b91c1c }
+  .explain{ display:none; margin-top:10px; padding:12px; border:1px dashed var(--border); border-radius:12px; background:#f9fafb }
+  .status{ display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:14px }
+  .aside .card{ position:sticky; top:88px }
+  .meter{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:10px }
+  .badge{ background:#f3f4f6; border-radius:10px; padding:6px 8px; font-size:13px }
+  canvas{ width:100%; height:220px; border:1px solid var(--border); border-radius:12px; background:#fff }
+  .navgrid{ display:grid; grid-template-columns: repeat(5,1fr); gap:6px; margin-top:10px }
+  .navgrid button{ background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px; cursor:pointer }
+  .summary{ display:none }
+  table{ width:100%; border-collapse:collapse; margin:10px 0 }
+  th, td{ border:1px solid var(--border); padding:8px; text-align:left; font-size:14px }
+  .muted{ color:var(--muted) }
+  @media print{ header, .aside, .controls .secondary, .controls .warn { display:none !important } .card{ box-shadow:none } body{ background:#fff } }
+</style>
+</head>
+<body>
+<header>
+  <div class="container topbar">
+    <div class="title">অধ্যায় ১: মূলদ ও অমূলদ সংখ্যা — Advanced HTML Quiz</div>
+    <div class="pills">
+      <div class="pill">⏱ <span class="timer" id="timer">90:00</span></div>
+      <div class="pill">🔀 শাফল</div>
+      <div class="pill">❌ নেগেটিভ: −0.25</div>
+      <div class="pill" id="saveStatus">সংরক্ষিত</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section>
+      <div class="card" id="qCard">
+        <div class="qhead">
+          <div>
+            <div class="qindex" id="qIndex">প্রশ্ন 1/100</div>
+            <span class="lev" id="qLevel" data-level="">স্তর</span>
+          </div>
+          <div class="status">
+            <span>স্কোর: <strong id="score">0</strong></span>
+            <span>সঠিক: <strong id="correctCount">0</strong></span>
+            <span>ভুল: <strong id="wrongCount">0</strong></span>
+            <span>অউত্তরিত: <strong id="blankCount">0</strong></span>
+          </div>
+        </div>
+
+        <div class="prompt" id="prompt">লোড হচ্ছে…</div>
+        <div class="options" id="options"></div>
+
+        <div class="controls">
+          <button id="submitBtn">উত্তর সাবমিট</button>
+          <button class="secondary" id="skipBtn">স্কিপ</button>
+          <button class="secondary" id="prevBtn">পূর্ববর্তী</button>
+          <button class="secondary" id="nextBtn">পরবর্তী</button>
+          <button class="warn" id="finishBtn">সব শেষ করুন</button>
+          <button class="secondary" onclick="window.print()">PDF রিপোর্ট</button>
+        </div>
+
+        <div class="explain" id="explain"></div>
+      </div>
+
+      <div class="card summary" id="summaryCard">
+        <h2>সারসংক্ষেপ ও রিপোর্ট</h2>
+        <div id="finalStats"></div>
+        <h3>স্তরভিত্তিক পারফরম্যান্স</h3>
+        <table id="levelTable">
+          <thead><tr><th>স্তর</th><th>মোট</th><th>সঠিক</th><th>ভুল</th><th>অউত্তরিত</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <h3>চার্ট</h3>
+        <canvas id="finalChart" width="600" height="260" aria-label="Final chart"></canvas>
+        <h3>Answer Sheet</h3>
+        <div id="answerSheet"></div>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <div class="card">
+        <div class="muted">অগ্রগতি চার্ট</div>
+        <canvas id="chart" width="400" height="220"></canvas>
+        <div class="meter">
+          <div class="badge">সঠিক: <span id="meterCorrect">0</span></div>
+          <div class="badge">ভুল: <span id="meterWrong">0</span></div>
+          <div class="badge">অউত্তরিত: <span id="meterBlank">0</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="muted">দ্রুত ন্যাভিগেশন</div>
+        <div class="navgrid" id="grid"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+/* --------- Config --------- */
+const SETTINGS = Object.freeze({
+  minutes: 90,
+  negative: 0.25,
+  shuffle: true,
+  key: "advanced_real_numbers_quiz_v1"
+});
+
+/* --------- Utils --------- */
+const pad = n => (n<10 ? "0"+n : ""+n);
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+/* --------- Question Bank (100 MCQ) --------- */
+const levels = ["জ্ঞানমূলক","অনুধাবন","প্রয়োগ","বিশ্লেষণ","উচ্চতর দক্ষতা"];
+let QUESTIONS = [];
+
+// builders
+const squareQ = (n, level="জ্ঞানমূলক") => {
+  const correct = n*n;
+  const opts = shuffle([correct, correct+2*n+5, correct-(3*n-5), correct+100].map(String));
+  const ans = opts.indexOf(String(correct));
+  return {
+    level, prompt:`${n} এর বর্গফল কত?`, options:opts, answer:ans,
+    explanation:`সূত্র: (a±b)<sup>2</sup> = a<sup>2</sup> ± 2ab + b<sup>2</sup>। উদাহরণ 105: (100+5)<sup>2</sup> = 11025।`
+  };
+};
+const makePerfectSquareMultQ = (n, factors, level="অনুধাবন") => {
+  let mult=1; for(const p in factors){ if(factors[p]%2!==0) mult*=parseInt(p,10); }
+  const options = shuffle([String(mult), String(Math.max(1,mult-1)), String(mult*2), String(mult+Object.keys(factors).length)]);
+  return {
+    level,
+    prompt:`${n} এর সাথে ক্ষুদ্রতম কত দ্বারা গুণ করলে গুণফল একটি পূর্ণবর্গ হবে?`,
+    options, answer: options.indexOf(String(mult)),
+    explanation:`উৎপাদক: ${n} = ${Object.entries(factors).map(([p,e])=> p+"<sup>"+e+"</sup>").join(" × ")}। সূচকসমূহ জোড় করতে ক্ষুদ্রতম গুণক = ${mult}।`
+  };
+};
+const whichIsSquareQ = (nums, correctIdx, level="বিশ্লেষণ") => ({
+  level, prompt:`নিচের কোনটি একটি পূর্ণবর্গ সংখ্যা?`,
+  options: nums.map(String), answer: correctIdx,
+  explanation: `${nums[correctIdx]} = ${Math.round(Math.sqrt(nums[correctIdx]))}<sup>2</sup>।`
+});
+const classifyQ = (expr, isIrrational, level="জ্ঞানমূলক") => {
+  const options = ["মূলদ","অমূলদ","পূর্ণসংখ্যা","প্রাকৃতিক সংখ্যা"];
+  return {
+    level, prompt:`${expr} কোন শ্রেণির সংখ্যা?`,
+    options, answer: isIrrational?1:0,
+    explanation: isIrrational? `${expr} অসীম ও পুনরাবৃত্তিহীন দশমিক ⇒ অমূলদ।` : `${expr} ভগ্নাংশ/সীমিত/পুনরাবৃত্ত দশমিক ⇒ মূলদ।`
+  };
+};
+const gridArrangeQ = (count, level="প্রয়োগ") => {
+  const isSq = Number.isInteger(Math.sqrt(count));
+  return {
+    level, prompt:`${count} টি বস্তু কি একটি বর্গ গ্রিডে (m×m) সাজানো সম্ভব?`,
+    options:["হ্যাঁ","না","শুধু ত্রিভুজাকার","শুধু আয়তাকার"],
+    answer: isSq?0:1,
+    explanation:`√${count} = ${Math.sqrt(count).toFixed(4)} ${isSq?"(পূর্ণসংখ্যা)":"(পূর্ণসংখ্যা নয়)"}।`
+  };
+};
+const diffOfSquaresQ = (n, level="বিশ্লেষণ") => {
+  const d = (n+1)**2 - n**2; // 2n+1
+  return {
+    level, prompt:`${n+1} এবং ${n} এর বর্গের অন্তর ${d}। এটি কি পূর্ণবর্গ?`,
+    options:["সর্বদা পূর্ণবর্গ","কিছু মানে পূর্ণবর্গ হয়","কখনও পূর্ণবর্গ নয়","তথ্য অপর্যাপ্ত"],
+    answer:1,
+    explanation:`অন্তর = 2n+1। এটি কিছু n এর জন্য k<sup>2</sup> হতে পারে (যেমন n=4 → 9)।`
+  };
+};
+const truthQ = (stmt, truth, reason, level="উচ্চতর দক্ষতা") => ({
+  level, prompt:`বক্তব্যটি ${truth?"সঠিক":"ভুল"} কি? — ${stmt}`,
+  options:["সঠিক","ভুল","নির্ণেয় নয়","আংশিক সঠিক"],
+  answer: truth?0:1, explanation:reason
+});
+
+(function build(){
+  // মূল উদাহরণ
+  QUESTIONS.push(squareQ(105,"জ্ঞানমূলক"));
+  QUESTIONS.push(makePerfectSquareMultQ(197,{197:1},"অনুধাবন"));
+  // সেট থেকে
+  QUESTIONS.push(whichIsSquareQ([2062,2057,2500,300],2,"বিশ্লেষণ"));
+  QUESTIONS.push(whichIsSquareQ([529,33333,23450,1068],0,"বিশ্লেষণ"));
+  QUESTIONS.push(gridArrangeQ(384,"প্রয়োগ"));
+
+  // উচ্চতর
+  QUESTIONS.push(truthQ("চারটি ক্রমিক স্বাভাবিক সংখ্যার গুণফল + 4 সর্বদা পূর্ণবর্গ।", true,
+    "n(n+1)(n+2)(n+3)+4 = (n²+3n+1)²।","উচ্চতর দক্ষতা"));
+
+  // আরও বর্গ
+  [85,95,96,115,125,135,145,155,205,305].forEach(n=>QUESTIONS.push(squareQ(n,"জ্ঞানমূলক")));
+
+  // অনুধাবন—বিভিন্ন সংখ্যা
+  QUESTIONS.push(makePerfectSquareMultQ(2287,{2287:1},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(300,{2:2,3:1,5:2},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(23450,{2:1,5:2,7:1,67:1},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(2057,{11:2,17:1},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(2062,{2:1,1031:1},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(1068,{2:2,3:1,89:1},"অনুধাবন"));
+  QUESTIONS.push(makePerfectSquareMultQ(384,{2:7,3:1},"অনুধাবন"));
+
+  // শ্রেণিবিন্যাস
+  QUESTIONS.push(classifyQ("π", true,"জ্ঞানমূলক"));
+  QUESTIONS.push(classifyQ("√(16/9)", false,"জ্ঞানমূলক"));
+  QUESTIONS.push(classifyQ("0.75", false,"জ্ঞানমূলক"));
+  QUESTIONS.push(classifyQ("5/√3", true,"অনুধাবন"));
+  QUESTIONS.push(classifyQ("√11", true,"উচ্চতর দক্ষতা"));
+
+  // প্রয়োগ/গ্রিড
+  [196,225,361,400,441,484,529,625,676,784,900,961].forEach(n=>QUESTIONS.push(gridArrangeQ(n,"প্রয়োগ")));
+  [197,257,383,511,1023].forEach(n=>QUESTIONS.push(gridArrangeQ(n,"প্রয়োগ")));
+
+  // বিশ্লেষণ
+  [2,3,4,12,20,50].forEach(n=>QUESTIONS.push(diffOfSquaresQ(n,"বিশ্লেষণ")));
+
+  // আরও কোনটি বর্গ?
+  QUESTIONS.push(whichIsSquareQ([121,96,130,200],0,"জ্ঞানমূলক"));
+  QUESTIONS.push(whichIsSquareQ([144,145,146,147],0,"জ্ঞানমূলক"));
+  QUESTIONS.push(whichIsSquareQ([999,1024,1050,980],1,"বিশ্লেষণ"));
+  QUESTIONS.push(whichIsSquareQ([289,290,291,292],0,"জ্ঞানমূলক"));
+
+  // সত্য/মিথ্যা
+  QUESTIONS.push(truthQ("যদি n পূর্ণবর্গ হয় তবে n+2 কখনই পূর্ণবর্গ হতে পারে না।", true,
+    "ক্রমিক পূর্ণবর্গের অন্তর সর্বদা বিজোড়, 2 হতে পারে না।","উচ্চতর দক্ষতা"));
+  QUESTIONS.push(truthQ("যে কোন মৌলিক p এর জন্য √p অমূলদ।", true,
+    "বিরোধাভাস প্রমাণে √p ভগ্নাংশে নামানো যায় না।","উচ্চতর দক্ষতা"));
+
+  // অনুধাবন – বিভাজন
+  const composites=[
+    {n:450,f:{2:1,3:2,5:2}}, {n:72,f:{2:3,3:2}}, {n:98,f:{2:1,7:2}},
+    {n:588,f:{2:2,3:1,7:2}}, {n:980,f:{2:2,5:1,7:2}}, {n:250,f:{2:1,5:3}},
+    {n:147,f:{3:1,7:2}}, {n:108,f:{2:2,3:3}}, {n:162,f:{2:1,3:4}}, {n:200,f:{2:3,5:2}},
+  ];
+  composites.forEach(o=>QUESTIONS.push(makePerfectSquareMultQ(o.n,o.f,"অনুধাবন")));
+
+  // সরল চেক
+  [32,50,64,81,90,100,121,169].forEach(n=>{
+    const ans = Number.isInteger(Math.sqrt(n))?0:1;
+    QUESTIONS.push({
+      level:"জ্ঞানমূলক",
+      prompt:`${n} কি পূর্ণবর্গ?`,
+      options:["হ্যাঁ","না","শুধু জোড় হলে","শুধু বিজোড় হলে"],
+      answer: ans,
+      explanation:`√${n} = ${Math.sqrt(n)} ${ans===0?"(পূর্ণসংখ্যা)":"(পূর্ণসংখ্যা নয়)"}।`
+    });
+  });
+
+  // প্রয়োগ – ক্ষেত্রফল→পাশ
+  [225,484,1024].forEach(area=>{
+    const side = Math.sqrt(area);
+    QUESTIONS.push({
+      level:"প্রয়োগ",
+      prompt:`একটি বর্গক্ষেত্রের ক্ষেত্রফল ${area} বর্গ একক। প্রতি পাশে কয় একক?`,
+      options:[side, side+1, side-1, side+2].map(x=>String(x)),
+      answer:0,
+      explanation:`পাশ = √ক্ষেত্রফল = √${area} = ${side}।`
+    });
+  });
+
+  // বিশ্লেষণ – পূর্ণবর্গ কি?
+  [384,420,882,968,1458].forEach(n=>{
+    QUESTIONS.push({
+      level:"বিশ্লেষণ",
+      prompt:`${n} সংখ্যা কি পূর্ণবর্গ? (উৎপাদক বিশ্লেষণভিত্তিক)`,
+      options:["হ্যাঁ","না","সব সময়","তথ্য অপর্যাপ্ত"],
+      answer:1,
+      explanation:`পূর্ণবর্গ হতে মৌলিক উৎপাদকসমূহের সব সূচক জোড় হতে হয়।`
+    });
+  });
+
+  // উচ্চতর—লজিক
+  [
+    ["যদি x মূলদ হয় তবে √x অবশ্যই মূলদ।", false, "x=2 হলে √2 অমূলদ।"],
+    ["দুটি অমূলদ সংখ্যার যোগফল সর্বদা অমূলদ।", false, "√2 ও (2−√2) এর যোগ = 2 (মূলদ)।"],
+    ["যে কোন পূর্ণবর্গ n এর এককের অংক হতে পারে 2,3,7,8।", false, "পূর্ণবর্গের এককের অংক 0,1,4,5,6,9।"],
+  ].forEach(([s,t,w])=>QUESTIONS.push(truthQ(s,t,w,"উচ্চতর দক্ষতা")));
+
+  // আরও বর্গ
+  [115,135,145,155,165,175,185,195,215,235,245,255,275,285,295,315].forEach(n=>QUESTIONS.push(squareQ(n,"জ্ঞানমূলক")));
+
+  // Ensure 100
+  while(QUESTIONS.length<100){
+    const base = 150 + Math.floor(Math.random()*500);
+    QUESTIONS.push(gridArrangeQ(base,"প্রয়োগ"));
+  }
+})();
+
+// shuffle questions and options
+if(SETTINGS.shuffle){
+  QUESTIONS = shuffle(QUESTIONS);
+  QUESTIONS.forEach(q=>{
+    const opts = q.options.map((t,i)=>({t,i}));
+    shuffle(opts);
+    q.answer = opts.findIndex(o=>o.i===q.answer);
+    q.options = opts.map(o=>o.t);
+  });
+}
+
+/* --------- State --------- */
+let state = {
+  current: 0,
+  answers: Array(QUESTIONS.length).fill(null),
+  checked: Array(QUESTIONS.length).fill(false),
+  score: 0,
+  correct: 0,
+  wrong: 0,
+  timeLeft: SETTINGS.minutes*60
+};
+try{
+  const saved = JSON.parse(localStorage.getItem(SETTINGS.key) || "null");
+  if(saved && Array.isArray(saved.answers)){
+    state = saved;
+  }
+}catch{}
+
+/* --------- Elements --------- */
+const qIndex = document.getElementById("qIndex");
+const qLevel = document.getElementById("qLevel");
+const promptEl = document.getElementById("prompt");
+const optionsEl = document.getElementById("options");
+const explainEl = document.getElementById("explain");
+const scoreEl = document.getElementById("score");
+const correctEl = document.getElementById("correctCount");
+const wrongEl = document.getElementById("wrongCount");
+const blankEl = document.getElementById("blankCount");
+const timerEl = document.getElementById("timer");
+const saveStatus = document.getElementById("saveStatus");
+
+/* --------- Save --------- */
+let saveTO = null;
+function save(){
+  localStorage.setItem(SETTINGS.key, JSON.stringify(state));
+  saveStatus.textContent = "সংরক্ষিত";
+  clearTimeout(saveTO);
+  saveTO = setTimeout(()=> saveStatus.textContent=" ", 1200);
+}
+
+/* --------- Render Question --------- */
+function render(){
+  const i = state.current, q = QUESTIONS[i];
+  qIndex.textContent = `প্রশ্ন ${i+1}/${QUESTIONS.length}`;
+  qLevel.dataset.level = q.level; qLevel.textContent = q.level + " স্তর";
+  promptEl.innerHTML = q.prompt;
+  optionsEl.innerHTML = ""; explainEl.style.display="none";
+  q.options.forEach((opt, idx)=>{
+    const label = document.createElement("label");
+    label.className = "opt";
+    const input = document.createElement("input");
+    input.type="radio"; input.name="opt"; input.value=idx;
+    input.checked = (state.answers[i]===idx);
+    const span = document.createElement("span"); span.innerHTML = opt;
+    label.appendChild(input); label.appendChild(span);
+    optionsEl.appendChild(label);
+  });
+  scoreEl.textContent = state.score.toFixed(2);
+  correctEl.textContent = state.correct;
+  wrongEl.textContent = state.wrong;
+  const answered = state.checked.filter(Boolean).length;
+  const blanks = QUESTIONS.length - answered + state.answers.filter((v,i)=> state.checked[i] && v===null).length;
+  blankEl.textContent = blanks;
+  highlightGrid();
+}
+render();
+
+/* --------- Timer --------- */
+function renderTime(){
+  const m = Math.floor(state.timeLeft/60), s = state.timeLeft%60;
+  timerEl.textContent = `${pad(m)}:${pad(s)}`;
+}
+renderTime();
+let tick = setInterval(()=>{
+  if(state.timeLeft<=0){
+    clearInterval(tick); finishQuiz(); return;
+  }
+  state.timeLeft--; renderTime(); save();
+},1000);
+
+/* --------- Chart (live) --------- */
+const chart = document.getElementById("chart");
+const ctx = chart.getContext("2d");
+function drawChart(){
+  const c = state.correct, w = state.wrong;
+  const answered = state.checked.filter(Boolean).length;
+  const b = QUESTIONS.length - answered;
+  document.getElementById("meterCorrect").textContent = c;
+  document.getElementById("meterWrong").textContent = w;
+  document.getElementById("meterBlank").textContent = b;
+  ctx.clearRect(0,0,chart.width,chart.height);
+  const padX=40,padY=30,wid=chart.width,hei=chart.height;
+  ctx.beginPath(); ctx.moveTo(padX,padY); ctx.lineTo(padX,hei-padY); ctx.lineTo(wid-padX,hei-padY); ctx.stroke();
+  const vals=[c,w,b], labels=["সঠিক","ভুল","অউত্তরিত"]; const maxV = Math.max(1,...vals); const bw=(wid-padX*2)/(vals.length*1.5);
+  vals.forEach((v,i)=>{
+    const x=padX + i*(bw*1.5) + bw*0.25; const bh=(hei-padY*2)*(v/maxV); const y=(hei-padY)-bh;
+    ctx.fillRect(x,y,bw,bh); ctx.fillText(labels[i], x, hei-padY+14); ctx.fillText(String(v), x+bw/2-6, y-6);
+  });
+}
+drawChart();
+
+/* --------- Nav Grid --------- */
+const grid = document.getElementById("grid");
+function buildGrid(){
+  grid.innerHTML = "";
+  for(let i=0;i<QUESTIONS.length;i++){
+    const b = document.createElement("button");
+    b.textContent = i+1;
+    b.onclick = ()=>{ state.current=i; render(); save(); };
+    grid.appendChild(b);
+  }
+}
+function highlightGrid(){
+  const btns = grid.querySelectorAll("button");
+  btns.forEach((b,i)=>{
+    const checked = state.checked[i]; const ans = state.answers[i];
+    b.style.outline = (i===state.current) ? "2px solid #111" : "none";
+    if(!checked){ b.style.background="#fff"; }
+    else if(ans===null){ b.style.background="#f3f3f3"; }
+    else if(ans===QUESTIONS[i].answer){ b.style.background="#e6f7ed"; }
+    else { b.style.background="#fdeaea"; }
+  });
+}
+buildGrid(); highlightGrid();
+
+/* --------- Handlers --------- */
+document.getElementById("submitBtn").onclick = ()=>{
+  const i=state.current, q=QUESTIONS[i];
+  const sel = optionsEl.querySelector("input[name='opt']:checked");
+  const prevChecked = state.checked[i];
+  // treat no selection as blank submit
+  let chosen = sel ? parseInt(sel.value,10) : null;
+  // if already checked and had answer, rollback score
+  if(prevChecked && state.answers[i]!==null){
+    if(state.answers[i]===q.answer){ state.score -= 1; state.correct -= 1; }
+    else { state.score += SETTINGS.negative; state.wrong -= 1; }
+  }
+  // apply new choice
+  state.answers[i] = chosen;
+  state.checked[i] = true;
+  if(chosen===null){
+    // blank — no score change
+  }else if(chosen===q.answer){
+    state.score += 1; state.correct += 1;
+  }else{
+    state.score -= SETTINGS.negative; state.wrong += 1;
+  }
+  explainEl.innerHTML = `<strong>উত্তর:</strong> ${q.options[q.answer]}<br>${q.explanation}`;
+  explainEl.style.display = "block";
+  drawChart(); render(); save();
+};
+
+document.getElementById("skipBtn").onclick = ()=>{
+  const i=state.current; if(!state.checked[i]) state.checked[i]=true;
+  state.current = Math.min(state.current+1, QUESTIONS.length-1);
+  render(); save();
+};
+document.getElementById("prevBtn").onclick = ()=>{ state.current=Math.max(0,state.current-1); render(); save(); };
+document.getElementById("nextBtn").onclick = ()=>{ state.current=Math.min(QUESTIONS.length-1,state.current+1); render(); save(); };
+document.getElementById("finishBtn").onclick = ()=>{ if(confirm("কুইজ শেষ করবেন?")) finishQuiz(); };
+
+/* --------- Finish / Summary --------- */
+function finishQuiz(){
+  document.getElementById("qCard").style.display="none";
+  const sum=document.getElementById("summaryCard"); sum.style.display="block";
+  const answered = state.checked.filter(Boolean).length;
+  const blanks = QUESTIONS.length - answered + state.answers.filter((v,i)=> state.checked[i] && v===null).length;
+  document.getElementById("finalStats").innerHTML = `
+    <p><strong>স্কোর:</strong> ${state.score.toFixed(2)} / ${QUESTIONS.length}
+     &nbsp;|&nbsp; সঠিক: ${state.correct}, ভুল: ${state.wrong}, অউত্তরিত: ${blanks}</p>`;
+
+  // level table
+  const levelStats = {}; levels.forEach(l=> levelStats[l]={total:0,correct:0,wrong:0,blank:0});
+  QUESTIONS.forEach((q,i)=>{
+    levelStats[q.level].total++;
+    if(!state.checked[i] || state.answers[i]===null) levelStats[q.level].blank++;
+    else if(state.answers[i]===q.answer) levelStats[q.level].correct++;
+    else levelStats[q.level].wrong++;
+  });
+  const tbody = document.querySelector("#levelTable tbody"); tbody.innerHTML="";
+  levels.forEach(l=>{
+    const tr=document.createElement("tr");
+    const s=levelStats[l];
+    tr.innerHTML=`<td>${l}</td><td>${s.total}</td><td>${s.correct}</td><td>${s.wrong}</td><td>${s.blank}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // final chart
+  const fc = document.getElementById("finalChart").getContext("2d");
+  const c=state.correct,w=state.wrong, a=state.checked.filter(Boolean).length, b=QUESTIONS.length-a;
+  fc.clearRect(0,0,600,260);
+  const padX=40,padY=30; const X=600,Y=260;
+  fc.beginPath(); fc.moveTo(padX,padY); fc.lineTo(padX,Y-padY); fc.lineTo(X-padX,Y-padY); fc.stroke();
+  const vals=[c,w,b], labels=["সঠিক","ভুল","অউত্তরিত"]; const maxV=Math.max(1,...vals); const bw=(X-padX*2)/(vals.length*1.5);
+  vals.forEach((v,i)=>{
+    const x=padX+i*(bw*1.5)+bw*0.25; const h=(Y-padY*2)*(v/maxV); const y=(Y-padY)-h;
+    fc.fillRect(x,y,bw,h); fc.fillText(labels[i], x, Y-padY+14); fc.fillText(String(v), x+bw/2-6, y-6);
+  });
+
+  // answer sheet
+  const sheet=document.getElementById("answerSheet"); sheet.innerHTML="";
+  QUESTIONS.forEach((q,i)=>{
+    const d=document.createElement("div");
+    d.style.border="1px solid var(--border)"; d.style.borderRadius="12px"; d.style.padding="10px"; d.style.margin="8px 0";
+    const chosen = state.answers[i];
+    d.innerHTML = `<div><strong>Q${i+1} (${q.level})</strong>: ${q.prompt}</div>
+      <div class="muted">আপনার উত্তর: ${chosen===null?"—":q.options[chosen]} | সঠিক: ${q.options[q.answer]}</div>
+      <div>${q.explanation}</div>`;
+    sheet.appendChild(d);
+  });
+
+  save();
+}
+</script>
+</body>
+</html>

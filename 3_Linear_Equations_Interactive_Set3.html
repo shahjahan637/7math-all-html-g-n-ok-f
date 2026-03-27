@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 3 — জটিল)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family:'Noto Sans Bengali','Noto Sans',Arial,sans-serif; margin:0; background:#fafafa; }
+.header { position:sticky; top:0; background:#ffffff; border-bottom:1px solid #eee; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:10;}
+.title { font-size:20px; font-weight:700; }
+.meta { font-size:14px; color:#555; }
+.container { display:flex; }
+.sidebar { width:250px; border-right:1px solid #eee; background:#fff; height:calc(100vh - 54px); overflow:auto; }
+.sidebar h3 { margin:12px 12px 6px 12px; font-size:14px; color:#444;}
+.qnav { display:flex; flex-wrap:wrap; padding:8px; gap:6px; }
+.qbtn { width:36px; height:36px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+.qbtn.answered { background:#e8f5e9; border-color:#a5d6a7; }
+.qbtn.current { outline:2px solid #42a5f5; }
+.content { flex:1; padding:16px; }
+.card { background:#fff; border:1px solid #eee; border-radius:12px; padding:16px; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; color:#fff; margin-left:8px; }
+.options { margin-top:12px; }
+.option { margin:8px 0; padding:10px; border:1px solid #eee; border-radius:8px; cursor:pointer;}
+.option input { margin-right:8px; }
+.controls { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+button { padding:10px 14px; border-radius:10px; border:1px solid #ddd; background:#fff; cursor:pointer; }
+button.primary { background:#1e88e5; color:#fff; border:none; }
+.footer { margin-top:12px; color:#666; font-size:13px; }
+.timer { font-weight:700; }
+.result { max-width:900px; margin:0 auto; }
+.chart { width:100%; max-width:720px; height:280px; margin:16px auto; background:#fff; border:1px solid #eee; border-radius:12px; padding:8px; }
+legend { font-size:14px; margin:8px 0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">সপ্তম অধ্যায়: সরল সমীকরণ — ইন্টার‌্যাক্টিভ কুইজ (Set 3 — জটিল)</div>
+    <div class="meta"><span id="meta">চলমান কুইজ</span> • সময় বাকি: <span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <h3>প্রশ্ন সূচি</h3>
+      <div class="qnav" id="qnav"></div>
+    </div>
+    <div class="content">
+      <div id="question"></div>
+    </div>
+  </div>
+  <div id="result" style="display:none"></div>
+<script>
+
+const RAW_BANK = [{"id": 1, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=47, সন্তান=17", "পিতা=43, সন্তান=13", "পিতা=45, সন্তান=15", "পিতা=90, সন্তান=30"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=15, father=45।"}, {"id": 2, "level": "অনুধাবন", "color": "#43a047", "q": "(3x+3)/10 + 6 = 11", "options": ["x=13.666666666666666", "x=31.333333333333332", "x=17.666666666666664", "x=15.666666666666666"], "answer": 3, "explain": "(3x+3)/10+6=11 ⇒ (3x+3)/10=5 ⇒ 3x+3=50 ⇒ x=15.666666666666666।"}, {"id": 3, "level": "অনুধাবন", "color": "#43a047", "q": "(1x+5)/3 + 2 = 7", "options": ["x=8.0", "x=20.0", "x=12.0", "x=10.0"], "answer": 3, "explain": "(1x+5)/3+2=7 ⇒ (1x+5)/3=5 ⇒ 1x+5=15 ⇒ x=10.0।"}, {"id": 4, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+4)/2 + 11 = 16", "options": ["x=6.0", "x=3.0", "x=5.0", "x=1.0"], "answer": 1, "explain": "(2x+4)/2+11=16 ⇒ (2x+4)/2=5 ⇒ 2x+4=10 ⇒ x=3.0।"}, {"id": 5, "level": "অনুধাবন", "color": "#43a047", "q": "4(x+1)+1=6(x+1)+1", "options": ["x=-2.0", "x=-1.0", "x=0.0", "x=-2.0"], "answer": 1, "explain": "4(x+1)+1=6(x+1)+1 ⇒ expand ⇒ solve ⇒ x=-1.0।"}, {"id": 6, "level": "অনুধাবন", "color": "#43a047", "q": "2(x+3)+5=5(x+5)+3", "options": ["x=-5.666666666666667", "x=-4.666666666666667", "x=-11.333333333333334", "x=-6.666666666666667"], "answer": 0, "explain": "2(x+3)+5=5(x+5)+3 ⇒ expand ⇒ solve ⇒ x=-5.666666666666667।"}, {"id": 7, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=37, সন্তান=12", "পিতা=35, সন্তান=10", "পিতা=70, সন্তান=20", "পিতা=33, সন্তান=8"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=10, father=35।"}, {"id": 8, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x+3)+4=5(x+4)+3", "options": ["x=-14.0", "x=-8.0", "x=-7.0", "x=-6.0"], "answer": 2, "explain": "4(x+3)+4=5(x+4)+3 ⇒ expand ⇒ solve ⇒ x=-7.0।"}, {"id": 9, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "3(x+3)+1=5(x+1)+3", "options": ["x=2.0", "x=1.0", "x=0.0", "x=2.0"], "answer": 1, "explain": "3(x+3)+1=5(x+1)+3 ⇒ expand ⇒ solve ⇒ x=1.0।"}, {"id": 10, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=100, সন্তান=40", "পিতা=48, সন্তান=18", "পিতা=52, সন্তান=22", "পিতা=50, সন্তান=20"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=20, father=50।"}, {"id": 11, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=38, সন্তান=13", "পিতা=40, সন্তান=15", "পিতা=36, সন্তান=11", "পিতা=76, সন্তান=26"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=13, father=38।"}, {"id": 12, "level": "অনুধাবন", "color": "#43a047", "q": "(1x+2)/10 + 6 = 11", "options": ["x=50.0", "x=48.0", "x=46.0", "x=96.0"], "answer": 1, "explain": "(1x+2)/10+6=11 ⇒ (1x+2)/10=5 ⇒ 1x+2=50 ⇒ x=48.0।"}, {"id": 13, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=38, সন্তান=8", "পিতা=42, সন্তান=12", "পিতা=80, সন্তান=20", "পিতা=40, সন্তান=10"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=10, father=40।"}, {"id": 14, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 15 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=54, সন্তান=24", "পিতা=25, সন্তান=10", "পিতা=29, সন্তান=14", "পিতা=27, সন্তান=12"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=15. সমাধান করলে x=12, father=27।"}, {"id": 15, "level": "অনুধাবন", "color": "#43a047", "q": "2(x+5)+4=5(x+4)+5", "options": ["x=-3.6666666666666665", "x=-7.333333333333333", "x=-4.666666666666666", "x=-2.6666666666666665"], "answer": 0, "explain": "2(x+5)+4=5(x+4)+5 ⇒ expand ⇒ solve ⇒ x=-3.6666666666666665।"}, {"id": 16, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=23, সন্তান=13", "পিতা=19, সন্তান=9", "পিতা=42, সন্তান=22", "পিতা=21, সন্তান=11"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=11, father=21।"}, {"id": 17, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+4)/10 + 6 = 11", "options": ["x=13.5", "x=23.0", "x=11.5", "x=9.5"], "answer": 2, "explain": "(4x+4)/10+6=11 ⇒ (4x+4)/10=5 ⇒ 4x+4=50 ⇒ x=11.5।"}, {"id": 18, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=49, সন্তান=19", "পিতা=47, সন্তান=17", "পিতা=45, সন্তান=15", "পিতা=94, সন্তান=34"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=17, father=47।"}, {"id": 19, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=40, সন্তান=10", "পিতা=42, সন্তান=12", "পিতা=80, সন্তান=20", "পিতা=38, সন্তান=8"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=10, father=40।"}, {"id": 20, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=44, সন্তান=24", "পিতা=24, সন্তান=14", "পিতা=22, সন্তান=12", "পিতা=20, সন্তান=10"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=12, father=22।"}, {"id": 21, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=38, সন্তান=8", "পিতা=42, সন্তান=12", "পিতা=80, সন্তান=20", "পিতা=40, সন্তান=10"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=10, father=40।"}, {"id": 22, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "5(x+2)+3=6(x+3)+2", "options": ["x=-8.0", "x=-6.0", "x=-14.0", "x=-7.0"], "answer": 3, "explain": "5(x+2)+3=6(x+3)+2 ⇒ expand ⇒ solve ⇒ x=-7.0।"}, {"id": 23, "level": "অনুধাবন", "color": "#43a047", "q": "6(x+2)+5=5(x+5)+2", "options": ["x=20.0", "x=9.0", "x=11.0", "x=10.0"], "answer": 3, "explain": "6(x+2)+5=5(x+5)+2 ⇒ expand ⇒ solve ⇒ x=10.0।"}, {"id": 24, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=48, সন্তান=18", "পিতা=100, সন্তান=40", "পিতা=50, সন্তান=20", "পিতা=52, সন্তান=22"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=20, father=50।"}, {"id": 25, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x+5)+4=5(x+4)+5", "options": ["x=-9.0", "x=-8.0", "x=-10.0", "x=-18.0"], "answer": 0, "explain": "6(x+5)+4=5(x+4)+5 ⇒ expand ⇒ solve ⇒ x=-9.0।"}, {"id": 26, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x+5)+1=5(x+1)+5", "options": ["x=12.0", "x=22.0", "x=10.0", "x=11.0"], "answer": 3, "explain": "4(x+5)+1=5(x+1)+5 ⇒ expand ⇒ solve ⇒ x=11.0।"}, {"id": 27, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=68, সন্তান=28", "পিতা=32, সন্তান=12", "পিতা=34, সন্তান=14", "পিতা=36, সন্তান=16"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=14, father=34।"}, {"id": 28, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=29, সন্তান=9", "পিতা=33, সন্তান=13", "পিতা=31, সন্তান=11", "পিতা=62, সন্তান=22"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=11, father=31।"}, {"id": 29, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+3)+4=4(x+4)+3", "options": ["x=0.0", "x=1.0", "x=-1.0", "x=0.0"], "answer": 0, "explain": "5(x+3)+4=4(x+4)+3 ⇒ expand ⇒ solve ⇒ x=0.0।"}, {"id": 30, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 15 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=33, সন্তান=18", "পিতা=35, সন্তান=20", "পিতা=37, সন্তান=22", "পিতা=70, সন্তান=40"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=15. সমাধান করলে x=20, father=35।"}, {"id": 31, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "5(x+2)+2=3(x+2)+2", "options": ["x=-4.0", "x=-2.0", "x=-3.0", "x=-1.0"], "answer": 1, "explain": "5(x+2)+2=3(x+2)+2 ⇒ expand ⇒ solve ⇒ x=-2.0।"}, {"id": 32, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=82, সন্তান=22", "পিতা=39, সন্তান=9", "পিতা=41, সন্তান=11", "পিতা=43, সন্তান=13"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=11, father=41।"}, {"id": 33, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x+1)+1=6(x+1)+1", "options": ["x=0.0", "x=-1.0", "x=-2.0", "x=-2.0"], "answer": 1, "explain": "4(x+1)+1=6(x+1)+1 ⇒ expand ⇒ solve ⇒ x=-1.0।"}, {"id": 34, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=30, সন্তান=10", "পিতা=32, সন্তান=12", "পিতা=34, সন্তান=14", "পিতা=64, সন্তান=24"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=12, father=32।"}, {"id": 35, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x+2)+3=6(x+3)+2", "options": ["x=-5.5", "x=-3.5", "x=-9.0", "x=-4.5"], "answer": 3, "explain": "4(x+2)+3=6(x+3)+2 ⇒ expand ⇒ solve ⇒ x=-4.5।"}, {"id": 36, "level": "অনুধাবন", "color": "#43a047", "q": "(3x+5)/3 + 7 = 12", "options": ["x=1.3333333333333335", "x=5.333333333333334", "x=3.3333333333333335", "x=6.666666666666667"], "answer": 2, "explain": "(3x+5)/3+7=12 ⇒ (3x+5)/3=5 ⇒ 3x+5=15 ⇒ x=3.3333333333333335।"}, {"id": 37, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=41, সন্তান=16", "পিতা=39, সন্তান=14", "পিতা=43, সন্তান=18", "পিতা=82, সন্তান=32"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=16, father=41।"}, {"id": 38, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(3x+1)/4 + 10 = 15", "options": ["x=8.333333333333332", "x=6.333333333333333", "x=12.666666666666666", "x=4.333333333333333"], "answer": 1, "explain": "(3x+1)/4+10=15 ⇒ (3x+1)/4=5 ⇒ 3x+1=20 ⇒ x=6.333333333333333।"}, {"id": 39, "level": "অনুধাবন", "color": "#43a047", "q": "(4x+4)/4 + 10 = 15", "options": ["x=2.0", "x=4.0", "x=6.0", "x=8.0"], "answer": 1, "explain": "(4x+4)/4+10=15 ⇒ (4x+4)/4=5 ⇒ 4x+4=20 ⇒ x=4.0।"}, {"id": 40, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=45, সন্তান=20", "পিতা=43, সন্তান=18", "পিতা=86, সন্তান=36", "পিতা=41, সন্তান=16"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=18, father=43।"}, {"id": 41, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=22, সন্তান=12", "পিতা=26, সন্তান=16", "পিতা=24, সন্তান=14", "পিতা=48, সন্তান=28"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=14, father=24।"}, {"id": 42, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=50, সন্তান=30", "পিতা=23, সন্তান=13", "পিতা=27, সন্তান=17", "পিতা=25, সন্তান=15"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=15, father=25।"}, {"id": 43, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 15 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=68, সন্তান=38", "পিতা=34, সন্তান=19", "পিতা=36, সন্তান=21", "পিতা=32, সন্তান=17"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=15. সমাধান করলে x=19, father=34।"}, {"id": 44, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+5)/7 + 8 = 13", "options": ["x=13.0", "x=15.0", "x=30.0", "x=17.0"], "answer": 1, "explain": "(2x+5)/7+8=13 ⇒ (2x+5)/7=5 ⇒ 2x+5=35 ⇒ x=15.0।"}, {"id": 45, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x+2)/10 + 2 = 7", "options": ["x=19.2", "x=9.6", "x=11.6", "x=7.6"], "answer": 1, "explain": "(5x+2)/10+2=7 ⇒ (5x+2)/10=5 ⇒ 5x+2=50 ⇒ x=9.6।"}, {"id": 46, "level": "অনুধাবন", "color": "#43a047", "q": "5(x+4)+4=3(x+4)+4", "options": ["x=-4.0", "x=-3.0", "x=-5.0", "x=-8.0"], "answer": 0, "explain": "5(x+4)+4=3(x+4)+4 ⇒ expand ⇒ solve ⇒ x=-4.0।"}, {"id": 47, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+3)/5 + 10 = 15", "options": ["x=3.5", "x=7.5", "x=5.5", "x=11.0"], "answer": 2, "explain": "(4x+3)/5+10=15 ⇒ (4x+3)/5=5 ⇒ 4x+3=25 ⇒ x=5.5।"}, {"id": 48, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x+1)+1=2(x+1)+1", "options": ["x=0.0", "x=-1.0", "x=-2.0", "x=-2.0"], "answer": 1, "explain": "4(x+1)+1=2(x+1)+1 ⇒ expand ⇒ solve ⇒ x=-1.0।"}, {"id": 49, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(5x+3)/7 + 7 = 12", "options": ["x=4.4", "x=8.4", "x=6.4", "x=12.8"], "answer": 2, "explain": "(5x+3)/7+7=12 ⇒ (5x+3)/7=5 ⇒ 5x+3=35 ⇒ x=6.4।"}, {"id": 50, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=68, সন্তান=28", "পিতা=32, সন্তান=12", "পিতা=34, সন্তান=14", "পিতা=36, সন্তান=16"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=14, father=34।"}, {"id": 51, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(3x+5)/7 + 2 = 7", "options": ["x=20.0", "x=12.0", "x=8.0", "x=10.0"], "answer": 3, "explain": "(3x+5)/7+2=7 ⇒ (3x+5)/7=5 ⇒ 3x+5=35 ⇒ x=10.0।"}, {"id": 52, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(4x+4)/9 + 9 = 14", "options": ["x=10.25", "x=8.25", "x=12.25", "x=20.5"], "answer": 0, "explain": "(4x+4)/9+9=14 ⇒ (4x+4)/9=5 ⇒ 4x+4=45 ⇒ x=10.25।"}, {"id": 53, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(2x+1)/8 + 12 = 17", "options": ["x=21.5", "x=19.5", "x=17.5", "x=39.0"], "answer": 1, "explain": "(2x+1)/8+12=17 ⇒ (2x+1)/8=5 ⇒ 2x+1=40 ⇒ x=19.5।"}, {"id": 54, "level": "অনুধাবন", "color": "#43a047", "q": "(3x+4)/10 + 10 = 15", "options": ["x=30.666666666666668", "x=15.333333333333334", "x=17.333333333333336", "x=13.333333333333334"], "answer": 1, "explain": "(3x+4)/10+10=15 ⇒ (3x+4)/10=5 ⇒ 3x+4=50 ⇒ x=15.333333333333334।"}, {"id": 55, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "3(x+5)+1=2(x+1)+5", "options": ["x=-18.0", "x=-10.0", "x=-8.0", "x=-9.0"], "answer": 3, "explain": "3(x+5)+1=2(x+1)+5 ⇒ expand ⇒ solve ⇒ x=-9.0।"}, {"id": 56, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+1)/8 + 3 = 8", "options": ["x=11.75", "x=7.75", "x=9.75", "x=19.5"], "answer": 2, "explain": "(4x+1)/8+3=8 ⇒ (4x+1)/8=5 ⇒ 4x+1=40 ⇒ x=9.75।"}, {"id": 57, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=38, সন্তান=18", "পিতা=34, সন্তান=14", "পিতা=36, সন্তান=16", "পিতা=72, সন্তান=32"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=16, father=36।"}, {"id": 58, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=54, সন্তান=34", "পিতা=27, সন্তান=17", "পিতা=29, সন্তান=19", "পিতা=25, সন্তান=15"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=17, father=27।"}, {"id": 59, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x+1)+5=2(x+5)+1", "options": ["x=4.0", "x=2.0", "x=3.0", "x=6.0"], "answer": 2, "explain": "3(x+1)+5=2(x+5)+1 ⇒ expand ⇒ solve ⇒ x=3.0।"}, {"id": 60, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "4(x+2)+3=3(x+3)+2", "options": ["x=-1.0", "x=1.0", "x=0.0", "x=0.0"], "answer": 2, "explain": "4(x+2)+3=3(x+3)+2 ⇒ expand ⇒ solve ⇒ x=0.0।"}, {"id": 61, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=22, সন্তান=12", "পিতা=24, সন্তান=14", "পিতা=20, সন্তান=10", "পিতা=44, সন্তান=24"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=12, father=22।"}, {"id": 62, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x+4)+1=3(x+1)+4", "options": ["x=-7.0", "x=-5.0", "x=-12.0", "x=-6.0"], "answer": 3, "explain": "6(x+4)+1=3(x+1)+4 ⇒ expand ⇒ solve ⇒ x=-6.0।"}, {"id": 63, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(4x+1)/10 + 10 = 15", "options": ["x=24.5", "x=10.25", "x=12.25", "x=14.25"], "answer": 2, "explain": "(4x+1)/10+10=15 ⇒ (4x+1)/10=5 ⇒ 4x+1=50 ⇒ x=12.25।"}, {"id": 64, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x+4)+4=4(x+4)+4", "options": ["x=-4.0", "x=-5.0", "x=-8.0", "x=-3.0"], "answer": 0, "explain": "6(x+4)+4=4(x+4)+4 ⇒ expand ⇒ solve ⇒ x=-4.0।"}, {"id": 65, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x+2)+1=6(x+1)+2", "options": ["কোন সমাধান নেই", "x=1", "x=2", "x=0"], "answer": 0, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 66, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x+5)+4=5(x+4)+5", "options": ["x=-18.0", "x=-8.0", "x=-9.0", "x=-10.0"], "answer": 2, "explain": "6(x+5)+4=5(x+4)+5 ⇒ expand ⇒ solve ⇒ x=-9.0।"}, {"id": 67, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=46, সন্তান=26", "পিতা=23, সন্তান=13", "পিতা=25, সন্তান=15", "পিতা=21, সন্তান=11"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=13, father=23।"}, {"id": 68, "level": "প্রয়োগ", "color": "#fb8c00", "q": "3(x+2)+4=4(x+4)+2", "options": ["x=-9.0", "x=-7.0", "x=-16.0", "x=-8.0"], "answer": 3, "explain": "3(x+2)+4=4(x+4)+2 ⇒ expand ⇒ solve ⇒ x=-8.0।"}, {"id": 69, "level": "অনুধাবন", "color": "#43a047", "q": "(2x+4)/10 + 8 = 13", "options": ["x=21.0", "x=23.0", "x=25.0", "x=46.0"], "answer": 1, "explain": "(2x+4)/10+8=13 ⇒ (2x+4)/10=5 ⇒ 2x+4=50 ⇒ x=23.0।"}, {"id": 70, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(1x+4)/3 + 4 = 9", "options": ["x=13.0", "x=9.0", "x=22.0", "x=11.0"], "answer": 3, "explain": "(1x+4)/3+4=9 ⇒ (1x+4)/3=5 ⇒ 1x+4=15 ⇒ x=11.0।"}, {"id": 71, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=82, সন্তান=32", "পিতা=41, সন্তান=16", "পিতা=43, সন্তান=18", "পিতা=39, সন্তান=14"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=16, father=41।"}, {"id": 72, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(5x+2)/10 + 1 = 6", "options": ["x=9.6", "x=7.6", "x=19.2", "x=11.6"], "answer": 0, "explain": "(5x+2)/10+1=6 ⇒ (5x+2)/10=5 ⇒ 5x+2=50 ⇒ x=9.6।"}, {"id": 73, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+5)/10 + 2 = 7", "options": ["x=24.5", "x=45.0", "x=20.5", "x=22.5"], "answer": 3, "explain": "(2x+5)/10+2=7 ⇒ (2x+5)/10=5 ⇒ 2x+5=50 ⇒ x=22.5।"}, {"id": 74, "level": "প্রয়োগ", "color": "#fb8c00", "q": "2(x+3)+3=2(x+3)+3", "options": ["x=0", "x=2", "কোন সমাধান নেই", "x=1"], "answer": 2, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 75, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=47, সন্তান=17", "পিতা=51, সন্তান=21", "পিতা=49, সন্তান=19", "পিতা=98, সন্তান=38"], "answer": 2, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=19, father=49।"}, {"id": 76, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=46, সন্তান=16", "পিতা=44, সন্তান=14", "পিতা=92, সন্তান=32", "পিতা=48, সন্তান=18"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=16, father=46।"}, {"id": 77, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=38, সন্তান=8", "পিতা=42, সন্তান=12", "পিতা=80, সন্তান=20", "পিতা=40, সন্তান=10"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=10, father=40।"}, {"id": 78, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(5x+1)/5 + 11 = 16", "options": ["x=9.6", "x=2.8", "x=6.8", "x=4.8"], "answer": 3, "explain": "(5x+1)/5+11=16 ⇒ (5x+1)/5=5 ⇒ 5x+1=25 ⇒ x=4.8।"}, {"id": 79, "level": "প্রয়োগ", "color": "#fb8c00", "q": "6(x+5)+4=5(x+4)+5", "options": ["x=-18.0", "x=-9.0", "x=-10.0", "x=-8.0"], "answer": 1, "explain": "6(x+5)+4=5(x+4)+5 ⇒ expand ⇒ solve ⇒ x=-9.0।"}, {"id": 80, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=48, সন্তান=18", "পিতা=96, সন্তান=36", "পিতা=46, সন্তান=16", "পিতা=50, সন্তান=20"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=18, father=48।"}, {"id": 81, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=70, সন্তান=30", "পিতা=33, সন্তান=13", "পিতা=37, সন্তান=17", "পিতা=35, সন্তান=15"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=15, father=35।"}, {"id": 82, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "6(x+1)+2=3(x+2)+1", "options": ["x=0.6666666666666667", "x=-0.6666666666666666", "x=-0.3333333333333333", "x=-1.3333333333333333"], "answer": 2, "explain": "6(x+1)+2=3(x+2)+1 ⇒ expand ⇒ solve ⇒ x=-0.3333333333333333।"}, {"id": 83, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "2(x+3)+2=2(x+2)+3", "options": ["x=1", "কোন সমাধান নেই", "x=0", "x=2"], "answer": 1, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 84, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 20 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=68, সন্তান=28", "পিতা=32, সন্তান=12", "পিতা=36, সন্তান=16", "পিতা=34, সন্তান=14"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=20. সমাধান করলে x=14, father=34।"}, {"id": 85, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=44, সন্তান=19", "পিতা=40, সন্তান=15", "পিতা=84, সন্তান=34", "পিতা=42, সন্তান=17"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=17, father=42।"}, {"id": 86, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "4(x+4)+5=4(x+5)+4", "options": ["x=2", "x=0", "x=1", "কোন সমাধান নেই"], "answer": 3, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 87, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 3 গুণ এবং পার্থক্য 15 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=27, সন্তান=12", "পিতা=25, সন্তান=10", "পিতা=54, সন্তান=24", "পিতা=29, সন্তান=14"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=15. সমাধান করলে x=12, father=27।"}, {"id": 88, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 30 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=46, সন্তান=16", "পিতা=92, সন্তান=32", "পিতা=44, সন্তান=14", "পিতা=48, সন্তান=18"], "answer": 0, "explain": "Let child=x, father=kx. Difference=kx-x=30. সমাধান করলে x=16, father=46।"}, {"id": 89, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(4x+4)/2 + 5 = 10", "options": ["x=1.5", "x=3.0", "x=-0.5", "x=3.5"], "answer": 0, "explain": "(4x+4)/2+5=10 ⇒ (4x+4)/2=5 ⇒ 4x+4=10 ⇒ x=1.5।"}, {"id": 90, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 4 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=45, সন্তান=20", "পিতা=43, সন্তান=18", "পিতা=86, সন্তান=36", "পিতা=41, সন্তান=16"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=18, father=43।"}, {"id": 91, "level": "প্রয়োগ", "color": "#fb8c00", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 25 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=88, সন্তান=38", "পিতা=44, সন্তান=19", "পিতা=42, সন্তান=17", "পিতা=46, সন্তান=21"], "answer": 1, "explain": "Let child=x, father=kx. Difference=kx-x=25. সমাধান করলে x=19, father=44।"}, {"id": 92, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "5(x+2)+2=6(x+2)+2", "options": ["x=-3.0", "x=-2.0", "x=-4.0", "x=-1.0"], "answer": 1, "explain": "5(x+2)+2=6(x+2)+2 ⇒ expand ⇒ solve ⇒ x=-2.0।"}, {"id": 93, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "(1x+2)/2 + 1 = 6", "options": ["x=8.0", "x=6.0", "x=10.0", "x=16.0"], "answer": 0, "explain": "(1x+2)/2+1=6 ⇒ (1x+2)/2=5 ⇒ 1x+2=10 ⇒ x=8.0।"}, {"id": 94, "level": "প্রয়োগ", "color": "#fb8c00", "q": "4(x+5)+5=4(x+5)+5", "options": ["x=2", "x=0", "কোন সমাধান নেই", "x=1"], "answer": 2, "explain": "A=C হলে সমীকরণ নির্ভরশীল বা অসঙ্গত হয়।"}, {"id": 95, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+1)/4 + 1 = 6", "options": ["x=9.5", "x=19.0", "x=11.5", "x=7.5"], "answer": 0, "explain": "(2x+1)/4+1=6 ⇒ (2x+1)/4=5 ⇒ 2x+1=20 ⇒ x=9.5।"}, {"id": 96, "level": "প্রয়োগ", "color": "#fb8c00", "q": "5(x+1)+2=3(x+2)+1", "options": ["x=-1.0", "x=0.0", "x=0.0", "x=1.0"], "answer": 1, "explain": "5(x+1)+2=3(x+2)+1 ⇒ expand ⇒ solve ⇒ x=0.0।"}, {"id": 97, "level": "অনুধাবন", "color": "#43a047", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 15 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=25, সন্তান=10", "পিতা=54, সন্তান=24", "পিতা=29, সন্তান=14", "পিতা=27, সন্তান=12"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=15. সমাধান করলে x=12, father=27।"}, {"id": 98, "level": "উচ্চতর দক্ষতা", "color": "#e53935", "q": "একজন পিতার বয়স তার সন্তানের বয়সের 2 গুণ এবং পার্থক্য 10 বছর। তাদের বয়স নির্ণয় কর।", "options": ["পিতা=54, সন্তান=34", "পিতা=25, সন্তান=15", "পিতা=29, সন্তান=19", "পিতা=27, সন্তান=17"], "answer": 3, "explain": "Let child=x, father=kx. Difference=kx-x=10. সমাধান করলে x=17, father=27।"}, {"id": 99, "level": "প্রয়োগ", "color": "#fb8c00", "q": "(2x+1)/3 + 7 = 12", "options": ["x=7.0", "x=14.0", "x=9.0", "x=5.0"], "answer": 0, "explain": "(2x+1)/3+7=12 ⇒ (2x+1)/3=5 ⇒ 2x+1=15 ⇒ x=7.0।"}, {"id": 100, "level": "জ্ঞানমূলক", "color": "#1e88e5", "q": "(4x+2)/4 + 3 = 8", "options": ["x=9.0", "x=2.5", "x=4.5", "x=6.5"], "answer": 2, "explain": "(4x+2)/4+3=8 ⇒ (4x+2)/4=5 ⇒ 4x+2=20 ⇒ x=4.5।"}];
+
+// Settings
+const TOTAL_TIME = 90 * 60; // 90 minutes
+const NEGATIVE = 0.25;
+const STORAGE_KEY = "linear_eq_quiz_state_"+(document.title||"set").replace(/\W+/g,'_');
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareBank(raw) {
+  const qShuf = shuffle(raw);
+  return qShuf.map((q, idx) => {
+    const opts = shuffle(q.options.map((text, i) => ({text, idx:i})));
+    const correctNewIndex = opts.findIndex(o => o.idx === q.answer);
+    return ({ 
+      id: idx+1, level: q.level, color: q.color, q: q.q, 
+      options: opts.map(o => o.text), answer: correctNewIndex, explain: q.explain 
+    });
+  });
+}
+
+// State
+let bank = prepareBank(RAW_BANK);
+let answers = Array(bank.length).fill(null);
+let current = 0;
+let remaining = TOTAL_TIME;
+let finished = false;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.bank && s.bank.length === bank.length) {
+      bank = s.bank;
+      answers = s.answers;
+      current = s.current;
+      remaining = s.remaining;
+      finished = s.finished;
+    }
+  } catch(e){}
+}
+
+function saveState() {
+  const s = {bank, answers, current, remaining, finished};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+
+loadState();
+
+let timerId = null;
+function startTimer() {
+  if (finished) return;
+  timerId = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      remaining = 0;
+      clearInterval(timerId);
+      submitQuiz();
+    }
+    renderHeader();
+    saveState();
+  }, 1000);
+}
+
+function fmtTime(s) {
+  const m = Math.floor(s/60), sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderHeader() {
+  document.getElementById('timer').textContent = fmtTime(remaining);
+  document.getElementById('meta').textContent = finished ? "কুইজ শেষ" : "চলমান কুইজ";
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('qnav');
+  nav.innerHTML = "";
+  answers.forEach((ans, i) => {
+    const b = document.createElement('button');
+    b.className = 'qbtn' + (ans!==null ? ' answered' : '') + (i===current ? ' current' : '');
+    b.textContent = (i+1);
+    b.onclick = () => { current = i; render(); saveState(); };
+    nav.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const q = bank[current];
+  const container = document.getElementById('question');
+  container.innerHTML = `
+    <div class="card">
+      <div><b>প্রশ্ন ${current+1} / ${bank.length}</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:10px">${q.q}</div>
+      <div class="options" id="opts"></div>
+      <div class="controls">
+        <button onclick="prevQ()">পেছনে</button>
+        <button onclick="nextQ()">আগে</button>
+        <button class="primary" onclick="submitQuiz()">জমা দিন</button>
+        <button onclick="clearAnswer()">উত্তর মুছুন</button>
+      </div>
+      <div class="footer">উত্তর দিলে বামে সবুজ দেখা যাবে।</div>
+    </div>`;
+  const optsDiv = document.getElementById('opts');
+  const letters = ['ক','খ','গ','ঘ'];
+  q.options.forEach((t, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'option';
+    wrap.onclick = () => selectOption(i);
+    wrap.innerHTML = `<label><input type="radio" name="q${current}" ${answers[current]===i?'checked':''}> <b>${letters[i]}.</b> ${t}</label>`;
+    optsDiv.appendChild(wrap);
+  });
+}
+
+function clearAnswer(){
+  answers[current] = null;
+  renderSidebar();
+  renderQuestion();
+  saveState();
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  renderSidebar();
+  saveState();
+}
+
+function prevQ(){ if (current>0) current--; render(); saveState(); }
+function nextQ(){ if (current<bank.length-1) current++; render(); saveState(); }
+
+function submitQuiz(){
+  finished = true;
+  clearInterval(timerId);
+  saveState();
+  showResults();
+}
+
+function scoreReport(){
+  let correct=0, wrong=0, blank=0;
+  const perLevel = {
+    "জ্ঞানমূলক": {correct:0,total:0,color:"#1e88e5"},
+    "অনুধাবন": {correct:0,total:0,color:"#43a047"},
+    "প্রয়োগ": {correct:0,total:0,color:"#fb8c00"},
+    "উচ্চতর দক্ষতা": {correct:0,total:0,color:"#e53935"},
+  };
+  bank.forEach((q, i)=>{
+    const ans = answers[i];
+    perLevel[q.level].total += 1;
+    if (ans === null) blank += 1;
+    else if (ans === q.answer) { correct += 1; perLevel[q.level].correct += 1; }
+    else wrong += 1;
+  });
+  const score = correct*1 + wrong*(-0.25);
+  return {correct, wrong, blank, score, perLevel};
+}
+
+function showResults(){
+  const r = scoreReport();
+  document.querySelector('.container').style.display='none';
+  const out = document.getElementById('result');
+  out.style.display='block';
+  out.innerHTML = `
+    <div class="result">
+      <div class="card">
+        <h2>ফলাফল</h2>
+        <p><b>সঠিক:</b> ${r.correct} | <b>ভুল:</b> ${r.wrong} | <b>ফাঁকা:</b> ${r.blank}</p>
+        <p><b>স্কোর:</b> ${r.score.toFixed(2)} (সঠিক × 1, ভুল × −0.25)</p>
+        <div class="chart">
+          <canvas id="bar" width="700" height="250"></canvas>
+          <legend>Bloom স্তরভিত্তিক সঠিক উত্তর</legend>
+        </div>
+        <button onclick="window.print()">PDF রিপোর্ট (প্রিন্ট/সেভ)</button>
+        <button onclick="reviewAnswers()">সব প্রশ্ন ও ব্যাখ্যা</button>
+      </div>
+    </div>`;
+  drawBar(r.perLevel);
+}
+
+function drawBar(perLevel){
+  const canvas = document.getElementById('bar');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const labels = Object.keys(perLevel);
+  const barW = 120, gap = 40, base=220, x0=40;
+  labels.forEach((k, idx)=>{
+    const data = perLevel[k];
+    const ratio = data.correct / (data.total || 1);
+    const h = Math.round(ratio*180);
+    const x = x0 + idx*(barW+gap);
+    ctx.fillStyle = data.color;
+    ctx.fillRect(x, base-h, barW, h);
+    ctx.fillStyle = "#333";
+    ctx.fillText(k, x+8, base+16);
+    ctx.fillText(`${data.correct}/${data.total}`, x+36, base-h-6);
+  });
+}
+
+function reviewAnswers(){
+  const out = document.getElementById('result');
+  let html = `<div class="result"><div class="card"><h2>উত্তর ও ব্যাখ্যা</h2>`;
+  const letters = ['ক','খ','গ','ঘ'];
+  bank.forEach((q,i)=>{
+    const user = answers[i];
+    html += `<div style="margin:12px 0; padding:12px; border:1px solid #eee; border-radius:10px">
+      <div><b>প্রশ্ন ${i+1}.</b> <span class="badge" style="background:${q.color}">${q.level}</span></div>
+      <div style="margin-top:6px">${q.q}</div>
+      <div><i>আপনার উত্তর:</i> ${user===null?'—':letters[user]} | <i>সঠিক:</i> ${letters[q.answer]}</div>
+      <div style="margin-top:6px"><b>ব্যাখ্যা:</b> ${q.explain}</div>
+    </div>`;
+  });
+  html += `<button onclick="window.print()">PDF (প্রিন্ট/সেভ)</button></div></div>`;
+  out.innerHTML = html;
+}
+
+function render(){
+  renderHeader();
+  renderSidebar();
+  renderQuestion();
+}
+
+window.onload = () => {
+  render();
+  if (!finished) startTimer();
+};
+
+</script>
+</body>
+</html>

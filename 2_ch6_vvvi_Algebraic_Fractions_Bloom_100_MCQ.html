@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>বীজগণিতীয় ভগ্নাংশ — Bloom MCQ (১০০)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: 'Noto Sans Bengali', 'Noto Sans', Arial, sans-serif; margin: 24px; line-height: 1.5; }
+h1 { margin-bottom: 0; }
+h2 { margin-top: 4px; color: #444; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; color: #fff; margin-left: 8px; }
+.qcard { border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.options { margin-top: 8px; }
+.option { margin: 6px 0; }
+details { margin-top: 8px; }
+code.katex { font-size: 105%; }
+footer { margin-top: 32px; font-size: 13px; color:#666; }
+.note { background: #fffceb; border: 1px solid #ffe58f; padding: 10px 12px; border-radius: 10px; }
+.legend { margin: 10px 0 24px 0; }
+.legend span { display:inline-block; margin-right: 12px; padding: 2px 8px; border-radius: 8px; color:#fff; font-size: 12px;}
+</style>
+</head>
+<body>
+<h1>ষষ্ঠ অধ্যায়: বীজগণিতীয় ভগ্নাংশ — ১০০টি MCQ</h1>
+<h2>Bloom's Taxonomy স্তর ও বন্টন</h2>
+<div class="legend"><span style='background:#1e88e5'>জ্ঞানমূলক (25%)</span><span style='background:#43a047'>অনুধাবন (25%)</span><span style='background:#fb8c00'>প্রয়োগ (30%)</span><span style='background:#e53935'>উচ্চতর দক্ষতা (20%)</span></div>
+<div class="note">
+<b>নির্দেশনা:</b> প্রতিটি প্রশ্নে স্তর-ট্যাগ রঙসহ দেওয়া হয়েছে। সূচক হিসেবে caret (^) না দেখিয়ে <i>superscript</i> ব্যবহার করা হয়েছে।
+</div>
+
+<div class="qcard">
+<div><b>প্রশ্ন 1.</b> ২/(a<sup>2</sup>-4) ও ৫/(a<sup>2</sup>+3a-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q1"> <b>ক.</b> ২(a+2)/[(a-2)(a+2)] এবং ৫(a+5)/[(a-2)(a+5)]</label></div>
+<div class="option"><label><input type="radio" name="q1"> <b>খ.</b> ২(a+5)/[(a-2)(a+2)(a+5)] এবং ৫(a+2)/[(a-2)(a+2)(a+5)]</label></div>
+<div class="option"><label><input type="radio" name="q1"> <b>গ.</b> ২(a-5)/[(a-2)(a+2)(a+5)] এবং ৫(a-2)/[(a-2)(a+2)(a+5)]</label></div>
+<div class="option"><label><input type="radio" name="q1"> <b>ঘ.</b> ২/[(a-2)(a+2)] এবং ৫/[(a-2)(a+5)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>a^2-4=(a-2)(a+2) এবং a^2+3a-10=(a+5)(a-2) ⇒ LCD=(a-2)(a+2)(a+5)। তাই ২/(a^2-4)=২(a+5)/[(a-2)(a+2)(a+5)] এবং ৫/(a^2+3a-10)=৫(a+2)/[(a-2)(a+2)(a+5)]।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 2.</b> সরল কর: ৫/(a<sup>2</sup>-6a+5) + ১/(a-1) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q2"> <b>ক.</b> (a+5)/[(a-1)(a-5)]</label></div>
+<div class="option"><label><input type="radio" name="q2"> <b>খ.</b> (a-1)/[(a-1)(a-5)]</label></div>
+<div class="option"><label><input type="radio" name="q2"> <b>গ.</b> (a-5)/[(a-1)(a-5)]</label></div>
+<div class="option"><label><input type="radio" name="q2"> <b>ঘ.</b> a/[(a-1)(a-5)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>a^2-6a+5=(a-1)(a-5)। তাই ৫/[(a-1)(a-5)] + ১/(a-1) = [৫ + (a-5)]/[(a-1)(a-5)] = (a)/[(a-1)(a-5)]।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 3.</b> সরল কর: ১/(x+2) − ১/(x<sup>2</sup>−4) <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q3"> <b>ক.</b> (x+3)/(x<sup>2</sup>−4)</label></div>
+<div class="option"><label><input type="radio" name="q3"> <b>খ.</b> ১/(x−2)</label></div>
+<div class="option"><label><input type="radio" name="q3"> <b>গ.</b> (x−3)/(x<sup>2</sup>−4)</label></div>
+<div class="option"><label><input type="radio" name="q3"> <b>ঘ.</b> (x−1)/(x<sup>2</sup>−4)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>x^2−4=(x−2)(x+2)। তাই ১/(x+2) − ১/[(x−2)(x+2)] = [(x−2) − ১]/(x^2−4) = (x−3)/(x^2−4)।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 4.</b> সরল কর: a/3 + a/6 − 3a/8 <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q4"> <b>ক.</b> a/6</label></div>
+<div class="option"><label><input type="radio" name="q4"> <b>খ.</b> a/8</label></div>
+<div class="option"><label><input type="radio" name="q4"> <b>গ.</b> a/24</label></div>
+<div class="option"><label><input type="radio" name="q4"> <b>ঘ.</b> 3a/8</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>LCM(৩,৬,৮)=২৪। তাই a/3=a·8/24, a/6=a·4/24, 3a/8=3a·3/24=9a/24 ⇒ (8a+4a−9a)/24 = 3a/24 = a/8।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 5.</b> ২/(u<sup>2</sup>-4) ও ৫/(u<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q5"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q5"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q5"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q5"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 6.</b> ২/(h<sup>2</sup>-4) ও ৫/(h<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q6"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q6"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q6"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q6"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 7.</b> ২/(e<sup>2</sup>-4) ও ৫/(e<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q7"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q7"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q7"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q7"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 8.</b> ২/(f<sup>2</sup>-4) ও ৫/(f<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q8"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q8"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q8"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q8"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 9.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-5a) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q9"> <b>ক.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q9"> <b>খ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q9"> <b>গ.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q9"> <b>ঘ.</b> a=±3, a=±5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 10.</b> সরল কর: 3/(t+6) − 1/(t+4) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q10"> <b>ক.</b> (4t + 16)/(t+6)(t+4)</label></div>
+<div class="option"><label><input type="radio" name="q10"> <b>খ.</b> (2t + 6)/(t+6)(t+4)</label></div>
+<div class="option"><label><input type="radio" name="q10"> <b>গ.</b> (2t + 6)/(t+6)</label></div>
+<div class="option"><label><input type="radio" name="q10"> <b>ঘ.</b> (3t + 6)/(t+6)(t+4)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 11.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-5a) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q11"> <b>ক.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q11"> <b>খ.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q11"> <b>গ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q11"> <b>ঘ.</b> a=0, a=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 12.</b> ২/(u<sup>2</sup>-4) ও ৫/(u<sup>2</sup>+3u-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q12"> <b>ক.</b> ২u<sup>2</sup>+3u-10/[u<sup>2</sup>-4*u<sup>2</sup>+3u-10] এবং ৫u<sup>2</sup>-4/[u<sup>2</sup>-4*u<sup>2</sup>+3u-10]</label></div>
+<div class="option"><label><input type="radio" name="q12"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q12"> <b>গ.</b> ২u<sup>2</sup>+310/[u<sup>2</sup>-4*u<sup>2</sup>+310] এবং ৫u<sup>2</sup>-4/[u<sup>2</sup>-4*u<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q12"> <b>ঘ.</b> ২u<sup>2</sup>+3u-10/[u<sup>2</sup>-4*u<sup>2</sup>+3u-10] এবং ৫u<sup>2</sup>-4/[u<sup>2</sup>-4*u<sup>2</sup>+3u-10]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>u^2-4 এবং u^2+3u-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=u<sup>2</sup>-4*u<sup>2</sup>+3u-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 13.</b> সরল কর: 4/(x+3) + 1/(x-1) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q13"> <b>ক.</b> (4x − 1)/(x+3)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q13"> <b>খ.</b> (5x + 1)/(x+3)</label></div>
+<div class="option"><label><input type="radio" name="q13"> <b>গ.</b> (5x + -5)/(x+3)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q13"> <b>ঘ.</b> (5x − 1)/(x+3)(x-1)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 14.</b> ২/(s<sup>2</sup>-4) ও ৫/(s<sup>2</sup>+3s-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q14"> <b>ক.</b> ২s<sup>2</sup>+3s-10/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10]</label></div>
+<div class="option"><label><input type="radio" name="q14"> <b>খ.</b> ২s<sup>2</sup>+3s-10/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10]</label></div>
+<div class="option"><label><input type="radio" name="q14"> <b>গ.</b> ২s<sup>2</sup>+310/[s<sup>2</sup>-4*s<sup>2</sup>+310] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q14"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>s^2-4 এবং s^2+3s-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=s<sup>2</sup>-4*s<sup>2</sup>+3s-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 15.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q15"> <b>ক.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q15"> <b>খ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q15"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q15"> <b>ঘ.</b> x=2, x=-2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 16.</b> সরল কর: 2/(m-3) − 3/(m+2) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q16"> <b>ক.</b> (2m + 13)/(m-3)(m+2)</label></div>
+<div class="option"><label><input type="radio" name="q16"> <b>খ.</b> (-1m + 13)/(m-3)(m+2)</label></div>
+<div class="option"><label><input type="radio" name="q16"> <b>গ.</b> (5m + 10)/(m-3)(m+2)</label></div>
+<div class="option"><label><input type="radio" name="q16"> <b>ঘ.</b> (-1m + 13)/(m-3)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 17.</b> ২/(h<sup>2</sup>-4) ও ৫/(h<sup>2</sup>+3h-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q17"> <b>ক.</b> ২h<sup>2</sup>+3h-10/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q17"> <b>খ.</b> ২h<sup>2</sup>+3h-10/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q17"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q17"> <b>ঘ.</b> ২h<sup>2</sup>+310/[h<sup>2</sup>+310*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+310*h<sup>2</sup>-4]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>h^2-4 এবং h^2+3h-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=h<sup>2</sup>+3h-10*h<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 18.</b> ২/(h<sup>2</sup>-4) ও ৫/(h<sup>2</sup>+3h-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q18"> <b>ক.</b> ২h<sup>2</sup>+3h-10/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q18"> <b>খ.</b> ২h<sup>2</sup>+310/[h<sup>2</sup>+310*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+310*h<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q18"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q18"> <b>ঘ.</b> ২h<sup>2</sup>+3h-10/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4] এবং ৫h<sup>2</sup>-4/[h<sup>2</sup>+3h-10*h<sup>2</sup>-4]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>h^2-4 এবং h^2+3h-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=h<sup>2</sup>+3h-10*h<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 19.</b> ২/(b<sup>2</sup>-4) ও ৫/(b<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q19"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q19"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q19"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q19"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 20.</b> সরল কর: 5/(a+2) − 5/(a-4) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q20"> <b>ক.</b> (0a − 30)/(a+2)(a-4)</label></div>
+<div class="option"><label><input type="radio" name="q20"> <b>খ.</b> (5a − 30)/(a+2)(a-4)</label></div>
+<div class="option"><label><input type="radio" name="q20"> <b>গ.</b> (0a + 30)/(a+2)</label></div>
+<div class="option"><label><input type="radio" name="q20"> <b>ঘ.</b> (10a + -40)/(a+2)(a-4)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 21.</b> ২/(v<sup>2</sup>-4) ও ৫/(v<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q21"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q21"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q21"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q21"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 22.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-5x) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q22"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q22"> <b>খ.</b> x=0, x=5</label></div>
+<div class="option"><label><input type="radio" name="q22"> <b>গ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q22"> <b>ঘ.</b> x=0, x=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 23.</b> ২/(d<sup>2</sup>-4) ও ৫/(d<sup>2</sup>+3d-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q23"> <b>ক.</b> ২d<sup>2</sup>+310/[d<sup>2</sup>+310*d<sup>2</sup>-4] এবং ৫d<sup>2</sup>-4/[d<sup>2</sup>+310*d<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q23"> <b>খ.</b> ২d<sup>2</sup>+3d-10/[d<sup>2</sup>+3d-10*d<sup>2</sup>-4] এবং ৫d<sup>2</sup>-4/[d<sup>2</sup>+3d-10*d<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q23"> <b>গ.</b> ২d<sup>2</sup>+3d-10/[d<sup>2</sup>+3d-10*d<sup>2</sup>-4] এবং ৫d<sup>2</sup>-4/[d<sup>2</sup>+3d-10*d<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q23"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>d^2-4 এবং d^2+3d-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=d<sup>2</sup>+3d-10*d<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 24.</b> ২/(f<sup>2</sup>-4) ও ৫/(f<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q24"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q24"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q24"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q24"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 25.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q25"> <b>ক.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q25"> <b>খ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q25"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q25"> <b>ঘ.</b> x=2, x=-2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 26.</b> ২/(p<sup>2</sup>-4) ও ৫/(p<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q26"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q26"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q26"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q26"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 27.</b> সরল কর: 4/(m-2) − 3/(m+6) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q27"> <b>ক.</b> (1m + 30)/(m-2)(m+6)</label></div>
+<div class="option"><label><input type="radio" name="q27"> <b>খ.</b> (1m + 30)/(m-2)</label></div>
+<div class="option"><label><input type="radio" name="q27"> <b>গ.</b> (7m + 42)/(m-2)(m+6)</label></div>
+<div class="option"><label><input type="radio" name="q27"> <b>ঘ.</b> (4m + 30)/(m-2)(m+6)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 28.</b> ২/(b<sup>2</sup>-4) ও ৫/(b<sup>2</sup>+3b-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q28"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q28"> <b>খ.</b> ২b<sup>2</sup>+310/[b<sup>2</sup>-4*b<sup>2</sup>+310] এবং ৫b<sup>2</sup>-4/[b<sup>2</sup>-4*b<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q28"> <b>গ.</b> ২b<sup>2</sup>+3b-10/[b<sup>2</sup>-4*b<sup>2</sup>+3b-10] এবং ৫b<sup>2</sup>-4/[b<sup>2</sup>-4*b<sup>2</sup>+3b-10]</label></div>
+<div class="option"><label><input type="radio" name="q28"> <b>ঘ.</b> ২b<sup>2</sup>+3b-10/[b<sup>2</sup>-4*b<sup>2</sup>+3b-10] এবং ৫b<sup>2</sup>-4/[b<sup>2</sup>-4*b<sup>2</sup>+3b-10]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>b^2-4 এবং b^2+3b-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=b<sup>2</sup>-4*b<sup>2</sup>+3b-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 29.</b> সরল কর: 1/(a-6) + 2/(a+2) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q29"> <b>ক.</b> (1a − 10)/(a-6)(a+2)</label></div>
+<div class="option"><label><input type="radio" name="q29"> <b>খ.</b> (3a − 10)/(a-6)(a+2)</label></div>
+<div class="option"><label><input type="radio" name="q29"> <b>গ.</b> (3a + 10)/(a-6)</label></div>
+<div class="option"><label><input type="radio" name="q29"> <b>ঘ.</b> (3a + 6)/(a-6)(a+2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 30.</b> ২/(s<sup>2</sup>-4) ও ৫/(s<sup>2</sup>+3s-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q30"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q30"> <b>খ.</b> ২s<sup>2</sup>+3s-10/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10]</label></div>
+<div class="option"><label><input type="radio" name="q30"> <b>গ.</b> ২s<sup>2</sup>+3s-10/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+3s-10]</label></div>
+<div class="option"><label><input type="radio" name="q30"> <b>ঘ.</b> ২s<sup>2</sup>+310/[s<sup>2</sup>-4*s<sup>2</sup>+310] এবং ৫s<sup>2</sup>-4/[s<sup>2</sup>-4*s<sup>2</sup>+310]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>s^2-4 এবং s^2+3s-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=s<sup>2</sup>-4*s<sup>2</sup>+3s-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 31.</b> সরল কর: 3/(t-2) − 2/(t-3) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q31"> <b>ক.</b> (1t − 5)/(t-2)(t-3)</label></div>
+<div class="option"><label><input type="radio" name="q31"> <b>খ.</b> (3t − 5)/(t-2)(t-3)</label></div>
+<div class="option"><label><input type="radio" name="q31"> <b>গ.</b> (5t + -15)/(t-2)(t-3)</label></div>
+<div class="option"><label><input type="radio" name="q31"> <b>ঘ.</b> (1t + 5)/(t-2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 32.</b> ২/(k<sup>2</sup>-4) ও ৫/(k<sup>2</sup>+3k-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q32"> <b>ক.</b> ২k<sup>2</sup>+3k-10/[k<sup>2</sup>-4*k<sup>2</sup>+3k-10] এবং ৫k<sup>2</sup>-4/[k<sup>2</sup>-4*k<sup>2</sup>+3k-10]</label></div>
+<div class="option"><label><input type="radio" name="q32"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q32"> <b>গ.</b> ২k<sup>2</sup>+310/[k<sup>2</sup>-4*k<sup>2</sup>+310] এবং ৫k<sup>2</sup>-4/[k<sup>2</sup>-4*k<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q32"> <b>ঘ.</b> ২k<sup>2</sup>+3k-10/[k<sup>2</sup>-4*k<sup>2</sup>+3k-10] এবং ৫k<sup>2</sup>-4/[k<sup>2</sup>-4*k<sup>2</sup>+3k-10]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>k^2-4 এবং k^2+3k-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=k<sup>2</sup>-4*k<sup>2</sup>+3k-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 33.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-5x) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q33"> <b>ক.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q33"> <b>খ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q33"> <b>গ.</b> x=0, x=5</label></div>
+<div class="option"><label><input type="radio" name="q33"> <b>ঘ.</b> x=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 34.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q34"> <b>ক.</b> x=2, x=-2</label></div>
+<div class="option"><label><input type="radio" name="q34"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q34"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q34"> <b>ঘ.</b> x=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 35.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-5a) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q35"> <b>ক.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q35"> <b>খ.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q35"> <b>গ.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q35"> <b>ঘ.</b> a=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 36.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q36"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q36"> <b>খ.</b> x=2, x=-2</label></div>
+<div class="option"><label><input type="radio" name="q36"> <b>গ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q36"> <b>ঘ.</b> x=0, x=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 37.</b> সরল কর: 2/(t-2) + 3/(t+3) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q37"> <b>ক.</b> (2t + 0)/(t-2)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q37"> <b>খ.</b> (5t + 15)/(t-2)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q37"> <b>গ.</b> (5t + 0)/(t-2)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q37"> <b>ঘ.</b> (5t + 0)/(t-2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 38.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q38"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q38"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q38"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q38"> <b>ঘ.</b> x=2, x=-2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 39.</b> ২/(e<sup>2</sup>-4) ও ৫/(e<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q39"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q39"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q39"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q39"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 40.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q40"> <b>ক.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q40"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q40"> <b>গ.</b> x=2, x=-2</label></div>
+<div class="option"><label><input type="radio" name="q40"> <b>ঘ.</b> x=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 41.</b> ২/(l<sup>2</sup>-4) ও ৫/(l<sup>2</sup>+3l-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q41"> <b>ক.</b> ২l<sup>2</sup>+3l-10/[l<sup>2</sup>-4*l<sup>2</sup>+3l-10] এবং ৫l<sup>2</sup>-4/[l<sup>2</sup>-4*l<sup>2</sup>+3l-10]</label></div>
+<div class="option"><label><input type="radio" name="q41"> <b>খ.</b> ২l<sup>2</sup>+310/[l<sup>2</sup>-4*l<sup>2</sup>+310] এবং ৫l<sup>2</sup>-4/[l<sup>2</sup>-4*l<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q41"> <b>গ.</b> ২l<sup>2</sup>+3l-10/[l<sup>2</sup>-4*l<sup>2</sup>+3l-10] এবং ৫l<sup>2</sup>-4/[l<sup>2</sup>-4*l<sup>2</sup>+3l-10]</label></div>
+<div class="option"><label><input type="radio" name="q41"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>l^2-4 এবং l^2+3l-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=l<sup>2</sup>-4*l<sup>2</sup>+3l-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 42.</b> সরল কর: 2/(x-1) − 1/(x-3) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q42"> <b>ক.</b> (1x + 5)/(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q42"> <b>খ.</b> (3x + -9)/(x-1)(x-3)</label></div>
+<div class="option"><label><input type="radio" name="q42"> <b>গ.</b> (2x − 5)/(x-1)(x-3)</label></div>
+<div class="option"><label><input type="radio" name="q42"> <b>ঘ.</b> (1x − 5)/(x-1)(x-3)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 43.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q43"> <b>ক.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q43"> <b>খ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q43"> <b>গ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q43"> <b>ঘ.</b> x=2, x=-2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 44.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q44"> <b>ক.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q44"> <b>খ.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q44"> <b>গ.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q44"> <b>ঘ.</b> a=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 45.</b> ২/(b<sup>2</sup>-4) ও ৫/(b<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q45"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q45"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q45"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q45"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 46.</b> ২/(z<sup>2</sup>-4) ও ৫/(z<sup>2</sup>+3z-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q46"> <b>ক.</b> ২z<sup>2</sup>+3z-10/[z<sup>2</sup>-4*z<sup>2</sup>+3z-10] এবং ৫z<sup>2</sup>-4/[z<sup>2</sup>-4*z<sup>2</sup>+3z-10]</label></div>
+<div class="option"><label><input type="radio" name="q46"> <b>খ.</b> ২z<sup>2</sup>+310/[z<sup>2</sup>-4*z<sup>2</sup>+310] এবং ৫z<sup>2</sup>-4/[z<sup>2</sup>-4*z<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q46"> <b>গ.</b> ২z<sup>2</sup>+3z-10/[z<sup>2</sup>-4*z<sup>2</sup>+3z-10] এবং ৫z<sup>2</sup>-4/[z<sup>2</sup>-4*z<sup>2</sup>+3z-10]</label></div>
+<div class="option"><label><input type="radio" name="q46"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>z^2-4 এবং z^2+3z-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=z<sup>2</sup>-4*z<sup>2</sup>+3z-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 47.</b> সরল কর: 3/(t-5) − 3/(t+6) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q47"> <b>ক.</b> (0t + 33)/(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q47"> <b>খ.</b> (3t + 33)/(t-5)(t+6)</label></div>
+<div class="option"><label><input type="radio" name="q47"> <b>গ.</b> (6t + 36)/(t-5)(t+6)</label></div>
+<div class="option"><label><input type="radio" name="q47"> <b>ঘ.</b> (0t + 33)/(t-5)(t+6)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 48.</b> ২/(i<sup>2</sup>-4) ও ৫/(i<sup>2</sup>+3i-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q48"> <b>ক.</b> ২i<sup>2</sup>+3i-10/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q48"> <b>খ.</b> ২i<sup>2</sup>+310/[i<sup>2</sup>+310*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+310*i<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q48"> <b>গ.</b> ২i<sup>2</sup>+3i-10/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q48"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>i^2-4 এবং i^2+3i-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=i<sup>2</sup>+3i-10*i<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 49.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q49"> <b>ক.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q49"> <b>খ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q49"> <b>গ.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q49"> <b>ঘ.</b> a=0, a=5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 50.</b> ২/(w<sup>2</sup>-4) ও ৫/(w<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q50"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q50"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q50"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q50"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 51.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q51"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q51"> <b>খ.</b> x=3, x=-3</label></div>
+<div class="option"><label><input type="radio" name="q51"> <b>গ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q51"> <b>ঘ.</b> x=0, x=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 52.</b> সরল কর: 5/(x+5) − 3/(x-2) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q52"> <b>ক.</b> (8x + -16)/(x+5)(x-2)</label></div>
+<div class="option"><label><input type="radio" name="q52"> <b>খ.</b> (5x − 25)/(x+5)(x-2)</label></div>
+<div class="option"><label><input type="radio" name="q52"> <b>গ.</b> (2x − 25)/(x+5)(x-2)</label></div>
+<div class="option"><label><input type="radio" name="q52"> <b>ঘ.</b> (2x + 25)/(x+5)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 53.</b> সরল কর: 4/(a+0) − 2/(a+4) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q53"> <b>ক.</b> (4a + 16)/(a+0)(a+4)</label></div>
+<div class="option"><label><input type="radio" name="q53"> <b>খ.</b> (6a + 24)/(a+0)(a+4)</label></div>
+<div class="option"><label><input type="radio" name="q53"> <b>গ.</b> (2a + 16)/(a+0)(a+4)</label></div>
+<div class="option"><label><input type="radio" name="q53"> <b>ঘ.</b> (2a + 16)/(a+0)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 54.</b> ২/(n<sup>2</sup>-4) ও ৫/(n<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q54"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q54"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q54"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q54"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 55.</b> ২/(p<sup>2</sup>-4) ও ৫/(p<sup>2</sup>+3p-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q55"> <b>ক.</b> ২p<sup>2</sup>+3p-10/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q55"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q55"> <b>গ.</b> ২p<sup>2</sup>+310/[p<sup>2</sup>+310*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+310*p<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q55"> <b>ঘ.</b> ২p<sup>2</sup>+3p-10/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>p^2-4 এবং p^2+3p-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=p<sup>2</sup>+3p-10*p<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 56.</b> সরল কর: 2/(t-5) + 3/(t+6) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q56"> <b>ক.</b> (5t + 3)/(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q56"> <b>খ.</b> (5t − 3)/(t-5)(t+6)</label></div>
+<div class="option"><label><input type="radio" name="q56"> <b>গ.</b> (5t + 30)/(t-5)(t+6)</label></div>
+<div class="option"><label><input type="radio" name="q56"> <b>ঘ.</b> (2t − 3)/(t-5)(t+6)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 57.</b> ২/(p<sup>2</sup>-4) ও ৫/(p<sup>2</sup>+3p-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q57"> <b>ক.</b> ২p<sup>2</sup>+3p-10/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q57"> <b>খ.</b> ২p<sup>2</sup>+3p-10/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+3p-10*p<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q57"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q57"> <b>ঘ.</b> ২p<sup>2</sup>+310/[p<sup>2</sup>+310*p<sup>2</sup>-4] এবং ৫p<sup>2</sup>-4/[p<sup>2</sup>+310*p<sup>2</sup>-4]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>p^2-4 এবং p^2+3p-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=p<sup>2</sup>+3p-10*p<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 58.</b> ২/(w<sup>2</sup>-4) ও ৫/(w<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q58"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q58"> <b>খ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q58"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q58"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 59.</b> সরল কর: 4/(x+6) + 2/(x-5) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q59"> <b>ক.</b> (6x + 8)/(x+6)</label></div>
+<div class="option"><label><input type="radio" name="q59"> <b>খ.</b> (6x + -30)/(x+6)(x-5)</label></div>
+<div class="option"><label><input type="radio" name="q59"> <b>গ.</b> (4x − 8)/(x+6)(x-5)</label></div>
+<div class="option"><label><input type="radio" name="q59"> <b>ঘ.</b> (6x − 8)/(x+6)(x-5)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 60.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q60"> <b>ক.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q60"> <b>খ.</b> x=3, x=-3</label></div>
+<div class="option"><label><input type="radio" name="q60"> <b>গ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q60"> <b>ঘ.</b> x=0, x=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 61.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q61"> <b>ক.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q61"> <b>খ.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q61"> <b>গ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q61"> <b>ঘ.</b> a=0, a=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 62.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q62"> <b>ক.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q62"> <b>খ.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q62"> <b>গ.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q62"> <b>ঘ.</b> a=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 63.</b> ২/(y<sup>2</sup>-4) ও ৫/(y<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q63"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q63"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q63"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q63"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 64.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q64"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q64"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q64"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q64"> <b>ঘ.</b> x=3, x=-3</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 65.</b> ২/(h<sup>2</sup>-4) ও ৫/(h<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q65"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q65"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q65"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q65"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 66.</b> সরল কর: 4/(t+2) + 1/(t+1) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q66"> <b>ক.</b> (5t + 6)/(t+2)(t+1)</label></div>
+<div class="option"><label><input type="radio" name="q66"> <b>খ.</b> (5t + 6)/(t+2)</label></div>
+<div class="option"><label><input type="radio" name="q66"> <b>গ.</b> (5t + 5)/(t+2)(t+1)</label></div>
+<div class="option"><label><input type="radio" name="q66"> <b>ঘ.</b> (4t + 6)/(t+2)(t+1)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 67.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-5x) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q67"> <b>ক.</b> x=0, x=5</label></div>
+<div class="option"><label><input type="radio" name="q67"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q67"> <b>গ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q67"> <b>ঘ.</b> x=0, x=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 68.</b> ২/(m<sup>2</sup>-4) ও ৫/(m<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q68"> <b>ক.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q68"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q68"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q68"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 69.</b> সরল কর: 4/(x+0) − 2/(x-1) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q69"> <b>ক.</b> (2x − 4)/(x+0)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q69"> <b>খ.</b> (6x + -6)/(x+0)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q69"> <b>গ.</b> (2x + 4)/(x+0)</label></div>
+<div class="option"><label><input type="radio" name="q69"> <b>ঘ.</b> (4x − 4)/(x+0)(x-1)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 70.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q70"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q70"> <b>খ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q70"> <b>গ.</b> x=2, x=-2</label></div>
+<div class="option"><label><input type="radio" name="q70"> <b>ঘ.</b> x=±3, x=±5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 71.</b> ২/(m<sup>2</sup>-4) ও ৫/(m<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q71"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q71"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q71"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q71"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 72.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q72"> <b>ক.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q72"> <b>খ.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q72"> <b>গ.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q72"> <b>ঘ.</b> a=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 73.</b> ২/(r<sup>2</sup>-4) ও ৫/(r<sup>2</sup>+3r-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q73"> <b>ক.</b> ২r<sup>2</sup>+310/[r<sup>2</sup>-4*r<sup>2</sup>+310] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+310]</label></div>
+<div class="option"><label><input type="radio" name="q73"> <b>খ.</b> ২r<sup>2</sup>+3r-10/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10]</label></div>
+<div class="option"><label><input type="radio" name="q73"> <b>গ.</b> ২r<sup>2</sup>+3r-10/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10]</label></div>
+<div class="option"><label><input type="radio" name="q73"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>r^2-4 এবং r^2+3r-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=r<sup>2</sup>-4*r<sup>2</sup>+3r-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 74.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q74"> <b>ক.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q74"> <b>খ.</b> x=2, x=-2</label></div>
+<div class="option"><label><input type="radio" name="q74"> <b>গ.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q74"> <b>ঘ.</b> x=±3, x=±5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 75.</b> ২/(e<sup>2</sup>-4) ও ৫/(e<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q75"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q75"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q75"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q75"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 76.</b> সরল কর: 5/(t-4) + 1/(t+3) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q76"> <b>ক.</b> (6t + 11)/(t-4)</label></div>
+<div class="option"><label><input type="radio" name="q76"> <b>খ.</b> (6t + 11)/(t-4)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q76"> <b>গ.</b> (6t + 18)/(t-4)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q76"> <b>ঘ.</b> (5t + 11)/(t-4)(t+3)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 77.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q77"> <b>ক.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q77"> <b>খ.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q77"> <b>গ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q77"> <b>ঘ.</b> a=±3, a=±5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 78.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q78"> <b>ক.</b> x=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q78"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q78"> <b>গ.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q78"> <b>ঘ.</b> x=2, x=-2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 79.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">উচ্চতর দক্ষতা</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q79"> <b>ক.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q79"> <b>খ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q79"> <b>গ.</b> x=3, x=-3</label></div>
+<div class="option"><label><input type="radio" name="q79"> <b>ঘ.</b> x=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 80.</b> সরল কর: 4/(t-6) − 1/(t+0) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q80"> <b>ক.</b> (3t + 6)/(t-6)(t+0)</label></div>
+<div class="option"><label><input type="radio" name="q80"> <b>খ.</b> (3t + 6)/(t-6)</label></div>
+<div class="option"><label><input type="radio" name="q80"> <b>গ.</b> (4t + 6)/(t-6)(t+0)</label></div>
+<div class="option"><label><input type="radio" name="q80"> <b>ঘ.</b> (5t + 0)/(t-6)(t+0)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 81.</b> ২/(f<sup>2</sup>-4) ও ৫/(f<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q81"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q81"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q81"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q81"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 82.</b> সরল কর: 3/(t-3) + 4/(t-5) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q82"> <b>ক.</b> (7t − 27)/(t-3)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q82"> <b>খ.</b> (3t − 27)/(t-3)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q82"> <b>গ.</b> (7t + -35)/(t-3)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q82"> <b>ঘ.</b> (7t + 27)/(t-3)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 83.</b> সরল কর: 2/(x+1) + 4/(x-1) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q83"> <b>ক.</b> (2x + 2)/(x+1)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q83"> <b>খ.</b> (6x + 2)/(x+1)</label></div>
+<div class="option"><label><input type="radio" name="q83"> <b>গ.</b> (6x + -6)/(x+1)(x-1)</label></div>
+<div class="option"><label><input type="radio" name="q83"> <b>ঘ.</b> (6x + 2)/(x+1)(x-1)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 84.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-5a) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q84"> <b>ক.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q84"> <b>খ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q84"> <b>গ.</b> a=0, a=5</label></div>
+<div class="option"><label><input type="radio" name="q84"> <b>ঘ.</b> a=0, a=±2</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 85.</b> ২/(n<sup>2</sup>-4) ও ৫/(n<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q85"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q85"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q85"> <b>গ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q85"> <b>ঘ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 86.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(a<sup>2</sup>-4) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q86"> <b>ক.</b> a=±3, a=±5</label></div>
+<div class="option"><label><input type="radio" name="q86"> <b>খ.</b> a=2 কেবল</label></div>
+<div class="option"><label><input type="radio" name="q86"> <b>গ.</b> a=0, a=±2</label></div>
+<div class="option"><label><input type="radio" name="q86"> <b>ঘ.</b> a=0, a=5</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 87.</b> সরল কর: 3/(t+4) − 4/(t+3) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q87"> <b>ক.</b> (-1t − 7)/(t+4)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q87"> <b>খ.</b> (3t − 7)/(t+4)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q87"> <b>গ.</b> (7t + 21)/(t+4)(t+3)</label></div>
+<div class="option"><label><input type="radio" name="q87"> <b>ঘ.</b> (-1t + 7)/(t+4)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 88.</b> সরল কর: 1/(m-2) − 2/(m-3) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q88"> <b>ক.</b> (-1m + 1)/(m-2)(m-3)</label></div>
+<div class="option"><label><input type="radio" name="q88"> <b>খ.</b> (3m + -9)/(m-2)(m-3)</label></div>
+<div class="option"><label><input type="radio" name="q88"> <b>গ.</b> (1m + 1)/(m-2)(m-3)</label></div>
+<div class="option"><label><input type="radio" name="q88"> <b>ঘ.</b> (-1m + 1)/(m-2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 89.</b> সরল কর: 4/(a-3) − 3/(a+5) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q89"> <b>ক.</b> (7a + 35)/(a-3)(a+5)</label></div>
+<div class="option"><label><input type="radio" name="q89"> <b>খ.</b> (1a + 29)/(a-3)</label></div>
+<div class="option"><label><input type="radio" name="q89"> <b>গ.</b> (4a + 29)/(a-3)(a+5)</label></div>
+<div class="option"><label><input type="radio" name="q89"> <b>ঘ.</b> (1a + 29)/(a-3)(a+5)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 90.</b> সরল কর: 5/(t-6) − 2/(t+5) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q90"> <b>ক.</b> (5t + 37)/(t-6)(t+5)</label></div>
+<div class="option"><label><input type="radio" name="q90"> <b>খ.</b> (7t + 35)/(t-6)(t+5)</label></div>
+<div class="option"><label><input type="radio" name="q90"> <b>গ.</b> (3t + 37)/(t-6)(t+5)</label></div>
+<div class="option"><label><input type="radio" name="q90"> <b>ঘ.</b> (3t + 37)/(t-6)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 91.</b> সরল কর: 4/(a+4) + 1/(a+6) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q91"> <b>ক.</b> (5a + 28)/(a+4)</label></div>
+<div class="option"><label><input type="radio" name="q91"> <b>খ.</b> (5a + 28)/(a+4)(a+6)</label></div>
+<div class="option"><label><input type="radio" name="q91"> <b>গ.</b> (4a + 28)/(a+4)(a+6)</label></div>
+<div class="option"><label><input type="radio" name="q91"> <b>ঘ.</b> (5a + 30)/(a+4)(a+6)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 92.</b> ২/(b<sup>2</sup>-4) ও ৫/(b<sup>2</sup>-9) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q92"> <b>ক.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q92"> <b>খ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+<div class="option"><label><input type="radio" name="q92"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q92"> <b>ঘ.</b> ২(x-3)*(x+3)/[(x-3)*(x+3)*(x-2)*(x+2)] এবং ৫(x-2)*(x+2)/[(x-3)*(x+3)*(x-2)*(x+2)]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>x^2-4 এবং x^2-9 কে গুণনীয়কে বিশ্লেষণ করে LCD=(x-3)*(x+3)*(x-2)*(x+2) নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 93.</b> সরল কর: 5/(x-4) + 3/(x+6) <span class="badge" style="background:#43a047">অনুধাবন</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q93"> <b>ক.</b> (8x + 48)/(x-4)(x+6)</label></div>
+<div class="option"><label><input type="radio" name="q93"> <b>খ.</b> (5x + 18)/(x-4)(x+6)</label></div>
+<div class="option"><label><input type="radio" name="q93"> <b>গ.</b> (8x + 18)/(x-4)(x+6)</label></div>
+<div class="option"><label><input type="radio" name="q93"> <b>ঘ.</b> (8x + 18)/(x-4)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 94.</b> সরল কর: 4/(a+6) − 4/(a+2) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q94"> <b>ক.</b> (4a − 16)/(a+6)(a+2)</label></div>
+<div class="option"><label><input type="radio" name="q94"> <b>খ.</b> (8a + 16)/(a+6)(a+2)</label></div>
+<div class="option"><label><input type="radio" name="q94"> <b>গ.</b> (0a + 16)/(a+6)</label></div>
+<div class="option"><label><input type="radio" name="q94"> <b>ঘ.</b> (0a − 16)/(a+6)(a+2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ঘ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 95.</b> সরল কর: 1/(x+3) + 2/(x+5) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q95"> <b>ক.</b> (3x + 15)/(x+3)(x+5)</label></div>
+<div class="option"><label><input type="radio" name="q95"> <b>খ.</b> (1x + 11)/(x+3)(x+5)</label></div>
+<div class="option"><label><input type="radio" name="q95"> <b>গ.</b> (3x + 11)/(x+3)(x+5)</label></div>
+<div class="option"><label><input type="radio" name="q95"> <b>ঘ.</b> (3x + 11)/(x+3)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> গ. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 96.</b> ২/(r<sup>2</sup>-4) ও ৫/(r<sup>2</sup>+3r-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q96"> <b>ক.</b> ২r<sup>2</sup>+3r-10/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10]</label></div>
+<div class="option"><label><input type="radio" name="q96"> <b>খ.</b> ২r<sup>2</sup>+3r-10/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+3r-10]</label></div>
+<div class="option"><label><input type="radio" name="q96"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q96"> <b>ঘ.</b> ২r<sup>2</sup>+310/[r<sup>2</sup>-4*r<sup>2</sup>+310] এবং ৫r<sup>2</sup>-4/[r<sup>2</sup>-4*r<sup>2</sup>+310]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>r^2-4 এবং r^2+3r-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=r<sup>2</sup>-4*r<sup>2</sup>+3r-10 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 97.</b> সরল কর: 2/(m-2) − 3/(m-6) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q97"> <b>ক.</b> (-1m − 6)/(m-2)(m-6)</label></div>
+<div class="option"><label><input type="radio" name="q97"> <b>খ.</b> (2m − 6)/(m-2)(m-6)</label></div>
+<div class="option"><label><input type="radio" name="q97"> <b>গ.</b> (5m + -30)/(m-2)(m-6)</label></div>
+<div class="option"><label><input type="radio" name="q97"> <b>ঘ.</b> (-1m + 6)/(m-2)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 98.</b> ভাগফলটি সংজ্ঞায়িত (Defined) হওয়ার জন্য কোন মানগুলো বাদ দিতে হবে: ১/(x<sup>2</sup>-9) ? <span class="badge" style="background:#fb8c00">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q98"> <b>ক.</b> x=0, x=±2</label></div>
+<div class="option"><label><input type="radio" name="q98"> <b>খ.</b> x=3, x=-3</label></div>
+<div class="option"><label><input type="radio" name="q98"> <b>গ.</b> x=±3, x=±5</label></div>
+<div class="option"><label><input type="radio" name="q98"> <b>ঘ.</b> x=2 কেবল</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>যে মানে হর শূন্য হয়, সে মানগুলো ডোমেইন থেকে বাদ পড়ে। হরকে শূন্য করে সমীকরণ সমাধান কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 99.</b> ২/(i<sup>2</sup>-4) ও ৫/(i<sup>2</sup>+3i-10) কে সমহরবিশিষ্ট ভগ্নাংশে পরিণত কর। <span class="badge" style="background:#1e88e5">জ্ঞানমূলক</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q99"> <b>ক.</b> ২i<sup>2</sup>+310/[i<sup>2</sup>+310*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+310*i<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q99"> <b>খ.</b> ২i<sup>2</sup>+3i-10/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4]</label></div>
+<div class="option"><label><input type="radio" name="q99"> <b>গ.</b> প্রত্যেকটির হর আলাদাই থাকবে; সমহর করা যাবে না</label></div>
+<div class="option"><label><input type="radio" name="q99"> <b>ঘ.</b> ২i<sup>2</sup>+3i-10/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4] এবং ৫i<sup>2</sup>-4/[i<sup>2</sup>+3i-10*i<sup>2</sup>-4]</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> খ. </p>
+<p>i^2-4 এবং i^2+3i-10 কে গুণনীয়কে বিশ্লেষণ করে LCD=i<sup>2</sup>+3i-10*i<sup>2</sup>-4 নিয়ে উভয় ভগ্নাংশের লব সামঞ্জস্য কর।</p>
+</details>
+</div>
+<div class="qcard">
+<div><b>প্রশ্ন 100.</b> সরল কর: 4/(t+1) − 3/(t-5) <span class="badge" style="background:#43a047">প্রয়োগ</span></div>
+<div class="options">
+
+<div class="option"><label><input type="radio" name="q100"> <b>ক.</b> (1t − 23)/(t+1)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q100"> <b>খ.</b> (7t + -35)/(t+1)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q100"> <b>গ.</b> (4t − 23)/(t+1)(t-5)</label></div>
+<div class="option"><label><input type="radio" name="q100"> <b>ঘ.</b> (1t + 23)/(t+1)</label></div>
+</div>
+<details><summary>উত্তর ও ব্যাখ্যা</summary>
+<p><b>সঠিক উত্তর:</b> ক. </p>
+<p>প্রথমে সমহর (LCM) নাও: দুটি রৈখিক হরের গুণফল, এরপর লবগুলো যোগ/বিয়োগ করে সরল কর।</p>
+</details>
+</div>
+
+<footer>© Algebraic Fractions MCQ • প্রস্তুতকরণ: ChatGPT • ব্যবহারের জন্য: শিক্ষা/প্রস্তুতি</footer>
+</body></html>
